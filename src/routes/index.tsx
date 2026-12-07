@@ -103,45 +103,39 @@ const workflowSteps = [
 
 const releaseHighlights = [
   {
-    Icon: ShieldCheck,
-    title: "Safer SEO permissions and editor saves",
-    text: "SEO edits require the Edit SEO permission alongside post-edit access. The block-editor bridge runs PublishRank's own field savers once instead of replaying every save_post handler.",
+    Icon: Newspaper,
+    title: "News sitemap publication dates stay original",
+    text: "Editing an older article no longer makes it look newly published in the News sitemap. The existing configurable freshness window remains in effect.",
     wide: true,
   },
   {
-    Icon: Code2,
-    title: "One Classic Editor dock",
-    text: "Fields, Preview, Analysis, Schema, Multilingual and Media tabs share one movable, resizable dock. Values are read-only for users without Edit SEO permission.",
-    wide: false,
-  },
-  {
-    Icon: Newspaper,
-    title: "Media controls and image licence fields",
-    text: "Review images used by a post, edit media details with conflict protection, and add credit, creator, copyright, licence and acquisition-page metadata to ImageObject output.",
-    wide: false,
-  },
-  {
-    Icon: Search,
-    title: "Google, Bing and social preview simulations",
-    text: "Search previews include Google and Bing; separate Facebook, LinkedIn, WhatsApp and X cards show image dimensions and are labelled simulations.",
-    wide: false,
-  },
-  {
-    Icon: Code2,
-    title: "New publishrank/v1 REST API",
-    text: "Post SEO GET/PATCH, analysis, rendered head data, schema and sitemap endpoints extend documented integration options for WordPress and headless sites.",
+    Icon: ShieldCheck,
+    title: "Clearer first-party analytics privacy controls",
+    text: "Do Not Track and Global Privacy Control are checked on the server; visitors can opt out, visitor codes expire after one day, and aggregate retention is configurable.",
     wide: false,
   },
   {
     Icon: Lock,
-    title: "REST privacy and analytics safeguards",
-    text: "Editorial focus keywords and keyphrases are not public in REST by default; analytics collection has a configurable rate limit and rejects over-long paths.",
+    title: "Editorial SEO data stays private by default",
+    text: "Protected PublishRank post metadata is withheld from anonymous core REST requests, and public keywords no longer include editorial focus terms by default.",
+    wide: false,
+  },
+  {
+    Icon: Code2,
+    title: "More reliable sitemap freshness at scale",
+    text: "Site-address, permalink and excluded-category changes invalidate the relevant cache; large sitemap indexes follow their current shard totals.",
     wide: false,
   },
   {
     Icon: ListChecks,
-    title: "Schema type correction and review dates",
-    text: "SatireNewsArticle maps to SatiricalArticle, including old saved values. Schema Studio displays review dates, which the supplied report says were not re-verified against live Google documentation this release.",
+    title: "SEO scores explain their ceilings",
+    text: "Short articles and posts with several failed checks receive a lower score ceiling, with a note explaining the result.",
+    wide: false,
+  },
+  {
+    Icon: ShieldCheck,
+    title: "Reported checks, with limits stated",
+    text: "The supplied report records 321 integration checks and 161 browser checks on disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite. The new test scripts are absent from the published source, so totals cannot be rerun from it; the owner's live site was not tested.",
     wide: true,
   },
 ] as const;

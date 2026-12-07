@@ -14,7 +14,7 @@
     },
     {
       "path": "/changelog",
-      "title": "PublishRank 2.26.2 release notes"
+      "title": "PublishRank 2.27.0 release notes"
     },
     {
       "path": "/install",
@@ -83,6 +83,10 @@
     {
       "path": "/accessibility",
       "title": "Accessibility"
+    },
+    {
+      "path": "/wordpress-org-release",
+      "title": "PublishRank 2.27.0 WordPress.org release"
     },
     {
       "path": "/video",

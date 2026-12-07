@@ -758,11 +758,18 @@ Integration testing considerations`),
   },
 
   {
+    id: "release-2.27.0",
+    title: "2.27.0 Release — privacy, News sitemaps and reliability",
+    summary:
+      "Source-backed 2.27.0 changes, with the report's disposable test environment and untested scope kept explicit.",
+    badge: "CURRENT · 2.27.0",
+    items: releaseChangeTexts("2.27.0"),
+  },
+  {
     id: "release-2.26.2",
     title: "2.26.2 Release — safer editor saves, media controls and REST API",
-    summary:
-      "Source-backed 2.26.2 release details, with the included validation report's scope and limits kept explicit.",
-    badge: "CURRENT · 2.26.2",
+    summary: "Historical 2.26.2 release details and report scope.",
+    badge: "2.26.2",
     items: releaseChangeTexts("2.26.2"),
   },
   {

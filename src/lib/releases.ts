@@ -28,6 +28,54 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 
 export const releases: Release[] = [
   {
+    version: "2.27.0",
+    date: "2026-12-07",
+    title: "PublishRank SEO 2.27.0 — privacy, News sitemaps and reliability",
+    summary:
+      "Corrects News sitemap eligibility, strengthens analytics privacy and REST protections, and improves sitemap freshness and article-score feedback. The report records disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite checks and lists untested environments and areas; the owner's live site was not tested.",
+    minimumWp: "6.3",
+    minimumPhp: "7.4",
+    testedUpTo: "7.1",
+    changes: [
+      {
+        kind: "fix",
+        text: "News sitemap eligibility and ordering use the original publication date only; editing an older article no longer makes it appear newly published. The configurable freshness window remains unchanged.",
+      },
+      {
+        kind: "security",
+        text: "First-party analytics honors Do Not Track and Global Privacy Control on the server as well as in the page script, and supports a visitor opt-out button through [publishrank_analytics_optout].",
+      },
+      {
+        kind: "improvement",
+        text: "Analytics documentation now explains the daily pseudonymous visitor code derived from request data, one-day code retention, the configurable aggregate-data retention period and that analytics remain on the publisher's site.",
+      },
+      {
+        kind: "security",
+        text: "Protected PublishRank editorial metadata is no longer exposed to anonymous visitors through the core WordPress posts REST endpoint; public keywords no longer reveal editorial focus terms by default.",
+      },
+      {
+        kind: "security",
+        text: "Newsroom duplicate-headline checks no longer disclose another author's unpublished headline to users who cannot edit that draft.",
+      },
+      {
+        kind: "fix",
+        text: "Search-result pages now use their own canonical URL and schema IDs and a search-specific title instead of homepage metadata.",
+      },
+      {
+        kind: "fix",
+        text: "Sitemap caches refresh after site-address, permalink and excluded-category changes; large sitemap indexes track the current shard count and recount overdue totals on demand.",
+      },
+      {
+        kind: "improvement",
+        text: "The SEO score now caps short articles and articles with multiple failed checks at lower levels and explains the ceiling to editors.",
+      },
+      {
+        kind: "compatibility",
+        text: "Supplied report: 321 integration and 161 browser checks on disposable WordPress 7.1.5/PHP 8.4.28/SQLite. Its named test scripts are absent from published source, so results are not independently reproducible. The live owner site, WordPress 6.3/PHP 7.4, MySQL/MariaDB, multisite, WooCommerce, and multilingual integrations were not tested.",
+      },
+    ],
+  },
+  {
     version: "2.26.2",
     date: "2026-11-24",
     title: "PublishRank SEO 2.26.2 — safer editor saves, media controls and REST API",

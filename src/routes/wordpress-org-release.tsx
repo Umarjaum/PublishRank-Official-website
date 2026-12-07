@@ -15,51 +15,45 @@ import {
 
 const launchFeatures: Array<{ title: string; description: string; badge?: string }> = [
   {
-    title: "Edit SEO permission and safer editor saves",
+    title: "News sitemap uses original publication dates",
     description:
-      "SEO edits require the Edit SEO permission alongside post-edit access. The block-editor bridge now runs PublishRank's own field savers once instead of replaying every save_post handler.",
-    badge: "2.26.2",
+      "Editing an old article no longer makes it newly eligible; the configurable publication freshness window is preserved.",
+    badge: "2.27.0",
   },
   {
-    title: "One Classic Editor SEO dock",
+    title: "First-party analytics privacy controls",
     description:
-      "Fields, Preview, Analysis, Schema, Multilingual and Media tabs live in one movable and resizable dock; users without Edit SEO see read-only values.",
-    badge: "2.26.2",
+      "DNT and GPC are checked on the server, visitor opt-out is available, visitor codes expire after one day, and aggregate retention is configurable.",
+    badge: "2.27.0",
   },
   {
-    title: "Media details and image licence metadata",
+    title: "Private editorial REST data",
     description:
-      "Review images used by a post, edit Media Library fields with stale-change protection, and add credit, creator, copyright, licence and acquisition-page data to ImageObject output.",
-    badge: "2.26.2",
+      "Protected SEO metadata and focus-keyword data are not exposed to anonymous visitors by default.",
+    badge: "2.27.0",
   },
   {
-    title: "Search and social preview simulations",
+    title: "Sitemap cache and large-site fixes",
     description:
-      "Preview Google and Bing desktop/mobile search results plus separate Facebook, LinkedIn, WhatsApp and X cards. Cards show actual image sizing and are labelled simulations.",
-    badge: "2.26.2",
+      "Changes to site addresses, permalinks and excluded categories refresh relevant sitemap data; large indexes track shard totals.",
+    badge: "2.27.0",
   },
   {
-    title: "publishrank/v1 REST API",
+    title: "More informative article scores",
     description:
-      "GET/PATCH post SEO, analysis, rendered head output for headless sites, schema and sitemap endpoints. Editorial focus keywords and keyphrases are not returned publicly by default.",
-    badge: "2.26.2",
+      "Short content and multiple failed checks receive an explained score ceiling rather than an inflated score.",
+    badge: "2.27.0",
   },
   {
-    title: "Analytics and schema corrections",
+    title: "Earlier editor and media improvements",
     description:
-      "Analytics collection has a configurable rate limit and rejects over-long paths. The invalid SatireNewsArticle type is replaced with SatiricalArticle, including for older saved values.",
+      "Earlier releases added the Classic Editor dock, media management, image licence fields and the publishrank/v1 REST API. See their historical changelog entries.",
     badge: "2.26.2",
-  },
-  {
-    title: "Earlier 2.26.1 improvements",
-    description:
-      "The previous release added the unified Gutenberg sidebar, Media Link Manager, 404 diagnosis, bulk-edit review safeguards and video sitemap discovery. See its historical changelog entry for those changes.",
-    badge: "2.26.1",
   },
   {
     title: "Schema Studio and Local SEO",
     description:
-      "Earlier 2.26.0 features include reusable Schema.org templates and Local SEO for up to 50 locations. That release has its own report and test scope.",
+      "Earlier 2.26.0 features include reusable Schema.org templates and Local SEO for up to 50 locations; that release has its own report and test scope.",
     badge: "2.26.0",
   },
   {
@@ -140,16 +134,19 @@ function WordPressOrgRelease() {
               PublishRank SEO for WordPress is a free and open-source plugin for businesses, stores,
               service providers, creators, publishers and sites of every kind. It combines technical
               SEO, Local SEO, WooCommerce SEO and security with optional newsroom workflows. Find
-              the official listing and install it directly from your WordPress dashboard. The 2.26.2
-              report records WordPress 7.1.5, PHP 8.3 and SQLite checks, and explicitly lists
-              untested runtimes, integrations and accessibility areas. Hosting, themes and other
-              plugins can still affect compatibility.
+              the official listing and install it directly from your WordPress dashboard. The
+              supplied 2.27.0 report records 321 integration checks and 161 browser checks on a
+              disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite site and lists untested runtimes and
+              integrations. The new test-harness files named in that report are absent from the
+              published source tree, so those results cannot be independently rerun from it. The
+              owner's live site was not tested; hosting, themes and other plugins can still affect
+              compatibility.
             </p>
             <p className="mt-3 max-w-3xl text-sm font-semibold text-brand">
-              New in {CURRENT_RELEASE}: safer SEO permissions and editor saves, a unified Classic
-              Editor dock, image management and licence metadata, Bing and social preview
-              simulations, and the publishrank/v1 REST API. See the report for its findings and
-              limits; no WordPress plugin can guarantee identical behavior on every site setup.
+              New in {CURRENT_RELEASE}: corrected News sitemap dates, server-side analytics privacy
+              signals and opt-out, stronger REST privacy, more reliable sitemap caches and clearer
+              SEO score ceilings. See the report for its findings and limits; no WordPress plugin
+              can guarantee identical behavior on every site setup.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild className="rounded-full">
@@ -169,10 +166,10 @@ function WordPressOrgRelease() {
               </Button>
             </div>
             <a
-              href="/reports/publishrank-2.26.2-release-report.md"
+              href="/reports/publishrank-2.27.0-release-report.md"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the full 2.26.2 validation report <ExternalLink aria-hidden="true" />
+              Read the full 2.27.0 validation report <ExternalLink aria-hidden="true" />
             </a>
             <ul aria-label="PublishRank topics" className="mt-7 flex flex-wrap gap-2">
               {WORDPRESS_RELEASE_TAGS.map((tag) => (
@@ -186,6 +183,57 @@ function WordPressOrgRelease() {
             </ul>
           </div>
         </header>
+
+        <section className="site-width py-10" aria-labelledby="release-screenshots-title">
+          <h2 id="release-screenshots-title" className="text-2xl font-extrabold">
+            PublishRank 2.27.0 interface evidence
+          </h2>
+          <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
+            These supplied screenshots show a disposable WordPress test site with demo data; they
+            are not customer or production records. The validation report documents the test scope.
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            <figure className="overflow-hidden rounded-xl border bg-card">
+              <img
+                src="/media/screens/publishrank-2.27.0/publishrank-seo-score.png"
+                alt="PublishRank 2.27.0 SEO Score screen in a local test site"
+                width={1280}
+                height={1800}
+                loading="lazy"
+                className="h-auto w-full"
+              />
+              <figcaption className="p-4 text-sm font-semibold">
+                SEO score with editorial and technical checks
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-xl border bg-card">
+              <img
+                src="/media/screens/publishrank-2.27.0/frontend-analytics-opt-out-button.png"
+                alt="Visitor opt-out confirmation displayed on the test site"
+                width={1280}
+                height={1800}
+                loading="lazy"
+                className="h-auto w-full"
+              />
+              <figcaption className="p-4 text-sm font-semibold">
+                Visitor analytics opt-out flow
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-xl border bg-card">
+              <img
+                src="/media/screens/publishrank-2.27.0/publishrank-sitemap-health-mobile.png"
+                alt="PublishRank 2.27.0 Sitemap Hub on a phone-sized test viewport"
+                width={390}
+                height={844}
+                loading="lazy"
+                className="h-auto w-full"
+              />
+              <figcaption className="p-4 text-sm font-semibold">
+                Sitemap Hub at mobile width
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
         <div className="site-width grid gap-12 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
           <div>

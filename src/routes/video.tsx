@@ -42,7 +42,8 @@ export const Route = createFileRoute("/video")({
       image: RELEASE_VIDEO_226.thumbnailPath,
       imageWidth: 1920,
       imageHeight: 1080,
-      imageAlt: "PublishRank 2.26.0 video showing the Access Shield sign-in page designer",
+      imageAlt:
+        "Historical PublishRank 2.26.0 video showing the Access Shield sign-in page designer",
       extraSchema: [releaseVideoSchema, introductionVideoSchema],
     }),
   component: VideoWatchPage,
@@ -54,20 +55,20 @@ function VideoWatchPage() {
       <article className="site-width py-10 md:py-16">
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand">
-            What's new · PublishRank {CURRENT_RELEASE} · 90-second video
+            Historical interface tour · PublishRank 2.26.0 · 90-second video
           </p>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">
-            What's new in PublishRank {CURRENT_RELEASE}
+            Historical video: PublishRank 2.26.0
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Watch a 90-second tour of the current release, including Schema Studio, schema
-            diagnostics, Local SEO, live previews and improvements to setup and multilingual
-            content.
+            This 90-second video shows the 2.26.0 interface and is retained as historical product
+            context. It is not a video of the current 2.27.0 release. Read the current changelog for
+            the latest News sitemap, analytics privacy, REST and reliability changes.
           </p>
         </header>
 
         <section
-          aria-label="PublishRank 2.26.0 What's New video"
+          aria-label="Historical PublishRank 2.26.0 interface video"
           className="mx-auto mt-9 max-w-5xl"
         >
           <figure className="overflow-hidden rounded-3xl border bg-card shadow-lg">
@@ -114,7 +115,7 @@ function VideoWatchPage() {
         <section aria-labelledby="release-video-summary" className="mx-auto mt-8 max-w-4xl">
           <details className="rounded-2xl border bg-card p-5">
             <summary id="release-video-summary" className="cursor-pointer font-bold">
-              Video topics and 2.26.0 highlights
+              Historical 2.26.0 video topics
             </summary>
             <ul className="mt-4 grid gap-3 pl-5 leading-relaxed text-muted-foreground sm:grid-cols-2">
               <li>

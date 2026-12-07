@@ -84,11 +84,11 @@ function DownloadPage() {
             <h1 className="mt-3 text-4xl font-extrabold md:text-5xl">Download PublishRank</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Free, open-source WordPress SEO for businesses and websites of every kind. Version{" "}
-              {CURRENT_RELEASE} adds a unified Classic Editor dock, Media tab and image licence
-              metadata, expands search and social previews, and introduces the publishrank/v1 REST
-              API. It also tightens SEO-edit permissions, privacy and analytics limits. The included
-              validation report records checks on WordPress 7.1.5, PHP 8.3 and SQLite and lists the
-              environments and checks that were not performed.
+              {CURRENT_RELEASE} corrects News sitemap dates, adds server-side Do Not Track / Global
+              Privacy Control handling and visitor opt-out for first-party analytics, protects
+              editorial REST data, and improves sitemap freshness and article-score feedback. The
+              supplied report records checks on disposable WordPress 7.1.5, PHP 8.4.28 and SQLite;
+              it lists untested environments and does not describe a test of the owner's live site.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <DownloadLink
@@ -128,10 +128,10 @@ function DownloadPage() {
               </a>
             </div>
             <a
-              href="/reports/publishrank-2.26.2-release-report.md"
+              href="/reports/publishrank-2.27.0-release-report.md"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the 2.26.2 validation report{" "}
+              Read the 2.27.0 validation report{" "}
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
             </a>
             <div aria-live="polite" className="mt-4 min-h-6 text-sm">
