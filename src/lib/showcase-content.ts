@@ -87,36 +87,48 @@ export const photoFallback = "/brand/publishrank-features-showcase.jpg";
 
 export const faqs = [
   {
-    q: "Is PublishRank really free?",
-    a: "Yes. PublishRank is a free, open-source WordPress SEO plugin. You can download the latest release directly from GitHub without creating an account.",
+    q: "What does PublishRank do for WordPress search visibility?",
+    a: "PublishRank gives WordPress site teams controls for SEO titles, descriptions, canonical and robots directives, structured data, XML and News sitemaps, redirects, and technical checks. Search engines decide what to crawl, index and rank.",
   },
   {
-    q: "How do I install it?",
-    a: `Download ${DOWNLOAD_FILE}, then in WordPress go to Plugins → Add New → Upload Plugin, choose the ZIP, install and activate. Follow the illustrated guide at ${SITE_URL}/install, then run the Setup Wizard. Test on a staging copy first.`,
+    q: "What changed in PublishRank 2.27.1?",
+    a: "It fixes stale cached WordPress toolbar CSS and doubled icons after a core update when Hide the WordPress version is enabled. Core CSS and JavaScript URLs keep an opaque cache token that changes with each core release.",
   },
   {
-    q: "Can I use it alongside Yoast SEO or Rank Math?",
-    a: "Run only one plugin as the owner of titles, canonicals, schema and sitemaps. PublishRank’s Technical health panel flags other SEO plugins so you can avoid duplicate output.",
+    q: "How does version hiding keep core assets cacheable?",
+    a: "When Hide the WordPress version is on, WordPress core CSS and JavaScript URLs retain an opaque token instead of the version number. The token changes with each core release so browsers and CDNs can request fresh files without seeing the version.",
   },
   {
-    q: "Does it guarantee rankings, rich results or Google News inclusion?",
-    a: "No. Sitemaps, schema and metadata help search engines understand and discover your content, but no plugin can guarantee rankings, rich results, Discover placement or AI citations.",
+    q: "Which WordPress and PHP versions does 2.27.1 list?",
+    a: "The package requires WordPress 6.3 or later and PHP 7.4 or later. It lists WordPress 7.1 as tested up to.",
   },
   {
-    q: "Will it migrate my existing SEO settings?",
-    a: "Yes. PublishRank includes field-aware import and export for Yoast SEO and Rank Math, with dry-run previews, selected-field controls, merge or overwrite policies, rollback snapshots and normalized JSON portability between sites. Test on staging first and validate titles, descriptions, canonicals, robots, social metadata and focus keywords before switching production output.",
+    q: "Does the WordPress 7.2 report mean full compatibility testing?",
+    a: "No. The 2.27.1 release notes identify WordPress 7.2 as the reproduction environment for the toolbar-cache issue. The package still lists tested up to WordPress 7.1.",
   },
   {
-    q: "What does the download contain?",
-    a: `The WordPress plugin package for the current release, ${DOWNLOAD_FILE}. If a download does not start, open the GitHub releases page and choose the current asset manually.`,
+    q: "Who can use PublishRank?",
+    a: "PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, blogs, creators, publishers and newsrooms. Newsroom workflows are optional.",
   },
   {
-    q: "Does the plugin send my site data anywhere?",
-    a: "Optional integrations such as IndexNow, Search Console reports and Google’s Preferred Sources script contact those services only when you enable and configure them. Review each feature before enabling it.",
+    q: "Can PublishRank run with another SEO plugin?",
+    a: "Yes, but assign one plugin to manage each output type, such as titles, canonicals, schema and sitemaps. Check a public page for duplicate output after changing settings.",
   },
   {
-    q: "How do I get help?",
-    a: "Start with the documentation and troubleshooting guide, then use the contact form or open an issue on GitHub with the affected URL and steps to reproduce.",
+    q: "Does PublishRank guarantee indexing, rankings or rich results?",
+    a: "No. Metadata, schema and sitemaps provide technical signals, but search engines control crawling, indexing, ranking and rich-result display. PublishRank does not guarantee traffic or Google News inclusion.",
+  },
+  {
+    q: "How do I install or update PublishRank?",
+    a: `Download ${DOWNLOAD_FILE}, then use Plugins → Add New → Upload Plugin in WordPress. Install and activate the ZIP, follow the illustrated guide at ${SITE_URL}/install, and test updates on a staging copy first.`,
+  },
+  {
+    q: "Where can I get the source and release history?",
+    a: `The current plugin ZIP is ${DOWNLOAD_FILE}. The GitHub repository contains the source and release assets, and the WordPress.org listing is available from the site navigation.`,
+  },
+  {
+    q: "Where can I find installation help?",
+    a: `Use the illustrated installation guide at ${SITE_URL}/install and the documentation linked from the PublishRank site. For release-specific changes, read the current changelog and release report.`,
   },
 ] as const;
 

@@ -103,39 +103,15 @@ const workflowSteps = [
 
 const releaseHighlights = [
   {
-    Icon: Newspaper,
-    title: "News sitemap publication dates stay original",
-    text: "Editing an older article no longer makes it look newly published in the News sitemap. The existing configurable freshness window remains in effect.",
+    Icon: Code2,
+    title: "Core asset URLs keep a non-revealing cache token",
+    text: "When Hide the WordPress version is enabled, core CSS and JavaScript URLs keep an opaque token that changes per core release. This avoids stale toolbar CSS and doubled icons after a core update.",
     wide: true,
   },
   {
     Icon: ShieldCheck,
-    title: "Clearer first-party analytics privacy controls",
-    text: "Do Not Track and Global Privacy Control are checked on the server; visitors can opt out, visitor codes expire after one day, and aggregate retention is configurable.",
-    wide: false,
-  },
-  {
-    Icon: Lock,
-    title: "Editorial SEO data stays private by default",
-    text: "Protected PublishRank post metadata is withheld from anonymous core REST requests, and public keywords no longer include editorial focus terms by default.",
-    wide: false,
-  },
-  {
-    Icon: Code2,
-    title: "More reliable sitemap freshness at scale",
-    text: "Site-address, permalink and excluded-category changes invalidate the relevant cache; large sitemap indexes follow their current shard totals.",
-    wide: false,
-  },
-  {
-    Icon: ListChecks,
-    title: "SEO scores explain their ceilings",
-    text: "Short articles and posts with several failed checks receive a lower score ceiling, with a note explaining the result.",
-    wide: false,
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Reported checks, with limits stated",
-    text: "The supplied report records 321 integration checks and 161 browser checks on disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite. The new test scripts are absent from the published source, so totals cannot be rerun from it; the owner's live site was not tested.",
+    title: "A targeted WordPress 7.2 reproduction",
+    text: "The supplied release details record the cache-token issue on WordPress 7.2. Package metadata still lists tested up to WordPress 7.1; the reproduction is not broad 7.2 compatibility coverage.",
     wide: true,
   },
 ] as const;
@@ -361,7 +337,7 @@ function Index() {
           </ul>
         </section>
 
-        {/* Proof band */}
+        {/* Release package facts */}
         <section
           aria-labelledby="proof-title"
           className="proof-band mt-10 px-6 py-10 md:px-10 md:py-12"
@@ -369,48 +345,46 @@ function Index() {
         >
           <div className="relative grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:items-center">
             <div>
-              <p className="eyebrow eyebrow--night">
-                2.26.2 validation report · free and open source
-              </p>
+              <p className="eyebrow eyebrow--night">2.27.1 package report · free and open source</p>
               <h2
                 id="proof-title"
                 className="mt-3 text-3xl font-extrabold leading-tight md:text-4xl"
               >
-                Verified workflows, with test limits stated.
+                Package details, without inflated test claims.
               </h2>
               <p className="mt-3 text-sm leading-6 opacity-80">
-                The included report records WordPress 7.1.5, PHP 8.3 and SQLite checks on a sandbox
-                site, including editor, media, REST, analytics and schema workflows. It is not
-                production-host testing and lists environments and checks that were not performed.
+                The report verifies the supplied ZIP and its file-level comparison with 2.27.0. No
+                plugin runtime or site-compatibility tests were run for this website update. The
+                package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.
               </p>
             </div>
             <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2" data-gsap-stagger>
               <div className="proof-stat">
-                <dt className="sr-only">PHP files linted with zero reported errors</dt>
+                <dt className="sr-only">Files in the supplied plugin ZIP</dt>
                 <dd>
-                  <span className="proof-value">266</span>
-                  <p className="proof-label">PHP files linted in the report with zero errors</p>
+                  <span className="proof-value">385</span>
+                  <p className="proof-label">files in the supplied ZIP</p>
                 </dd>
               </div>
               <div className="proof-stat">
-                <dt className="sr-only">Generated fixture pages checked for schema output</dt>
+                <dt className="sr-only">Package files changed from 2.27.0</dt>
                 <dd>
-                  <span className="proof-value">52</span>
-                  <p className="proof-label">generated fixture pages checked for schema output</p>
+                  <span className="proof-value">5</span>
+                  <p className="proof-label">package files changed from 2.27.0</p>
                 </dd>
               </div>
               <div className="proof-stat">
-                <dt className="sr-only">Distinct schema types covered by fixture checks</dt>
-                <dd>
-                  <span className="proof-value">67</span>
-                  <p className="proof-label">distinct schema types covered by fixture checks</p>
-                </dd>
-              </div>
-              <div className="proof-stat">
-                <dt className="sr-only">PHP lint errors reported on those files</dt>
+                <dt className="sr-only">Paths added compared with 2.27.0</dt>
                 <dd>
                   <span className="proof-value">0</span>
-                  <p className="proof-label">PHP lint errors reported on those 266 files</p>
+                  <p className="proof-label">paths added</p>
+                </dd>
+              </div>
+              <div className="proof-stat">
+                <dt className="sr-only">Paths removed compared with 2.27.0</dt>
+                <dd>
+                  <span className="proof-value">0</span>
+                  <p className="proof-label">paths removed</p>
                 </dd>
               </div>
             </dl>
@@ -430,9 +404,9 @@ function Index() {
                 Search, site protection and editorial tools in one WordPress plugin.
               </h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">
-                Review the 2.26.2 editor, media, preview and REST API updates. The included report
-                describes sandbox testing and its limits; it does not claim production-host testing
-                or universal compatibility.
+                Version 2.27.1 fixes stale cached core toolbar CSS and doubled icons after a core
+                update when Hide the WordPress version is enabled. Its opaque cache token changes
+                per core release without revealing the version.
               </p>
             </div>
             <Link

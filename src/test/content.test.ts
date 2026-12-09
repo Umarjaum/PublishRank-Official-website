@@ -20,7 +20,7 @@ import {
   SITE_DESCRIPTION,
   SITE_TAGLINE,
 } from "@/lib/site";
-import { brandCards, screenshots, softwareSchema } from "@/lib/showcase-content";
+import { brandCards, faqs, screenshots, softwareSchema } from "@/lib/showcase-content";
 import { createNewsSitemapXml } from "@/routes/news-sitemap[.]xml";
 import { createSitemapXml } from "@/routes/sitemap[.]xml";
 
@@ -34,9 +34,9 @@ describe("content", () => {
     expect(localSeo?.items.some((item) => item.includes("Retail & shopping (30)"))).toBe(true);
   });
 
-  it("points downloads at the versioned 2.27.0 release package", () => {
-    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-2.27.0.zip");
-    expect(CURRENT_RELEASE).toBe("2.27.0");
+  it("points downloads at the versioned 2.27.1 release package", () => {
+    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-2.27.1.zip");
+    expect(CURRENT_RELEASE).toBe("2.27.1");
   });
 
   it("includes a supplied screenshot for every installation guide step", () => {
@@ -79,10 +79,13 @@ describe("content", () => {
     const login = featureCatalog.find((category) => category.id === "login");
     expect(login?.badge).toBeUndefined();
     expect(login?.summary.toLowerCase()).not.toContain("new in");
-    const current = featureCatalog.find((category) => category.id === "release-2.27.0");
-    expect(current?.badge).toBe("CURRENT · 2.27.0");
-    expect(current?.items.join(" ")).toContain("News sitemap");
-    expect(current?.items.join(" ")).toContain("Do Not Track");
+    const current = featureCatalog.find((category) => category.id === "release-2.27.1");
+    expect(current?.badge).toBe("CURRENT · 2.27.1");
+    expect(current?.items.join(" ")).toContain("opaque, non-revealing cache token");
+    const previous270 = featureCatalog.find((category) => category.id === "release-2.27.0");
+    expect(previous270?.badge).toBe("2.27.0");
+    expect(previous270?.items.join(" ")).toContain("News sitemap");
+    expect(previous270?.items.join(" ")).toContain("Do Not Track");
     const previous262 = featureCatalog.find((category) => category.id === "release-2.26.2");
     expect(previous262?.badge).toBe("2.26.2");
     expect(previous262?.items.join(" ")).toContain("Classic Editor");
@@ -115,6 +118,15 @@ describe("content", () => {
     expect(featureText).toContain("schema aggregator endpoint");
     expect(featureText).toContain("llms.txt");
     expect(featureText).toContain("rolling out soon");
+  });
+
+  it("answers the current release, cache-token and declared-version FAQs", () => {
+    const faqText = faqs.map(({ q, a }) => `${q} ${a}`).join(" ");
+    expect(faqText).toContain("What changed in PublishRank 2.27.1?");
+    expect(faqText).toContain("opaque cache token");
+    expect(faqText).toContain("WordPress 6.3 or later and PHP 7.4 or later");
+    expect(faqText).toContain("tested up to WordPress 7.1");
+    expect(faqText).toContain("WordPress 7.2 as the reproduction environment");
   });
 
   it("has complete content and render profiles for every legal page", () => {

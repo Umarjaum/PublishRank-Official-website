@@ -28,6 +28,26 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 
 export const releases: Release[] = [
   {
+    version: "2.27.1",
+    date: "2026-12-08",
+    title: "PublishRank SEO 2.27.1 — core asset cache token fix",
+    summary:
+      "Fixes stale cached WordPress toolbar CSS and doubled icons after a core update when Hide the WordPress version is enabled. Core CSS/JS URLs keep a non-revealing opaque token that changes per core release. The supplied package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; the targeted WordPress 7.2 reproduction is not broad compatibility testing.",
+    minimumWp: "6.3",
+    minimumPhp: "7.4",
+    testedUpTo: "7.1",
+    changes: [
+      {
+        kind: "fix",
+        text: "When Hide the WordPress version is enabled, WordPress core CSS and JavaScript URLs retain an opaque, non-revealing cache token that changes with each core release. This prevents stale cached toolbar CSS and doubled icons after a core update.",
+      },
+      {
+        kind: "compatibility",
+        text: "The supplied package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The targeted fix was reproduced on WordPress 7.2; this does not establish broad compatibility or general test coverage through 7.2.",
+      },
+    ],
+  },
+  {
     version: "2.27.0",
     date: "2026-12-07",
     title: "PublishRank SEO 2.27.0 — privacy, News sitemaps and reliability",

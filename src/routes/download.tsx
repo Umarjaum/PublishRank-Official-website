@@ -84,11 +84,10 @@ function DownloadPage() {
             <h1 className="mt-3 text-4xl font-extrabold md:text-5xl">Download PublishRank</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Free, open-source WordPress SEO for businesses and websites of every kind. Version{" "}
-              {CURRENT_RELEASE} corrects News sitemap dates, adds server-side Do Not Track / Global
-              Privacy Control handling and visitor opt-out for first-party analytics, protects
-              editorial REST data, and improves sitemap freshness and article-score feedback. The
-              supplied report records checks on disposable WordPress 7.1.5, PHP 8.4.28 and SQLite;
-              it lists untested environments and does not describe a test of the owner's live site.
+              {CURRENT_RELEASE} fixes stale cached WordPress toolbar CSS and doubled icons after a
+              core update when Hide the WordPress version is enabled. The opaque token on core CSS
+              and JavaScript URLs changes with each core release without revealing the version.
+              Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <DownloadLink
@@ -128,11 +127,10 @@ function DownloadPage() {
               </a>
             </div>
             <a
-              href="/reports/publishrank-2.27.0-release-report.md"
+              href="/reports/publishrank-2.27.1-release-report.md"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the 2.27.0 validation report{" "}
-              <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              Read the 2.27.1 release report <ExternalLink aria-hidden="true" className="h-4 w-4" />
             </a>
             <div aria-live="polite" className="mt-4 min-h-6 text-sm">
               {started && (
@@ -198,14 +196,14 @@ function DownloadPage() {
                 "More than 40 WordPress SEO tools for business, site and publishing workflows",
                 "Mastodon sharing, profile verification and a copyable rel=me HTML-head snippet",
                 "Administrator-only Mastodon token reveal and resilient post confirmation",
-                `New in ${CURRENT_RELEASE}: a unified Classic Editor dock and safer block-editor save bridge`,
+                `New in ${CURRENT_RELEASE}: core CSS and JavaScript URLs keep a per-release opaque cache token when WordPress version hiding is enabled`,
                 "Edit SEO permission checks and more private REST editorial data",
                 "Media tab with in-place metadata, conflict checks, social image controls and safe URL dry runs",
                 "Image licence metadata for credits, creators, copyright, licence and acquisition pages",
                 "Google and Bing search previews plus Facebook, LinkedIn, WhatsApp and X social simulations",
                 "publishrank/v1 REST endpoints for SEO, analysis, head output, schema and sitemaps",
                 "Analytics collection rate limiting and long-path rejection",
-                "Validation report documents the test environment and explicitly lists checks not performed",
+                "Release report documents the supplied ZIP contents and file-level changes from 2.27.0",
                 "News and XML sitemaps, connected structured data, metadata and social previews",
                 "SEO Inspector, redirects, 404 monitoring, WooCommerce SEO and optional publishing workflows",
                 "Free core edition, open source",

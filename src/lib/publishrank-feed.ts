@@ -21,13 +21,13 @@ export const announcements: {
   path: string;
 }[] = [
   {
-    id: "release-2-27-0",
-    title: "PublishRank SEO 2.27.0 is available",
+    id: "release-2-27-1",
+    title: "PublishRank SEO 2.27.1 is available",
     summary:
-      "News sitemap date fixes, server-side DNT/GPC and visitor opt-out, stronger REST privacy, and more reliable large sitemaps. The report records disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite checks and explicitly lists untested areas.",
+      "Fixes stale cached WordPress toolbar CSS and doubled icons after core updates when Hide the WordPress version is enabled. Core CSS/JS URLs retain an opaque, non-revealing token that changes per core release. Metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; a targeted WordPress 7.2 reproduction is not broad compatibility testing.",
     level: "important",
-    published_at: "2026-12-07T00:00:00Z",
-    path: `/changelog#${releaseAnchor("2.27.0")}`,
+    published_at: "2026-12-08T00:00:00Z",
+    path: `/changelog#${releaseAnchor("2.27.1")}`,
   },
 ];
 
@@ -165,8 +165,8 @@ export function buildFeed(): PublishRankFeed {
       { id: "documentation", title: "Documentation", url: `${SITE_URL}/documentation` },
       {
         id: "release-report",
-        title: "2.27.0 validation report",
-        url: `${SITE_URL}/reports/publishrank-2.27.0-release-report.md`,
+        title: "2.27.1 release report",
+        url: `${SITE_URL}/reports/publishrank-2.27.1-release-report.md`,
       },
       { id: "video", title: "Product video", url: `${SITE_URL}/video` },
       { id: "changelog", title: "Full release history", url: `${SITE_URL}/changelog` },

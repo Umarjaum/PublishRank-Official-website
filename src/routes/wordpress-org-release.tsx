@@ -15,6 +15,18 @@ import {
 
 const launchFeatures: Array<{ title: string; description: string; badge?: string }> = [
   {
+    title: "Core asset cache token fix",
+    description:
+      "When Hide the WordPress version is enabled, core CSS and JavaScript URLs keep an opaque token that changes per core release. This fixes stale cached toolbar CSS and doubled icons after a core update.",
+    badge: "2.27.1",
+  },
+  {
+    title: "Package requirements and tested-up-to metadata",
+    description:
+      "The supplied package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The targeted fix was reproduced on WordPress 7.2, which is not broad compatibility testing.",
+    badge: "2.27.1",
+  },
+  {
     title: "News sitemap uses original publication dates",
     description:
       "Editing an old article no longer makes it newly eligible; the configurable publication freshness window is preserved.",
@@ -83,7 +95,7 @@ export const Route = createFileRoute("/wordpress-org-release")({
     pageSeo(
       "/wordpress-org-release",
       `PublishRank SEO ${CURRENT_RELEASE} — WordPress SEO Plugin`,
-      `Free, open-source WordPress SEO for businesses and publishers. Review the ${CURRENT_RELEASE} validation report for its test environment, findings and untested areas.`,
+      `PublishRank SEO ${CURRENT_RELEASE} fixes stale cached WordPress core toolbar assets when version hiding is enabled. Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.`,
       {
         rawTitle: true,
         keywords: WORDPRESS_RELEASE_TAGS.join(", "),
@@ -99,7 +111,7 @@ export const Route = createFileRoute("/wordpress-org-release")({
             alternateName: "PublishRank SEO",
             url: `${SITE_URL}/wordpress-org-release`,
             description:
-              "Free, open-source WordPress SEO for businesses, publishers and websites. The current release report documents its test environment, results and untested areas; compatibility can vary by site setup.",
+              "Free, open-source WordPress SEO for businesses, publishers and websites. PublishRank 2.27.1 fixes core asset cache-token behavior when WordPress version hiding is enabled. Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.",
             applicationCategory: "SEO",
             operatingSystem: "WordPress",
             isAccessibleForFree: true,
@@ -134,19 +146,15 @@ function WordPressOrgRelease() {
               PublishRank SEO for WordPress is a free and open-source plugin for businesses, stores,
               service providers, creators, publishers and sites of every kind. It combines technical
               SEO, Local SEO, WooCommerce SEO and security with optional newsroom workflows. Find
-              the official listing and install it directly from your WordPress dashboard. The
-              supplied 2.27.0 report records 321 integration checks and 161 browser checks on a
-              disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite site and lists untested runtimes and
-              integrations. The new test-harness files named in that report are absent from the
-              published source tree, so those results cannot be independently rerun from it. The
-              owner's live site was not tested; hosting, themes and other plugins can still affect
-              compatibility.
+              the official listing and install it directly from your WordPress dashboard. Version
+              2.27.1 fixes stale cached toolbar CSS and doubled icons after a core update when Hide
+              the WordPress version is enabled. Package metadata declares WordPress 6.3+, PHP 7.4+
+              and tested up to WordPress 7.1. The targeted fix was reproduced on WordPress 7.2; this
+              does not establish broad compatibility testing through 7.2.
             </p>
             <p className="mt-3 max-w-3xl text-sm font-semibold text-brand">
-              New in {CURRENT_RELEASE}: corrected News sitemap dates, server-side analytics privacy
-              signals and opt-out, stronger REST privacy, more reliable sitemap caches and clearer
-              SEO score ceilings. See the report for its findings and limits; no WordPress plugin
-              can guarantee identical behavior on every site setup.
+              New in {CURRENT_RELEASE}: core CSS and JavaScript URLs retain a non-revealing cache
+              token that changes with each core release when version hiding is enabled.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild className="rounded-full">
@@ -166,10 +174,10 @@ function WordPressOrgRelease() {
               </Button>
             </div>
             <a
-              href="/reports/publishrank-2.27.0-release-report.md"
+              href="/reports/publishrank-2.27.1-release-report.md"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the full 2.27.0 validation report <ExternalLink aria-hidden="true" />
+              Read the 2.27.1 release report <ExternalLink aria-hidden="true" />
             </a>
             <ul aria-label="PublishRank topics" className="mt-7 flex flex-wrap gap-2">
               {WORDPRESS_RELEASE_TAGS.map((tag) => (
@@ -186,11 +194,11 @@ function WordPressOrgRelease() {
 
         <section className="site-width py-10" aria-labelledby="release-screenshots-title">
           <h2 id="release-screenshots-title" className="text-2xl font-extrabold">
-            PublishRank 2.27.0 interface evidence
+            PublishRank 2.27.0 historical interface evidence
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
-            These supplied screenshots show a disposable WordPress test site with demo data; they
-            are not customer or production records. The validation report documents the test scope.
+            These screenshots and their report belong to the previous 2.27.0 release. They show a
+            disposable WordPress test site with demo data, not customer or production records.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <figure className="overflow-hidden rounded-xl border bg-card">

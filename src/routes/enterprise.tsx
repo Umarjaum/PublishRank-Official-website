@@ -12,20 +12,36 @@ import { absoluteUrl } from "@/lib/site";
 
 const enterpriseFaqs = [
   {
-    q: "What does enterprise-ready mean for a publisher?",
-    a: "It means the workflow is understandable, observable and maintainable across editorial, technical and leadership teams. PublishRank provides publisher-first checks and controls, but every organization should validate them on its own WordPress stack.",
+    q: "What does PublishRank 2.27.1 change for WordPress administrators?",
+    a: "When Hide the WordPress version is enabled, WordPress core CSS and JavaScript URLs keep an opaque per-release cache token. This fixes stale toolbar CSS and doubled icons after a core update.",
+  },
+  {
+    q: "How does Hide the WordPress version affect core asset URLs?",
+    a: "The URLs retain a non-revealing token instead of exposing the WordPress version. The token changes with each core release, so browser and CDN caches can fetch updated files.",
+  },
+  {
+    q: "Which WordPress and PHP versions does the package list?",
+    a: "PublishRank 2.27.1 requires WordPress 6.3+ and PHP 7.4+, and lists WordPress 7.1 as tested up to.",
+  },
+  {
+    q: "Was the 2.27.1 fix tested as general WordPress 7.2 compatibility?",
+    a: "No. The release notes say the toolbar-cache issue was reproduced on WordPress 7.2. The package metadata still lists WordPress 7.1 as tested up to.",
+  },
+  {
+    q: "What does PublishRank provide to publishing teams?",
+    a: "It provides WordPress SEO metadata, connected structured data, XML and News sitemaps, redirects, diagnostics and optional newsroom workflows. Teams can review how these tools fit their content and publishing process.",
+  },
+  {
+    q: "How should an enterprise team deploy a plugin update?",
+    a: "Test the update on a staging copy, check representative templates and editor workflows, and document the current owners of metadata, schema and sitemaps before changing production settings.",
   },
   {
     q: "Can PublishRank guarantee rankings or Google News inclusion?",
-    a: "No. Sitemaps, metadata and structured data support discovery and understanding, but no plugin can guarantee rankings, inclusion, rich results, Discover placement or AI citations.",
+    a: "No. Search engines decide what to crawl, index and rank. PublishRank supplies SEO controls and diagnostics but cannot guarantee rankings, traffic, rich results or Google News inclusion.",
   },
   {
-    q: "How should a larger team roll out PublishRank?",
-    a: "Start on staging, document current SEO ownership, test representative templates and articles, and roll out in a measured sequence. Keep a rollback plan for metadata, schema, sitemap and redirect changes.",
-  },
-  {
-    q: "Does enterprise content require invented proof points?",
-    a: "No. Responsible enterprise content should explain workflow, controls and limitations without inventing customer logos, performance claims, review counts or named teams.",
+    q: "Can a team use PublishRank alongside another SEO plugin?",
+    a: "Yes, but give one plugin ownership of each output type, including titles, canonicals, schema and sitemaps. Validate a public page for duplicate output after configuration changes.",
   },
 ];
 export const Route = createFileRoute("/enterprise")({

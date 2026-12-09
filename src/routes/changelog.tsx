@@ -165,6 +165,15 @@ function ChangelogPage() {
                     </p>
                   </header>
                   <p className="mt-3 leading-7 text-muted-foreground">{release.summary}</p>
+                  {release.version === "2.27.1" && (
+                    <a
+                      href="/reports/publishrank-2.27.1-release-report.md"
+                      className="mt-4 inline-flex items-center gap-2 font-semibold text-brand hover:underline"
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      Read the 2.27.1 release report
+                    </a>
+                  )}
                   {release.version === "2.27.0" && (
                     <a
                       href="/reports/publishrank-2.27.0-release-report.md"

@@ -758,11 +758,19 @@ Integration testing considerations`),
   },
 
   {
+    id: "release-2.27.1",
+    title: "2.27.1 Release — WordPress core asset cache token fix",
+    summary:
+      "Fixes stale cached toolbar CSS and doubled icons after a core update when Hide the WordPress version is enabled.",
+    badge: "CURRENT · 2.27.1",
+    items: releaseChangeTexts("2.27.1"),
+  },
+  {
     id: "release-2.27.0",
     title: "2.27.0 Release — privacy, News sitemaps and reliability",
     summary:
-      "Source-backed 2.27.0 changes, with the report's disposable test environment and untested scope kept explicit.",
-    badge: "CURRENT · 2.27.0",
+      "Historical 2.27.0 changes, with the report's disposable test environment and untested scope kept explicit.",
+    badge: "2.27.0",
     items: releaseChangeTexts("2.27.0"),
   },
   {

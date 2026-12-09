@@ -62,8 +62,8 @@ function VideoWatchPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             This 90-second video shows the 2.26.0 interface and is retained as historical product
-            context. It is not a video of the current 2.27.0 release. Read the current changelog for
-            the latest News sitemap, analytics privacy, REST and reliability changes.
+            context. It is not a video of the current 2.27.1 release. Read the current changelog for
+            the WordPress core asset cache-token fix and package compatibility metadata.
           </p>
         </header>
 
