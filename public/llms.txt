@@ -1,11 +1,11 @@
 # PublishRank SEO for WordPress
-> PublishRank SEO 2.27.1 is a free, open-source WordPress SEO plugin for businesses, stores, service providers, creators, publishers and websites of every kind. This release fixes stale cached WordPress toolbar CSS and doubled icons after a core update when Hide the WordPress version is enabled. Core CSS and JavaScript URLs retain an opaque, non-revealing cache token that changes per core release. Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; the targeted WordPress 7.2 reproduction is not broad compatibility testing.
+> PublishRank SEO 2.28.0 is a free, open-source WordPress SEO plugin for businesses, stores, service providers, creators, publishers and websites of every kind. This release shortens the admin menu and block-editor SEO panel, adds one-save Minor edit for typo fixes on published posts, and makes editor fields read-only for users without Edit SEO permission. Package metadata lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; the supplied WordPress 7.2 / PHP 8.4 / SQLite test note is release-specific.
 
 ## Key pages
 - [Home](https://publishrankseo.vercel.app/): PublishRank SEO for WordPress, for websites of every kind
 - [Features](https://publishrankseo.vercel.app/features): Product features and Local SEO business options
-- [2.27.1 release notes](https://publishrankseo.vercel.app/changelog#v2-27-1): core asset cache-token fix and package metadata
-- [2.27.1 release report](https://publishrankseo.vercel.app/reports/publishrank-2.27.1-release-report.md): supplied ZIP integrity and file-level comparison scope
+- [2.28.0 release notes](https://publishrankseo.vercel.app/changelog#v2-28-0): minor edits, editor improvements and package metadata
+- [2.28.0 release report](https://publishrankseo.vercel.app/reports/publishrank-2.28.0-release-report.md): package integrity, file-level comparison, tests and limits
 - [Historical 2.27.0 release report](https://publishrankseo.vercel.app/reports/publishrank-2.27.0-release-report.md): validation record for the previous release
 - [Earlier 2.26.0 release video](https://publishrankseo.vercel.app/video): 90-second walkthrough of a previous release
 - [Enterprise](https://publishrankseo.vercel.app/enterprise): Enterprise operating model and rollout guidance
@@ -19,9 +19,9 @@
 - [Contact](https://publishrankseo.vercel.app/contact): Questions, bug reports and partnerships
 
 ## Notes
-- Current version: 2.27.1
+- Current version: 2.28.0
 - Release status: free and open source; package metadata declares WordPress 6.3+, PHP 7.4+, tested up to WordPress 7.1
-- Download: https://publishrankseo.vercel.app/downloads/PublishRank-2.27.1.zip
+- Download: https://publishrankseo.vercel.app/downloads/PublishRank-2.28.0.zip
 - Official WordPress.org listing: https://wordpress.org/plugins/publishrank/
 - Source and issues: https://github.com/Umarjaum/PublishRank
 - Founder and developer: https://umarjaum.vercel.app

@@ -8,7 +8,7 @@ export const UMARJAUM_EMAIL = "UmarJaum@gmail.com";
 export const SITE_TAGLINE = "Open-Source WordPress SEO for Every Website";
 export const SITE_DESCRIPTION =
   "PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, creators and publishers. Release-specific test results and limitations are documented in the report for each version. Hosting, theme and plugin combinations can still affect compatibility.";
-export const HOME_SEO_DESCRIPTION = `PublishRank SEO ${latestRelease.version}, a WordPress SEO plugin, fixes stale cached core toolbar assets when version hiding is enabled. Requirements: WordPress 6.3+, PHP 7.4+.`;
+export const HOME_SEO_DESCRIPTION = `PublishRank SEO is a WordPress SEO plugin. ${latestRelease.version} adds one-save Minor edit, a shorter admin menu and permission-aware controls. WordPress 6.3+, PHP 7.4+.`;
 /** Latest plugin version, read from the release list (src/lib/releases.ts). */
 export const CURRENT_RELEASE = latestRelease.version;
 export const REPO_URL = "https://github.com/Umarjaum/PublishRank";

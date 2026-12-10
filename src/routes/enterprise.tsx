@@ -12,20 +12,20 @@ import { absoluteUrl } from "@/lib/site";
 
 const enterpriseFaqs = [
   {
-    q: "What does PublishRank 2.27.1 change for WordPress administrators?",
-    a: "When Hide the WordPress version is enabled, WordPress core CSS and JavaScript URLs keep an opaque per-release cache token. This fixes stale toolbar CSS and doubled icons after a core update.",
+    q: "What does PublishRank 2.28.0 change for WordPress administrators?",
+    a: "It shortens the admin menu and block-editor SEO panel, adds one-save Minor edit for typo fixes on published content, and makes SEO fields read-only for users without Edit SEO permission.",
   },
   {
-    q: "How does Hide the WordPress version affect core asset URLs?",
-    a: "The URLs retain a non-revealing token instead of exposing the WordPress version. The token changes with each core release, so browser and CDN caches can fetch updated files.",
+    q: "How does Minor edit work?",
+    a: "It keeps the last real modified date for one save on a published post. It never changes the publication date, is skipped if the headline, date or status changes, and records each use.",
   },
   {
     q: "Which WordPress and PHP versions does the package list?",
-    a: "PublishRank 2.27.1 requires WordPress 6.3+ and PHP 7.4+, and lists WordPress 7.1 as tested up to.",
+    a: "PublishRank 2.28.0 requires WordPress 6.3+ and PHP 7.4+, and lists WordPress 7.1 as tested up to.",
   },
   {
-    q: "Was the 2.27.1 fix tested as general WordPress 7.2 compatibility?",
-    a: "No. The release notes say the toolbar-cache issue was reproduced on WordPress 7.2. The package metadata still lists WordPress 7.1 as tested up to.",
+    q: "Does the 2.28.0 test note establish general WordPress 7.2 compatibility?",
+    a: "No. It describes a targeted sandbox run on WordPress 7.2, PHP 8.4 and SQLite. The package still lists tested up to WordPress 7.1; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
   },
   {
     q: "What does PublishRank provide to publishing teams?",

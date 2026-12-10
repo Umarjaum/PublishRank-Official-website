@@ -91,20 +91,20 @@ export const faqs = [
     a: "PublishRank gives WordPress site teams controls for SEO titles, descriptions, canonical and robots directives, structured data, XML and News sitemaps, redirects, and technical checks. Search engines decide what to crawl, index and rank.",
   },
   {
-    q: "What changed in PublishRank 2.27.1?",
-    a: "It fixes stale cached WordPress toolbar CSS and doubled icons after a core update when Hide the WordPress version is enabled. Core CSS and JavaScript URLs keep an opaque cache token that changes with each core release.",
+    q: "What changed in PublishRank 2.28.0?",
+    a: "The admin menu and block-editor SEO panel are shorter. A one-save Minor edit option preserves the modified date for typo fixes on published content. Users without the Edit SEO permission now see read-only SEO fields in the block editor.",
   },
   {
-    q: "How does version hiding keep core assets cacheable?",
-    a: "When Hide the WordPress version is on, WordPress core CSS and JavaScript URLs retain an opaque token instead of the version number. The token changes with each core release so browsers and CDNs can request fresh files without seeing the version.",
+    q: "How does Minor edit work?",
+    a: "Minor edit applies to one save of a published post in either editor. It keeps the last real modified date, never changes the publication date, is skipped if the headline, date or status changes, and records who used it and when.",
   },
   {
-    q: "Which WordPress and PHP versions does 2.27.1 list?",
-    a: "The package requires WordPress 6.3 or later and PHP 7.4 or later. It lists WordPress 7.1 as tested up to.",
+    q: "Which WordPress and PHP versions does 2.28.0 list?",
+    a: "The package requires WordPress 6.3 or later and PHP 7.4 or later. It lists WordPress 7.1 as tested up to. The supplied test note reports targeted WordPress 7.2, PHP 8.4 and SQLite checks; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
   },
   {
-    q: "Does the WordPress 7.2 report mean full compatibility testing?",
-    a: "No. The 2.27.1 release notes identify WordPress 7.2 as the reproduction environment for the toolbar-cache issue. The package still lists tested up to WordPress 7.1.",
+    q: "Does the 2.28.0 test note establish general WordPress 7.2 compatibility?",
+    a: "No. It describes a targeted sandbox run with WordPress 7.2, PHP 8.4 and SQLite. The package still lists tested up to WordPress 7.1.",
   },
   {
     q: "Who can use PublishRank?",

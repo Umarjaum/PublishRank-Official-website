@@ -28,6 +28,38 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 
 export const releases: Release[] = [
   {
+    version: "2.28.0",
+    date: "2026-12-10",
+    title: "PublishRank SEO 2.28.0 — minor edits and a more focused editor",
+    summary:
+      "Shortens the admin menu and block-editor SEO panel, adds one-save Minor edit for typo fixes on published content, and makes the SEO panel read-only for users without Edit SEO. Package metadata lists WordPress 6.3+, PHP 7.4+ and tested up to 7.1. The supplied status reports targeted WordPress 7.2/PHP 8.4/SQLite checks; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
+    minimumWp: "6.3",
+    minimumPhp: "7.4",
+    testedUpTo: "7.1",
+    changes: [
+      {
+        kind: "improvement",
+        text: "Admin navigation groups less-used screens under a collapsed More tools section. No screen or direct link was removed.",
+      },
+      {
+        kind: "improvement",
+        text: "The block-editor SEO panel fits six tabs on one row, uses a compact score summary and opens check explanations on demand.",
+      },
+      {
+        kind: "feature",
+        text: "Minor edit preserves the modified date for one save on a published post. It is skipped when the headline, publication date or status changes and records each use.",
+      },
+      {
+        kind: "fix",
+        text: "The block-editor SEO panel now locks fields and explains the Edit SEO permission for users who cannot edit those fields; server-side permission checks remain in place.",
+      },
+      {
+        kind: "compatibility",
+        text: "Supplied status reports 346 integration checks on sandbox WordPress 7.2/PHP 8.4/SQLite and browser runs as administrator, author and contributor; it also reports one Classic Editor Minor edit save. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified. Metadata lists WordPress 6.3+, PHP 7.4+ and tested up to 7.1.",
+      },
+    ],
+  },
+  {
     version: "2.27.1",
     date: "2026-12-08",
     title: "PublishRank SEO 2.27.1 — core asset cache token fix",

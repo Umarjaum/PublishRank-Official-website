@@ -15,15 +15,33 @@ import {
 
 const launchFeatures: Array<{ title: string; description: string; badge?: string }> = [
   {
+    title: "Shorter admin menu and block-editor SEO panel",
+    description:
+      "The main WordPress screens remain in view while other PublishRank screens sit under a folded More tools group. The block-editor SEO panel fits six tabs on one row and uses a compact score summary.",
+    badge: "2.28.0",
+  },
+  {
+    title: "Minor edit for published typo fixes",
+    description:
+      "A one-save option in the block or Classic Editor keeps the last real modified date. It does not change the publication date, is skipped if headline, date or status changes, and records each use.",
+    badge: "2.28.0",
+  },
+  {
+    title: "Read-only SEO fields when a user lacks permission",
+    description:
+      "The block-editor panel now explains the Edit SEO permission and locks the fields for roles that cannot edit them. The existing server-side permission check remains in force.",
+    badge: "2.28.0",
+  },
+  {
+    title: "Package requirements and release test scope",
+    description:
+      "The package requires WordPress 6.3+ and PHP 7.4+ and lists WordPress 7.1 as tested up to. The supplied status note reports sandbox WordPress 7.2 / PHP 8.4 / SQLite checks; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
+    badge: "2.28.0",
+  },
+  {
     title: "Core asset cache token fix",
     description:
       "When Hide the WordPress version is enabled, core CSS and JavaScript URLs keep an opaque token that changes per core release. This fixes stale cached toolbar CSS and doubled icons after a core update.",
-    badge: "2.27.1",
-  },
-  {
-    title: "Package requirements and tested-up-to metadata",
-    description:
-      "The supplied package declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1. The targeted fix was reproduced on WordPress 7.2, which is not broad compatibility testing.",
     badge: "2.27.1",
   },
   {
@@ -95,7 +113,7 @@ export const Route = createFileRoute("/wordpress-org-release")({
     pageSeo(
       "/wordpress-org-release",
       `PublishRank SEO ${CURRENT_RELEASE} — WordPress SEO Plugin`,
-      `PublishRank SEO ${CURRENT_RELEASE} fixes stale cached WordPress core toolbar assets when version hiding is enabled. Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.`,
+      `PublishRank SEO ${CURRENT_RELEASE} adds Minor edit, a shorter admin menu and permission-aware editor controls. Package metadata lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.`,
       {
         rawTitle: true,
         keywords: WORDPRESS_RELEASE_TAGS.join(", "),
@@ -111,7 +129,7 @@ export const Route = createFileRoute("/wordpress-org-release")({
             alternateName: "PublishRank SEO",
             url: `${SITE_URL}/wordpress-org-release`,
             description:
-              "Free, open-source WordPress SEO for businesses, publishers and websites. PublishRank 2.27.1 fixes core asset cache-token behavior when WordPress version hiding is enabled. Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.",
+              "Free, open-source WordPress SEO for businesses, publishers and websites. PublishRank 2.28.0 adds one-save Minor edit, a compact admin menu and permission-aware editor controls. Package metadata lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.",
             applicationCategory: "SEO",
             operatingSystem: "WordPress",
             isAccessibleForFree: true,
@@ -147,14 +165,17 @@ function WordPressOrgRelease() {
               service providers, creators, publishers and sites of every kind. It combines technical
               SEO, Local SEO, WooCommerce SEO and security with optional newsroom workflows. Find
               the official listing and install it directly from your WordPress dashboard. Version
-              2.27.1 fixes stale cached toolbar CSS and doubled icons after a core update when Hide
-              the WordPress version is enabled. Package metadata declares WordPress 6.3+, PHP 7.4+
-              and tested up to WordPress 7.1. The targeted fix was reproduced on WordPress 7.2; this
-              does not establish broad compatibility testing through 7.2.
+              2.28.0 adds a one-save Minor edit option for typo fixes on published posts, shortens
+              the admin menu and editor panel, and fixes the block-editor read-only state for users
+              without Edit SEO permission. Package metadata lists WordPress 6.3+, PHP 7.4+ and
+              tested up to WordPress 7.1. The supplied status note reports sandbox checks on
+              WordPress 7.2 / PHP 8.4 / SQLite; PHP 7.4, MySQL/MariaDB and the owner's live site
+              were not verified.
             </p>
             <p className="mt-3 max-w-3xl text-sm font-semibold text-brand">
-              New in {CURRENT_RELEASE}: core CSS and JavaScript URLs retain a non-revealing cache
-              token that changes with each core release when version hiding is enabled.
+              New in {CURRENT_RELEASE}: Minor edit keeps the last real modified date for a one-save
+              typo fix on published content; the editor also has a shorter menu and clearer
+              permission state.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild className="rounded-full">
@@ -174,10 +195,10 @@ function WordPressOrgRelease() {
               </Button>
             </div>
             <a
-              href="/reports/publishrank-2.27.1-release-report.md"
+              href="/reports/publishrank-2.28.0-release-report.md"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the 2.27.1 release report <ExternalLink aria-hidden="true" />
+              Read the 2.28.0 release report <ExternalLink aria-hidden="true" />
             </a>
             <ul aria-label="PublishRank topics" className="mt-7 flex flex-wrap gap-2">
               {WORDPRESS_RELEASE_TAGS.map((tag) => (

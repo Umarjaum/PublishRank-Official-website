@@ -442,9 +442,12 @@ function Index() {
                 Release notes that state the change and the test scope.
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                The current fix keeps WordPress core asset URLs cacheable when version hiding is
-                enabled. The package lists WordPress 7.1 as tested up to; the 7.2 issue reproduction
-                is specific to this fix.
+                The current release adds one-save Minor edit for typo fixes on published posts,
+                shortens the admin menu and editor panel, and clarifies read-only behavior for users
+                without Edit SEO permission. Package metadata lists WordPress 6.3+, PHP 7.4+ and
+                tested up to WordPress 7.1. The supplied status note reports targeted sandbox checks
+                on WordPress 7.2 / PHP 8.4 / SQLite; PHP 7.4, MySQL/MariaDB and the owner's live
+                site were not verified.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
@@ -454,7 +457,7 @@ function Index() {
                   Read the full changelog <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
-                  href="/reports/publishrank-2.27.1-release-report.md"
+                  href="/reports/publishrank-2.28.0-release-report.md"
                   className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
                 >
                   Package report <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -464,18 +467,27 @@ function Index() {
             <div className="grid gap-4 sm:grid-cols-2">
               <article className="rounded-xl border bg-card p-6 shadow-[var(--shadow-card)]">
                 <Code2 className="h-6 w-6 text-brand" aria-hidden="true" />
-                <h3 className="mt-4 text-lg font-bold">Opaque cache token</h3>
+                <h3 className="mt-4 text-lg font-bold">Minor edit</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  With Hide the WordPress version enabled, core CSS and JavaScript URLs retain a
-                  token that changes for each core release.
+                  One save can correct a typo on a published post without moving its modified date.
+                  Headline, date and status changes bypass the option.
+                </p>
+              </article>
+              <article className="rounded-xl border bg-card p-6 shadow-[var(--shadow-card)]">
+                <ShieldCheck className="h-6 w-6 text-brand" aria-hidden="true" />
+                <h3 className="mt-4 text-lg font-bold">Permission-aware editor</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Users without Edit SEO permission see read-only fields in the block-editor panel
+                  and an explanation of the required capability.
                 </p>
               </article>
               <article className="rounded-xl border bg-card p-6 shadow-[var(--shadow-card)]">
                 <ShieldCheck className="h-6 w-6 text-brand" aria-hidden="true" />
                 <h3 className="mt-4 text-lg font-bold">Package requirements</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  WordPress 6.3+, PHP 7.4+, and tested up to WordPress 7.1. The targeted
-                  reproduction on 7.2 does not broaden the package test claim.
+                  WordPress 6.3+, PHP 7.4+, and tested up to WordPress 7.1. The supplied 7.2 sandbox
+                  run is release-specific; PHP 7.4, MySQL/MariaDB and the owner's live site were not
+                  verified.
                 </p>
               </article>
             </div>

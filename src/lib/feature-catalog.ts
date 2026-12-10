@@ -758,11 +758,19 @@ Integration testing considerations`),
   },
 
   {
+    id: "release-2.28.0",
+    title: "2.28.0 Release — minor edits and a more focused editor",
+    summary:
+      "Shorter admin navigation and editor panel, one-save Minor edit for published posts, and read-only SEO fields when users lack Edit SEO permission.",
+    badge: "CURRENT · 2.28.0",
+    items: releaseChangeTexts("2.28.0"),
+  },
+  {
     id: "release-2.27.1",
     title: "2.27.1 Release — WordPress core asset cache token fix",
     summary:
-      "Fixes stale cached toolbar CSS and doubled icons after a core update when Hide the WordPress version is enabled.",
-    badge: "CURRENT · 2.27.1",
+      "Historical fix for stale cached toolbar CSS and doubled icons after an update when Hide the WordPress version is enabled.",
+    badge: "2.27.1",
     items: releaseChangeTexts("2.27.1"),
   },
   {

@@ -34,9 +34,9 @@ describe("content", () => {
     expect(localSeo?.items.some((item) => item.includes("Retail & shopping (30)"))).toBe(true);
   });
 
-  it("points downloads at the versioned 2.27.1 release package", () => {
-    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-2.27.1.zip");
-    expect(CURRENT_RELEASE).toBe("2.27.1");
+  it("points downloads at the versioned 2.28.0 release package", () => {
+    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-2.28.0.zip");
+    expect(CURRENT_RELEASE).toBe("2.28.0");
   });
 
   it("includes a supplied screenshot for every installation guide step", () => {
@@ -79,9 +79,12 @@ describe("content", () => {
     const login = featureCatalog.find((category) => category.id === "login");
     expect(login?.badge).toBeUndefined();
     expect(login?.summary.toLowerCase()).not.toContain("new in");
-    const current = featureCatalog.find((category) => category.id === "release-2.27.1");
-    expect(current?.badge).toBe("CURRENT · 2.27.1");
-    expect(current?.items.join(" ")).toContain("opaque, non-revealing cache token");
+    const current = featureCatalog.find((category) => category.id === "release-2.28.0");
+    expect(current?.badge).toBe("CURRENT · 2.28.0");
+    expect(current?.items.join(" ")).toContain("Minor edit");
+    const previous271 = featureCatalog.find((category) => category.id === "release-2.27.1");
+    expect(previous271?.badge).toBe("2.27.1");
+    expect(previous271?.items.join(" ")).toContain("opaque, non-revealing cache token");
     const previous270 = featureCatalog.find((category) => category.id === "release-2.27.0");
     expect(previous270?.badge).toBe("2.27.0");
     expect(previous270?.items.join(" ")).toContain("News sitemap");
@@ -120,13 +123,13 @@ describe("content", () => {
     expect(featureText).toContain("rolling out soon");
   });
 
-  it("answers the current release, cache-token and declared-version FAQs", () => {
+  it("answers the current release, Minor edit and declared-version FAQs", () => {
     const faqText = faqs.map(({ q, a }) => `${q} ${a}`).join(" ");
-    expect(faqText).toContain("What changed in PublishRank 2.27.1?");
-    expect(faqText).toContain("opaque cache token");
+    expect(faqText).toContain("What changed in PublishRank 2.28.0?");
+    expect(faqText).toContain("How does Minor edit work?");
     expect(faqText).toContain("WordPress 6.3 or later and PHP 7.4 or later");
     expect(faqText).toContain("tested up to WordPress 7.1");
-    expect(faqText).toContain("WordPress 7.2 as the reproduction environment");
+    expect(faqText).toContain("WordPress 7.2, PHP 8.4 and SQLite");
   });
 
   it("has complete content and render profiles for every legal page", () => {

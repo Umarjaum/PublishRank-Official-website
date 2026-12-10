@@ -21,6 +21,15 @@ export const announcements: {
   path: string;
 }[] = [
   {
+    id: "release-2-28-0",
+    title: "PublishRank SEO 2.28.0 is available",
+    summary:
+      "Shortens the admin menu and block-editor SEO panel, adds one-save Minor edit for typo fixes on published posts, and improves read-only permission handling. The package lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; the supplied WordPress 7.2/PHP 8.4/SQLite test record is release-specific.",
+    level: "important",
+    published_at: "2026-12-10T00:00:00Z",
+    path: `/changelog#${releaseAnchor("2.28.0")}`,
+  },
+  {
     id: "release-2-27-1",
     title: "PublishRank SEO 2.27.1 is available",
     summary:
@@ -165,8 +174,8 @@ export function buildFeed(): PublishRankFeed {
       { id: "documentation", title: "Documentation", url: `${SITE_URL}/documentation` },
       {
         id: "release-report",
-        title: "2.27.1 release report",
-        url: `${SITE_URL}/reports/publishrank-2.27.1-release-report.md`,
+        title: "2.28.0 release report",
+        url: `${SITE_URL}/reports/publishrank-2.28.0-release-report.md`,
       },
       { id: "video", title: "Product video", url: `${SITE_URL}/video` },
       { id: "changelog", title: "Full release history", url: `${SITE_URL}/changelog` },

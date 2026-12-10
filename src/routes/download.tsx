@@ -127,10 +127,10 @@ function DownloadPage() {
               </a>
             </div>
             <a
-              href="/reports/publishrank-2.27.1-release-report.md"
+              href="/reports/publishrank-2.28.0-release-report.md"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the 2.27.1 release report <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              Read the 2.28.0 release report <ExternalLink aria-hidden="true" className="h-4 w-4" />
             </a>
             <div aria-live="polite" className="mt-4 min-h-6 text-sm">
               {started && (
@@ -196,14 +196,14 @@ function DownloadPage() {
                 "More than 40 WordPress SEO tools for business, site and publishing workflows",
                 "Mastodon sharing, profile verification and a copyable rel=me HTML-head snippet",
                 "Administrator-only Mastodon token reveal and resilient post confirmation",
-                `New in ${CURRENT_RELEASE}: core CSS and JavaScript URLs keep a per-release opaque cache token when WordPress version hiding is enabled`,
+                `New in ${CURRENT_RELEASE}: one-save Minor edit, a shorter admin menu and a more focused block-editor SEO panel`,
                 "Edit SEO permission checks and more private REST editorial data",
                 "Media tab with in-place metadata, conflict checks, social image controls and safe URL dry runs",
                 "Image licence metadata for credits, creators, copyright, licence and acquisition pages",
                 "Google and Bing search previews plus Facebook, LinkedIn, WhatsApp and X social simulations",
                 "publishrank/v1 REST endpoints for SEO, analysis, head output, schema and sitemaps",
                 "Analytics collection rate limiting and long-path rejection",
-                "Release report documents the supplied ZIP contents and file-level changes from 2.27.0",
+                "The 2.28.0 release report records package integrity, file-level changes and the supplied test scope",
                 "News and XML sitemaps, connected structured data, metadata and social previews",
                 "SEO Inspector, redirects, 404 monitoring, WooCommerce SEO and optional publishing workflows",
                 "Free core edition, open source",
