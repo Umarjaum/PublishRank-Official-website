@@ -133,8 +133,20 @@
   --grid-line: oklch(0.42 0.16 12 / 0.07);
   --glow-brand: oklch(0.6 0.2 12 / 0.35);
   --shadow-glow: 0 0 0 1px oklch(0.6 0.18 12 / 0.25), 0 20px 50px -20px oklch(0.45 0.18 12 / 0.55);
-  --gradient-text: linear-gradient(100deg, var(--brand-deep), var(--brand) 40%, oklch(0.6 0.19 25) 70%, var(--brand));
-  --gradient-border: conic-gradient(from var(--angle), transparent 0 60%, var(--brand) 75%, oklch(0.75 0.14 40) 85%, transparent 100%);
+  --gradient-text: linear-gradient(
+    100deg,
+    var(--brand-deep),
+    var(--brand) 40%,
+    oklch(0.6 0.19 25) 70%,
+    var(--brand)
+  );
+  --gradient-border: conic-gradient(
+    from var(--angle),
+    transparent 0 60%,
+    var(--brand) 75%,
+    oklch(0.75 0.14 40) 85%,
+    transparent 100%
+  );
 }
 
 .dark {
@@ -178,7 +190,12 @@
   --gradient-hero:
     radial-gradient(120% 90% at 100% 0%, oklch(0.42 0.16 12 / 0.48) 0%, transparent 58%),
     linear-gradient(180deg, oklch(0.19 0.02 260), oklch(0.14 0.025 260));
-  --gradient-cta: linear-gradient(110deg, oklch(0.76 0.15 12), oklch(0.72 0.16 12) 60%, oklch(0.74 0.16 8));
+  --gradient-cta: linear-gradient(
+    110deg,
+    oklch(0.76 0.15 12),
+    oklch(0.72 0.16 12) 60%,
+    oklch(0.74 0.16 8)
+  );
 }
 
 @layer base {
@@ -716,7 +733,11 @@ footer .brand-logo {
   height: 2.75rem;
   place-items: center;
   border-radius: 0.9rem;
-  background: linear-gradient(135deg, var(--brand-soft), color-mix(in oklch, var(--brand) 18%, var(--brand-soft)));
+  background: linear-gradient(
+    135deg,
+    var(--brand-soft),
+    color-mix(in oklch, var(--brand) 18%, var(--brand-soft))
+  );
   color: var(--brand);
 }
 
@@ -877,6 +898,86 @@ footer .brand-logo {
     left: -1.35rem;
   }
 }
+
+/* Temporary New Year 2027 theme — enabled by the UTC+05:00 date gate. */
+:root[data-seasonal-theme="new-year-2027"] {
+  --new-year-2027-banner-height: 42px;
+  --new-year-2027-gold: oklch(0.86 0.14 86);
+}
+
+.new-year-2027-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  display: flex;
+  min-height: var(--new-year-2027-banner-height, 42px);
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid oklch(0.86 0.14 86 / 52%);
+  background:
+    radial-gradient(18rem 8rem at 15% 50%, oklch(0.86 0.14 86 / 17%), transparent 72%),
+    linear-gradient(
+      108deg,
+      oklch(0.18 0.03 265) 0%,
+      oklch(0.25 0.04 300) 56%,
+      oklch(0.36 0.09 10) 100%
+    );
+  box-shadow: 0 8px 24px oklch(0.2 0.03 300 / 16%);
+  color: oklch(0.98 0.02 92);
+  white-space: nowrap;
+}
+
+.new-year-2027-banner__tag {
+  color: var(--new-year-2027-gold, oklch(0.86 0.14 86));
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.new-year-2027-banner__message {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html[data-seasonal-theme="new-year-2027"] body {
+  padding-top: var(--new-year-2027-banner-height);
+  background-image:
+    radial-gradient(34rem 22rem at 4% 0%, oklch(0.86 0.14 86 / 7%), transparent 76%),
+    radial-gradient(38rem 24rem at 100% 12%, oklch(0.55 0.12 320 / 6%), transparent 78%);
+  background-attachment: fixed;
+}
+
+html[data-seasonal-theme="new-year-2027"] .site-header {
+  top: var(--new-year-2027-banner-height);
+  border-bottom-color: oklch(0.65 0.12 80 / 44%);
+  box-shadow: 0 3px 16px oklch(0.34 0.04 80 / 9%);
+}
+
+html[data-seasonal-theme="new-year-2027"] .bg-aurora {
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, oklch(0.76 0.13 82 / 18%) 0%, transparent 60%),
+    radial-gradient(75% 82% at 0% 18%, oklch(0.5 0.08 315 / 12%) 0%, transparent 62%),
+    linear-gradient(180deg, oklch(0.98 0.02 92 / 58%), transparent 72%);
+}
+
+@media (max-width: 480px) {
+  .new-year-2027-banner {
+    gap: 0.45rem;
+    padding-inline: 0.55rem;
+  }
+  .new-year-2027-banner__tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.09em;
+  }
+  .new-year-2027-banner__message {
+    font-size: 0.68rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora::before,
   .console-card::before,

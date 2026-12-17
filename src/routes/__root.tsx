@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SplashLoader } from "@/components/splash-loader";
+import { NewYear2027Theme } from "@/components/NewYear2027Theme";
 import {
   LOGO_GIF,
   OG_IMAGE,
@@ -227,6 +228,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <NewYear2027Theme />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
