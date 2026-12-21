@@ -939,7 +939,7 @@ footer .brand-logo {
   position: fixed;
   inset: 0 0 auto;
   z-index: 70;
-  min-height: var(--new-year-2027-banner-height, 122px);
+  height: var(--new-year-2027-banner-height, 122px);
   overflow: hidden;
   border-bottom: 1px solid oklch(0.86 0.14 86 / 58%);
   background:
@@ -959,10 +959,12 @@ footer .brand-logo {
   position: relative;
   display: flex;
   width: min(1240px, calc(100% - 48px));
-  min-height: var(--new-year-2027-banner-height, 122px);
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
   align-items: center;
   margin-inline: auto;
-  padding-block: 1.1rem;
+  padding-block: 0.75rem;
 }
 
 .new-year-2027-banner__copy {
@@ -1059,7 +1061,7 @@ html[data-seasonal-theme="new-year-2027"] .bg-aurora {
   }
   .new-year-2027-banner__inner {
     width: calc(100% - 32px);
-    padding-block: 0.9rem;
+    padding-block: 0.45rem;
   }
   .new-year-2027-banner__heading {
     font-size: clamp(1.75rem, 8vw, 2.4rem);
