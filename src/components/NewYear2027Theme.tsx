@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   isNewYear2027Active,
   isNewYear2027Preview,
-  nextNewYear2027Transition,
+  scheduleNewYear2027Transition,
 } from "@/lib/new-year-2027";
 
 export function NewYear2027Theme({
@@ -10,7 +10,7 @@ export function NewYear2027Theme({
 }: {
   message?: string;
 }) {
-  const [active, setActive] = useState(false);
+  const [active, setActive] = useState(() => isNewYear2027Active(Date.now()));
   const [preview, setPreview] = useState(false);
 
   useEffect(() => {
@@ -30,10 +30,7 @@ export function NewYear2027Theme({
       setActive(isActive);
       setPreview(isPreview);
 
-      const nextTransition = isPreview ? null : nextNewYear2027Transition(now);
-      if (nextTransition !== null) {
-        timer = window.setTimeout(syncTheme, Math.max(0, nextTransition - Date.now()));
-      }
+      timer = isPreview ? undefined : (scheduleNewYear2027Transition(now, syncTheme) ?? undefined);
     };
 
     syncTheme();

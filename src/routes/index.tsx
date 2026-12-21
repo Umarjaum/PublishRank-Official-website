@@ -27,10 +27,12 @@ import { SiteHeader, SiteFooter, SkipLink } from "@/components/site-shell";
 import { MotionEnhancer } from "@/components/motion-enhancer";
 import { LocalBusinessOverview } from "@/components/feature-catalog-view";
 import { pageSeo } from "@/lib/page-seo";
+import { isNewYear2027Active, newYear2027CreativeWorkSchema } from "@/lib/new-year-2027";
 import {
   CURRENT_RELEASE,
   HOME_SEO_DESCRIPTION,
   PUBLISHRANK_WORDPRESS_PLUGIN_URL,
+  SITE_URL,
   WORDPRESS_RELEASE_TAGS,
 } from "@/lib/site";
 import { Button } from "@/components/ui/button";
@@ -39,13 +41,29 @@ import { FaqSection, ScreenshotShowcase } from "@/components/showcase";
 import { faqSchema, softwareSchema } from "@/lib/showcase-content";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageSeo("/", "PublishRank SEO for WordPress | Free SEO Plugin", HOME_SEO_DESCRIPTION, {
+  head: () => {
+    const now = Date.now();
+    const seasonal = isNewYear2027Active(now);
+    const title = seasonal
+      ? "Happy New Year 2027 | PublishRank SEO for WordPress"
+      : "PublishRank SEO for WordPress | Free SEO Plugin";
+    const description = seasonal
+      ? "Happy New Year 2027 from PublishRank. Wishing WordPress publishers a year of stronger publishing, clear settings, and reviewable SEO."
+      : HOME_SEO_DESCRIPTION;
+    const seasonalSchema = newYear2027CreativeWorkSchema(now, {
+      siteUrl: SITE_URL,
+      siteName: "PublishRank",
+      description,
+    });
+
+    return pageSeo("/", title, description, {
       rawTitle: true,
-      extraSchema: [softwareSchema, faqSchema],
-      keywords:
-        "PublishRank SEO, WordPress SEO plugin, business SEO, Local SEO, WooCommerce SEO, structured data, sitemaps, site security",
-    }),
+      extraSchema: [softwareSchema, faqSchema, ...(seasonalSchema ? [seasonalSchema] : [])],
+      keywords: seasonal
+        ? "PublishRank SEO, Happy New Year 2027, New Year 2027, WordPress SEO plugin, business SEO, Local SEO, structured data, sitemaps"
+        : "PublishRank SEO, WordPress SEO plugin, business SEO, Local SEO, WooCommerce SEO, structured data, sitemaps, site security",
+    });
+  },
   component: Index,
 });
 

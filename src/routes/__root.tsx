@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SplashLoader } from "@/components/splash-loader";
 import { NewYear2027Theme } from "@/components/NewYear2027Theme";
+import { isNewYear2027Active } from "@/lib/new-year-2027";
 import {
   LOGO_GIF,
   OG_IMAGE,
@@ -207,7 +208,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-seasonal-theme={isNewYear2027Active(Date.now()) ? "new-year-2027" : undefined}
+    >
       <head>
         <HeadContent />
         <noscript>
