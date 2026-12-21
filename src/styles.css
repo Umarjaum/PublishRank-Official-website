@@ -901,46 +901,132 @@ footer .brand-logo {
 
 /* Temporary New Year 2027 theme — enabled by the UTC+05:00 date gate. */
 :root[data-seasonal-theme="new-year-2027"] {
-  --new-year-2027-banner-height: 42px;
+  --new-year-2027-banner-height: 122px;
   --new-year-2027-gold: oklch(0.86 0.14 86);
+  --gradient-hero:
+    radial-gradient(95% 85% at 100% 0%, oklch(0.68 0.13 20 / 30%) 0%, transparent 60%),
+    radial-gradient(60% 70% at 0% 25%, oklch(0.84 0.12 82 / 20%) 0%, transparent 66%),
+    linear-gradient(180deg, oklch(0.99 0.015 82), oklch(0.975 0.018 20));
+  --gradient-cta: linear-gradient(
+    110deg,
+    oklch(0.32 0.12 12),
+    oklch(0.42 0.16 12) 58%,
+    oklch(0.52 0.13 45)
+  );
+  --gradient-text: linear-gradient(
+    100deg,
+    oklch(0.34 0.12 12),
+    oklch(0.48 0.15 20) 55%,
+    oklch(0.62 0.14 55)
+  );
+  --gradient-border: conic-gradient(
+    from var(--angle),
+    transparent 0 54%,
+    oklch(0.84 0.14 82) 72%,
+    var(--brand) 86%,
+    transparent 100%
+  );
+  --aurora-1: oklch(0.72 0.16 24 / 48%);
+  --aurora-2: oklch(0.78 0.13 82 / 40%);
+  --aurora-3: oklch(0.68 0.13 345 / 28%);
+  --grid-line: oklch(0.62 0.13 48 / 10%);
+  --glow-brand: oklch(0.68 0.14 48 / 32%);
+  --brand-soft: oklch(0.96 0.03 65);
 }
 
 .new-year-2027-banner {
   position: fixed;
   inset: 0 0 auto;
   z-index: 70;
-  display: flex;
-  min-height: var(--new-year-2027-banner-height, 42px);
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  padding: 0 1rem;
-  border-bottom: 1px solid oklch(0.86 0.14 86 / 52%);
+  min-height: var(--new-year-2027-banner-height, 122px);
+  overflow: hidden;
+  border-bottom: 1px solid oklch(0.86 0.14 86 / 58%);
   background:
-    radial-gradient(18rem 8rem at 15% 50%, oklch(0.86 0.14 86 / 17%), transparent 72%),
+    radial-gradient(26rem 17rem at 78% 20%, oklch(0.86 0.14 86 / 23%), transparent 70%),
+    radial-gradient(18rem 18rem at 6% 120%, oklch(0.56 0.12 15 / 40%), transparent 74%),
     linear-gradient(
-      108deg,
+      110deg,
       oklch(0.18 0.03 265) 0%,
-      oklch(0.25 0.04 300) 56%,
-      oklch(0.36 0.09 10) 100%
+      oklch(0.25 0.06 310) 48%,
+      oklch(0.36 0.1 18) 100%
     );
-  box-shadow: 0 8px 24px oklch(0.2 0.03 300 / 16%);
+  box-shadow: 0 14px 32px oklch(0.2 0.03 300 / 22%);
   color: oklch(0.98 0.02 92);
-  white-space: nowrap;
+}
+
+.new-year-2027-banner__inner {
+  position: relative;
+  display: flex;
+  width: min(1240px, calc(100% - 48px));
+  min-height: var(--new-year-2027-banner-height, 122px);
+  align-items: center;
+  margin-inline: auto;
+  padding-block: 1.1rem;
+}
+
+.new-year-2027-banner__copy {
+  position: relative;
+  z-index: 1;
 }
 
 .new-year-2027-banner__tag {
+  display: inline-block;
   color: var(--new-year-2027-gold, oklch(0.86 0.14 86));
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
+.new-year-2027-banner__heading {
+  margin-top: 0.15rem;
+  color: oklch(0.99 0.01 92);
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.new-year-2027-banner__heading span {
+  color: var(--new-year-2027-gold, oklch(0.86 0.14 86));
+}
+
 .new-year-2027-banner__message {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  display: block;
+  margin-top: 0.35rem;
+  color: oklch(0.91 0.02 86);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.new-year-2027-banner__year {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  color: oklch(0.99 0.02 86 / 11%);
+  font-size: clamp(5.5rem, 17vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -0.09em;
+  line-height: 0.8;
+  transform: translateY(-48%);
+  user-select: none;
+}
+
+html[data-seasonal-theme="new-year-2027"] main > section {
+  border-top: 1px solid color-mix(in oklch, var(--new-year-2027-gold) 42%, transparent);
+}
+
+html[data-seasonal-theme="new-year-2027"] .spotlight,
+html[data-seasonal-theme="new-year-2027"] .feed-panel,
+html[data-seasonal-theme="new-year-2027"] main .rounded-xl.border.bg-card {
+  border-color: color-mix(in oklch, var(--new-year-2027-gold) 35%, var(--border));
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 oklch(1 0 0 / 55%);
+}
+
+html[data-seasonal-theme="new-year-2027"] .icon-tile {
+  background: color-mix(in oklch, var(--brand-soft) 72%, var(--new-year-2027-gold) 28%);
 }
 
 html[data-seasonal-theme="new-year-2027"] body {
@@ -964,17 +1050,25 @@ html[data-seasonal-theme="new-year-2027"] .bg-aurora {
     linear-gradient(180deg, oklch(0.98 0.02 92 / 58%), transparent 72%);
 }
 
-@media (max-width: 480px) {
-  .new-year-2027-banner {
-    gap: 0.45rem;
-    padding-inline: 0.55rem;
+@media (max-width: 640px) {
+  :root[data-seasonal-theme="new-year-2027"] {
+    --new-year-2027-banner-height: 108px;
   }
-  .new-year-2027-banner__tag {
-    font-size: 0.6rem;
-    letter-spacing: 0.09em;
+  .new-year-2027-banner__inner {
+    width: calc(100% - 32px);
+    padding-block: 0.9rem;
+  }
+  .new-year-2027-banner__heading {
+    font-size: clamp(1.75rem, 8vw, 2.4rem);
   }
   .new-year-2027-banner__message {
-    font-size: 0.68rem;
+    max-width: 19rem;
+    font-size: 0.78rem;
+  }
+  .new-year-2027-banner__year {
+    right: -0.45rem;
+    font-size: 6.3rem;
+    opacity: 0.72;
   }
 }
 

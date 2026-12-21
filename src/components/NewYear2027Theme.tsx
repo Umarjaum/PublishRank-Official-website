@@ -52,10 +52,20 @@ export function NewYear2027Theme({
       className="new-year-2027-banner"
       aria-label={preview ? "New Year 2027 theme preview" : "New Year 2027 celebration"}
     >
-      <span className="new-year-2027-banner__tag">
-        {preview ? "Preview · New Year 2027" : "New Year 2027"}
-      </span>
-      <span className="new-year-2027-banner__message">{message}</span>
+      <div className="new-year-2027-banner__inner">
+        <div className="new-year-2027-banner__copy">
+          <span className="new-year-2027-banner__tag">
+            {preview ? "Preview · New Year celebration" : "New Year celebration"}
+          </span>
+          <h2 className="new-year-2027-banner__heading">
+            Happy New Year <span>2027</span>
+          </h2>
+          <span className="new-year-2027-banner__message">{message}</span>
+        </div>
+        <span className="new-year-2027-banner__year" aria-hidden="true">
+          2027
+        </span>
+      </div>
     </aside>
   );
 }
