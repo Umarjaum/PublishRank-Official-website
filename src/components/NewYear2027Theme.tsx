@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { isNewYear2027Active, nextNewYear2027Transition } from "@/lib/new-year-2027";
+import {
+  isNewYear2027Active,
+  isNewYear2027Preview,
+  nextNewYear2027Transition,
+} from "@/lib/new-year-2027";
 
 export function NewYear2027Theme({
   message = "A new year for stronger publishing.",
@@ -7,13 +11,15 @@ export function NewYear2027Theme({
   message?: string;
 }) {
   const [active, setActive] = useState(false);
+  const [preview, setPreview] = useState(false);
 
   useEffect(() => {
     let timer: number | undefined;
 
     const syncTheme = () => {
       const now = Date.now();
-      const isActive = isNewYear2027Active(now);
+      const isPreview = isNewYear2027Preview(window.location.search);
+      const isActive = isPreview || isNewYear2027Active(now);
       const root = document.documentElement;
 
       if (isActive) {
@@ -22,8 +28,9 @@ export function NewYear2027Theme({
         delete root.dataset.seasonalTheme;
       }
       setActive(isActive);
+      setPreview(isPreview);
 
-      const nextTransition = nextNewYear2027Transition(now);
+      const nextTransition = isPreview ? null : nextNewYear2027Transition(now);
       if (nextTransition !== null) {
         timer = window.setTimeout(syncTheme, Math.max(0, nextTransition - Date.now()));
       }
@@ -41,8 +48,13 @@ export function NewYear2027Theme({
   if (!active) return null;
 
   return (
-    <aside className="new-year-2027-banner" aria-label="New Year 2027 celebration">
-      <span className="new-year-2027-banner__tag">New Year 2027</span>
+    <aside
+      className="new-year-2027-banner"
+      aria-label={preview ? "New Year 2027 theme preview" : "New Year 2027 celebration"}
+    >
+      <span className="new-year-2027-banner__tag">
+        {preview ? "Preview · New Year 2027" : "New Year 2027"}
+      </span>
       <span className="new-year-2027-banner__message">{message}</span>
     </aside>
   );
