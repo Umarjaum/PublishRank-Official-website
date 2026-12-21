@@ -902,6 +902,7 @@ footer .brand-logo {
 /* Temporary New Year 2027 theme — enabled by the UTC+05:00 date gate. */
 :root[data-seasonal-theme="new-year-2027"] {
   --new-year-2027-banner-height: 122px;
+  --new-year-2027-header-height: 81px;
   --new-year-2027-gold: oklch(0.86 0.14 86);
   --gradient-hero:
     radial-gradient(95% 85% at 100% 0%, oklch(0.68 0.13 20 / 30%) 0%, transparent 60%),
@@ -1030,7 +1031,7 @@ html[data-seasonal-theme="new-year-2027"] .icon-tile {
 }
 
 html[data-seasonal-theme="new-year-2027"] body {
-  padding-top: var(--new-year-2027-banner-height);
+  padding-top: calc(var(--new-year-2027-banner-height) + var(--new-year-2027-header-height));
   background-image:
     radial-gradient(34rem 22rem at 4% 0%, oklch(0.86 0.14 86 / 7%), transparent 76%),
     radial-gradient(38rem 24rem at 100% 12%, oklch(0.55 0.12 320 / 6%), transparent 78%);
@@ -1038,6 +1039,8 @@ html[data-seasonal-theme="new-year-2027"] body {
 }
 
 html[data-seasonal-theme="new-year-2027"] .site-header {
+  position: fixed;
+  inset-inline: 0;
   top: var(--new-year-2027-banner-height);
   border-bottom-color: oklch(0.65 0.12 80 / 44%);
   box-shadow: 0 3px 16px oklch(0.34 0.04 80 / 9%);
