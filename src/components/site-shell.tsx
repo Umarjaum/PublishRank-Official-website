@@ -446,13 +446,24 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-primary-foreground/20">
-        <div className="site-width flex flex-col gap-3 py-5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <span>© 2026 PublishRank. All rights reserved.</span>
-          <span>SEO powered by PublishRank</span>
-          <span className="flex items-center gap-2">
-            For journalism. Not for profit.{" "}
-            <Heart aria-hidden="true" className="h-3 w-3 text-brand-soft" />
-          </span>
+        <div className="site-width flex flex-col gap-3 py-5 text-xs">
+          <p className="max-w-5xl leading-relaxed text-primary-foreground/80">
+            © {new Date().getFullYear()} PublishRank. Unless otherwise noted, original website text,
+            visual design, graphics, and branding are owned by PublishRank or used with permission.
+            Rights in those materials are reserved; except where applicable law or an express
+            licence allows it, reproduction, redistribution, adaptation, or commercial use requires
+            prior written permission. PublishRank plugin software is a separate open-source work
+            distributed under GNU GPL version 2 or later; that licence governs use and distribution
+            of the software. Third-party materials and marks remain with their respective rights
+            holders.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <span>SEO powered by PublishRank</span>
+            <span className="flex items-center gap-2">
+              For journalism. Not for profit.{" "}
+              <Heart aria-hidden="true" className="h-3 w-3 text-brand-soft" />
+            </span>
+          </div>
         </div>
       </div>
     </footer>
