@@ -225,11 +225,11 @@ export const overrides: Pick<
   "support" | "about" | "privacy" | "terms"
 > = {
   support: {
-    title: "Get clarity. Keep publishing.",
+    title: "Troubleshoot clearly. Keep publishing.",
     eyebrow: "Help & support",
     image: "developer",
     intro:
-      "Start with a focused check of the affected page, then use the contact form or GitHub to reach us with the details needed to understand the problem.",
+      "Start with one affected page. Follow focused checks for metadata, schema, sitemaps or installation, then choose the documented contact or GitHub path that fits the issue.",
     description:
       "Troubleshoot PublishRank metadata, sitemaps, schema, installation and WordPress conflicts, then contact the team or open a GitHub issue.",
     sections: [
@@ -284,11 +284,11 @@ export const overrides: Pick<
     ],
   },
   about: {
-    title: "For every kind of WordPress site.",
+    title: "SEO tools for businesses, publishers and every WordPress site.",
     eyebrow: "About PublishRank",
     image: "newsroom",
     intro:
-      "PublishRank is a free, open-source WordPress SEO toolkit for businesses, publishers, bloggers and site owners. Local SEO already covers 134 selectable business options across 14 niches; newsroom and editorial tools are a specialty, not the only use case.",
+      "PublishRank is a free, open-source WordPress SEO toolkit for site owners across industries. Local SEO includes 134 selectable business options across 14 niches, with newsroom and editorial tools available for teams that need them.",
     description:
       "Learn about PublishRank’s cross-industry WordPress SEO, Local SEO for 134 business options, editorial tools, open-source release and product limitations.",
     sections: [
@@ -326,7 +326,7 @@ export const overrides: Pick<
     title: "Privacy policy.",
     eyebrow: "Legal",
     image: "writing",
-    updated: "14 November 2026",
+    updated: "22 December 2026",
     intro:
       "How the PublishRank website handles information. This page covers the website at publishrankseo.vercel.app, not every WordPress site that runs the plugin.",
     description:
@@ -357,7 +357,7 @@ export const overrides: Pick<
       {
         title: "Cookies and local storage",
         paragraphs: [
-          "The website does not set tracking cookies. It stores a single non-identifying value in your browser’s session storage to avoid replaying the loading animation. See the Cookies page for details.",
+          "The website does not set tracking cookies. It stores a single non-identifying value in your browser’s session storage to avoid replaying the loading animation. The visitor color palette is selected and rotated in the current page only; it is not saved to cookies or browser storage. See the Cookies page for details.",
         ],
       },
       {
@@ -454,7 +454,7 @@ export const newPages: Record<
     title: "Cookie policy.",
     eyebrow: "Legal",
     image: "writing",
-    updated: UPDATED,
+    updated: "22 December 2026",
     intro: "What this website stores in your browser, and why.",
     description:
       "Learn what the PublishRank website stores in your browser: no tracking cookies, one session-storage value and the third-party resources the site loads.",
@@ -474,7 +474,7 @@ export const newPages: Record<
       {
         title: "Browser storage we use",
         paragraphs: [
-          "The site writes one value named pr-splash to your browser’s session storage so the loading animation is not repeated during the same visit. It contains no personal information and is cleared when you close the tab.",
+          "The site writes one value named pr-splash to your browser’s session storage so the loading animation is not repeated during the same visit. It contains no personal information and is cleared when you close the tab. The color palette is chosen at random for the visit and may rotate every few seconds; that choice stays in page memory and is not written to cookies or browser storage.",
         ],
       },
       {
@@ -590,7 +590,7 @@ export const newPages: Record<
     title: "Accessibility statement.",
     eyebrow: "Legal",
     image: "writing",
-    updated: UPDATED,
+    updated: "22 December 2026",
     intro: "Our commitment to making the PublishRank website usable by everyone.",
     description:
       "Read the PublishRank accessibility statement: keyboard support, reduced-motion handling, accessible carousels and how to send feedback.",
@@ -605,7 +605,7 @@ export const newPages: Record<
         title: "What we do",
         paragraphs: [
           "Pages use semantic headings and landmarks, visible keyboard focus, text alternatives for meaningful images and labeled form fields with clear error messages.",
-          "Auto-scrolling carousels pause on hover and focus, include play and pause controls, and do not auto-play when your system requests reduced motion. The loading animation is skipped in that case as well.",
+          "Auto-scrolling carousels pause on hover and focus, include play and pause controls, and do not auto-play when your system requests reduced motion. The loading animation is skipped in that case as well. Visitor color changes stop when reduced motion is requested, and a keyboard-accessible control can pause or resume the cycle.",
         ],
         bullets: [
           "Keyboard-operable navigation, carousels, dialogs and forms",

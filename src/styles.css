@@ -1098,3 +1098,252 @@ html[data-seasonal-theme="new-year-2027"] .bg-aurora {
     transform: none;
   }
 }
+
+/* A random accent palette is chosen for each visit and changes every eight seconds. */
+:root[data-visitor-palette="ocean"] {
+  --brand: oklch(0.44 0.17 258);
+  --brand-deep: oklch(0.34 0.15 258);
+  --aurora-1: oklch(0.68 0.15 258 / 42%);
+  --aurora-2: oklch(0.72 0.13 204 / 34%);
+  --aurora-3: oklch(0.7 0.12 300 / 25%);
+  --grid-line: oklch(0.5 0.14 258 / 10%);
+}
+:root[data-visitor-palette="forest"] {
+  --brand: oklch(0.43 0.14 153);
+  --brand-deep: oklch(0.33 0.12 153);
+  --aurora-1: oklch(0.68 0.14 153 / 42%);
+  --aurora-2: oklch(0.72 0.13 190 / 34%);
+  --aurora-3: oklch(0.73 0.12 92 / 24%);
+  --grid-line: oklch(0.5 0.12 153 / 10%);
+}
+:root[data-visitor-palette="orchid"] {
+  --brand: oklch(0.44 0.16 310);
+  --brand-deep: oklch(0.34 0.14 310);
+  --aurora-1: oklch(0.68 0.15 310 / 42%);
+  --aurora-2: oklch(0.72 0.13 265 / 34%);
+  --aurora-3: oklch(0.72 0.12 350 / 25%);
+  --grid-line: oklch(0.5 0.14 310 / 10%);
+}
+:root[data-visitor-palette="citrus"] {
+  --brand: oklch(0.45 0.14 110);
+  --brand-deep: oklch(0.35 0.12 110);
+  --aurora-1: oklch(0.75 0.14 110 / 38%);
+  --aurora-2: oklch(0.72 0.12 150 / 32%);
+  --aurora-3: oklch(0.74 0.12 75 / 25%);
+  --grid-line: oklch(0.52 0.13 110 / 10%);
+}
+:root[data-visitor-palette="coral"] {
+  --brand: oklch(0.45 0.16 30);
+  --brand-deep: oklch(0.35 0.14 30);
+  --aurora-1: oklch(0.7 0.15 30 / 42%);
+  --aurora-2: oklch(0.72 0.12 355 / 32%);
+  --aurora-3: oklch(0.76 0.12 75 / 25%);
+  --grid-line: oklch(0.52 0.14 30 / 10%);
+}
+
+:root[data-visitor-palette="ocean"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.955 0.03 258);
+}
+:root[data-visitor-palette="forest"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.955 0.035 153);
+}
+:root[data-visitor-palette="orchid"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.96 0.03 310);
+}
+:root[data-visitor-palette="citrus"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.96 0.04 110);
+}
+:root[data-visitor-palette="coral"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.96 0.035 35);
+}
+
+:root[data-visitor-palette] {
+  --primary: var(--brand);
+  --ring: var(--brand);
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklch, var(--brand) 28%, transparent),
+    0 20px 50px -20px color-mix(in oklch, var(--brand) 40%, transparent);
+}
+:root[data-visitor-palette]:not([data-seasonal-theme="new-year-2027"]) {
+  --gradient-hero:
+    radial-gradient(
+      100% 80% at 100% 0%,
+      color-mix(in oklch, var(--brand) 13%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(180deg, oklch(0.99 0.006 250), oklch(0.97 0.012 250));
+  --gradient-cta: linear-gradient(110deg, var(--brand-deep), var(--brand) 68%, var(--aurora-2));
+  --gradient-text: linear-gradient(
+    100deg,
+    var(--brand-deep),
+    var(--brand) 60%,
+    color-mix(in oklch, var(--brand) 62%, white)
+  );
+}
+:root[data-seasonal-theme="new-year-2027"][data-visitor-palette] {
+  --gradient-cta: linear-gradient(
+    110deg,
+    var(--brand-deep),
+    var(--brand) 62%,
+    var(--new-year-2027-gold)
+  );
+  --gradient-text: linear-gradient(
+    100deg,
+    var(--brand-deep),
+    var(--brand) 62%,
+    var(--new-year-2027-gold)
+  );
+}
+
+/* Dark-mode counterparts keep accent text and controls legible on dark surfaces. */
+:root.dark[data-visitor-palette="ocean"] {
+  --brand: oklch(0.78 0.13 258);
+  --brand-deep: oklch(0.68 0.14 258);
+}
+:root.dark[data-visitor-palette="forest"] {
+  --brand: oklch(0.78 0.13 153);
+  --brand-deep: oklch(0.68 0.13 153);
+}
+:root.dark[data-visitor-palette="orchid"] {
+  --brand: oklch(0.78 0.13 310);
+  --brand-deep: oklch(0.68 0.14 310);
+}
+:root.dark[data-visitor-palette="citrus"] {
+  --brand: oklch(0.82 0.13 110);
+  --brand-deep: oklch(0.72 0.13 110);
+}
+:root.dark[data-visitor-palette="coral"] {
+  --brand: oklch(0.78 0.13 30);
+  --brand-deep: oklch(0.68 0.14 30);
+}
+:root.dark[data-visitor-palette="ocean"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.28 0.06 258);
+}
+:root.dark[data-visitor-palette="forest"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.28 0.055 153);
+}
+:root.dark[data-visitor-palette="orchid"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.29 0.06 310);
+}
+:root.dark[data-visitor-palette="citrus"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.3 0.06 110);
+}
+:root.dark[data-visitor-palette="coral"]:not([data-seasonal-theme="new-year-2027"]) {
+  --brand-soft: oklch(0.29 0.06 30);
+}
+:root.dark[data-visitor-palette] {
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.17 0.03 260);
+  --ring: var(--brand);
+  --gradient-cta: linear-gradient(110deg, var(--brand-deep), var(--brand) 68%, var(--aurora-2));
+  --gradient-text: linear-gradient(
+    100deg,
+    var(--brand-deep),
+    var(--brand) 60%,
+    oklch(0.9 0.04 260)
+  );
+}
+:root.dark[data-visitor-palette]:not([data-seasonal-theme="new-year-2027"]) {
+  --gradient-hero:
+    radial-gradient(
+      100% 80% at 100% 0%,
+      color-mix(in oklch, var(--brand) 18%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(180deg, oklch(0.19 0.025 260), oklch(0.14 0.025 260));
+}
+
+:root[data-visitor-palette] body,
+:root[data-visitor-palette] .site-header,
+:root[data-visitor-palette] .spotlight,
+:root[data-visitor-palette] .icon-tile,
+:root[data-visitor-palette] .publisher-profile-card,
+:root[data-visitor-palette] .publisher-hero__visual,
+:root[data-visitor-palette] .nav-icon-button,
+:root[data-visitor-palette] .navigation-drawer {
+  transition:
+    color 700ms ease,
+    background-color 700ms ease,
+    border-color 700ms ease,
+    box-shadow 700ms ease;
+}
+:root[data-visitor-palette] [class*="text-brand"] {
+  transition: color 700ms ease;
+}
+:root[data-visitor-palette] [class*="bg-brand"] {
+  transition: background-color 700ms ease;
+}
+:root[data-visitor-palette] [class*="border-brand"] {
+  transition: border-color 700ms ease;
+}
+
+/* Shared content-page hero: editorial split layout with a contextual image. */
+.publisher-hero {
+  background: var(--gradient-hero);
+  border-color: color-mix(in oklch, var(--brand) 18%, var(--border));
+}
+.publisher-hero__visual {
+  position: relative;
+  padding: 0.55rem;
+  border: 1px solid color-mix(in oklch, var(--brand) 22%, var(--border));
+  border-radius: 2rem;
+  background: color-mix(in oklch, var(--card) 86%, var(--brand-soft));
+  box-shadow: var(--shadow-window);
+}
+.publisher-hero__visual img {
+  display: block;
+  border-radius: 1.55rem;
+}
+.publisher-hero__image-label {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  border: 1px solid oklch(1 0 0 / 22%);
+  border-radius: 999px;
+  background: oklch(0.16 0.025 260 / 88%);
+  padding: 0.55rem 0.85rem;
+  color: oklch(0.98 0.01 250);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+.publisher-profile-card {
+  border-color: color-mix(in oklch, var(--brand) 15%, var(--border));
+}
+
+.home-hero {
+  position: relative;
+  border-bottom: 1px solid color-mix(in oklch, var(--brand) 18%, var(--border));
+  background: var(--gradient-hero);
+}
+.home-hero__inner {
+  padding-top: clamp(2rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+.home-preview {
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--brand) 25%, transparent);
+  background: var(--surface-night);
+  color: var(--on-night);
+}
+.home-preview__module {
+  background: color-mix(in oklch, var(--surface-night-2) 90%, var(--brand) 10%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-visitor-palette] body,
+  :root[data-visitor-palette] .site-header,
+  :root[data-visitor-palette] .spotlight,
+  :root[data-visitor-palette] .icon-tile,
+  :root[data-visitor-palette] .publisher-profile-card,
+  :root[data-visitor-palette] .publisher-hero__visual,
+  :root[data-visitor-palette] .nav-icon-button,
+  :root[data-visitor-palette] .navigation-drawer,
+  :root[data-visitor-palette] [class*="text-brand"],
+  :root[data-visitor-palette] [class*="bg-brand"],
+  :root[data-visitor-palette] [class*="border-brand"] {
+    transition: none !important;
+  }
+}

@@ -81,58 +81,68 @@ export function PublisherPage({
   return (
     <PageFrame showBreadcrumbs={false}>
       <section
-        className="relative isolate overflow-hidden border-b bg-brand-soft"
+        className="publisher-hero relative isolate overflow-hidden border-b"
         aria-labelledby="page-title"
         data-gsap-reveal
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-32 -z-10 h-80 w-80 rounded-full bg-brand/10 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-brand/15 blur-3xl"
         />
-        <div className="site-width py-8 md:py-10">
-          <img
-            src={images[page.image].url}
-            alt={alts[page.image]}
-            width={1500}
-            height={700}
-            className="mb-7 aspect-[2.8/1] w-full rounded-2xl object-cover shadow-[var(--shadow-window)]"
-            fetchPriority="high"
-          />
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <li>
-                <Link to="/" className="hover:text-brand">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-foreground">
-                {page.eyebrow}
-              </li>
-            </ol>
-          </nav>
-          <div className="mt-7 flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-background text-brand shadow-[var(--shadow-card)]">
-              <PageIcon aria-hidden="true" className="h-5 w-5" />
-            </span>
-            <p className="text-xs font-extrabold uppercase tracking-wide text-brand">
-              {page.eyebrow}
-            </p>
+        <div className="site-width py-8 md:py-12 lg:py-16">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(300px,0.92fr)] lg:gap-12">
+            <div className="min-w-0">
+              <nav aria-label="Breadcrumb">
+                <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <li>
+                    <Link to="/" className="hover:text-brand">
+                      Home
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" className="font-semibold text-foreground">
+                    {page.eyebrow}
+                  </li>
+                </ol>
+              </nav>
+              <div className="mt-7 flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-background text-brand shadow-[var(--shadow-card)]">
+                  <PageIcon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand">
+                  {page.eyebrow}
+                </p>
+              </div>
+              <h1
+                id="page-title"
+                className="mt-4 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-5xl lg:text-6xl"
+              >
+                {page.title}
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                {page.intro}
+              </p>
+              {page.updated && (
+                <p className="mt-4 text-sm text-muted-foreground">Last updated: {page.updated}</p>
+              )}
+            </div>
+            <div className="publisher-hero__visual">
+              <img
+                src={images[page.image].url}
+                alt={alts[page.image]}
+                width={1500}
+                height={1100}
+                className="aspect-[5/4] w-full rounded-[1.75rem] object-cover shadow-[var(--shadow-window)]"
+                fetchPriority="high"
+              />
+              <span className="publisher-hero__image-label">PublishRank · WordPress SEO</span>
+            </div>
           </div>
-          <h1
-            id="page-title"
-            className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl"
-          >
-            {page.title}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            {page.intro}
-          </p>
-          <div className="mt-8 grid max-w-5xl gap-3 md:grid-cols-3">
+          <div className="mt-8 grid gap-3 md:grid-cols-3">
             {profileLabels.map(({ label, Icon }, index) => (
               <article
                 key={label}
-                className="group rounded-2xl border border-brand/10 bg-background/85 p-4 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-0.5 hover:border-brand/30"
+                className="publisher-profile-card group rounded-2xl border bg-background/85 p-4 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 md:p-5"
               >
                 <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand">
                   <Icon aria-hidden="true" className="h-4 w-4" />
@@ -144,9 +154,6 @@ export function PublisherPage({
               </article>
             ))}
           </div>
-          {page.updated && (
-            <p className="mt-4 text-sm text-muted-foreground">Last updated: {page.updated}</p>
-          )}
         </div>
       </section>
 

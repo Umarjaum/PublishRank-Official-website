@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SplashLoader } from "@/components/splash-loader";
 import { NewYear2027Theme } from "@/components/NewYear2027Theme";
+import { VisitorPaletteProvider } from "@/components/visitor-palette";
 import { isNewYear2027Active } from "@/lib/new-year-2027";
 import {
   LOGO_GIF,
@@ -140,7 +141,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             ]),
         { name: "application-name", content: SITE_NAME },
         { name: "apple-mobile-web-app-title", content: SITE_NAME },
-        { name: "theme-color", content: "#9a1a3e" },
+        { name: "theme-color", content: "#3658c7" },
         { name: "format-detection", content: "telephone=no" },
         { name: "referrer", content: "strict-origin-when-cross-origin" },
         { property: "og:type", content: "website" },
@@ -210,6 +211,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      data-visitor-palette="ocean"
       data-seasonal-theme={isNewYear2027Active(Date.now()) ? "new-year-2027" : undefined}
     >
       <head>
@@ -232,9 +234,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <NewYear2027Theme />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <VisitorPaletteProvider>
+        <NewYear2027Theme />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </VisitorPaletteProvider>
     </QueryClientProvider>
   );
 }

@@ -7,9 +7,9 @@ export const UMARJAUM_URL = "https://umarjaum.vercel.app";
 export const UMARJAUM_EMAIL = "UmarJaum@gmail.com";
 export const SITE_TAGLINE = "Open-Source WordPress SEO for Every Website";
 export const SITE_DESCRIPTION =
-  "PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, creators and publishers. Release-specific test results and limitations are documented in the report for each version. Hosting, theme and plugin combinations can still affect compatibility.";
+  "PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, creators and publishers, with Local SEO profiles, WooCommerce tools, structured data, sitemaps, redirects and editorial workflows. Check version-specific requirements and test compatibility with your theme and plugins.";
 export const HOME_SEO_DESCRIPTION =
-  "PublishRank SEO is a free, open-source WordPress SEO plugin for Local SEO, WooCommerce, schema markup, News sitemaps and technical controls.";
+  "PublishRank SEO is a free, open-source WordPress SEO plugin with Local SEO, WooCommerce SEO, structured data, XML and News sitemaps, redirects and editorial tools.";
 /** Latest plugin version, read from the release list (src/lib/releases.ts). */
 export const CURRENT_RELEASE = latestRelease.version;
 export const REPO_URL = "https://github.com/Umarjaum/PublishRank";

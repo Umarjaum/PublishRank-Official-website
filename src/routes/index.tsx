@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -9,7 +8,6 @@ import {
   Code2,
   Download,
   ExternalLink,
-  Fingerprint,
   Globe,
   Lock,
   type LucideIcon,
@@ -66,14 +64,6 @@ export const Route = createFileRoute("/")({
   },
   component: Index,
 });
-
-const verificationRows = [
-  "Standard login page hidden",
-  "User enumeration blocked",
-  "XML-RPC disabled",
-  "Brute-force lockout triggered",
-  "Security headers present",
-] as const;
 
 const controlAreas = [
   {
@@ -175,18 +165,25 @@ const trustItems: { Icon: LucideIcon; label: string }[] = [
   { Icon: BarChart3, label: "Search tools without ranking guarantees" },
 ];
 
+const overviewModules: { Icon: LucideIcon; label: string; detail: string }[] = [
+  { Icon: Search, label: "Metadata", detail: "Titles · canonicals" },
+  { Icon: Code2, label: "Structured data", detail: "Schema · previews" },
+  { Icon: Globe, label: "Discovery", detail: "XML · News sitemaps" },
+  { Icon: Building2, label: "Local SEO", detail: "Profiles · services" },
+];
+
 function Index() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <MotionEnhancer />
       <SkipLink />
 
-      <section className="aurora" data-gsap-reveal>
+      <section className="home-hero aurora" data-gsap-reveal>
         <SiteHeader />
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:pb-20">
+        <div className="home-hero__inner relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:pb-20">
           <div>
-            <p className="mb-3 text-sm font-extrabold tracking-wide text-brand">
-              WordPress SEO and site operations
+            <p className="mb-3 text-sm font-extrabold tracking-[0.12em] text-brand">
+              OPEN-SOURCE WORDPRESS SEO &amp; PUBLISHING OPERATIONS
             </p>
             <Link
               to="/changelog"
@@ -196,20 +193,22 @@ function Index() {
               PublishRank {CURRENT_RELEASE} · Release details
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
-              Free WordPress SEO plugin for businesses, stores and publishers.
-              <span className="text-gradient mt-2 block">Clear settings. Reviewable output.</span>
+            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.04] tracking-tight md:text-6xl">
+              A clearer WordPress SEO workflow for the people who publish.
+              <span className="text-gradient mt-3 block">
+                Controls you can inspect. Output you can review.
+              </span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Manage SEO titles and descriptions, schema markup, XML and News sitemaps, Local SEO,
-              WooCommerce SEO, redirects and technical controls in one free, open-source WordPress
-              plugin. Built for business owners, publishers and teams that need reviewable output.
+              PublishRank brings metadata, structured data, XML and News sitemaps, Local and
+              WooCommerce SEO, redirects and editorial tools into the WordPress workflow. Use the
+              controls your site needs, then review the output yourself. Free and open source.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <DownloadLink className="flex min-h-12 items-center gap-3 rounded-full bg-brand px-6 py-3 text-primary-foreground shadow-[var(--shadow-card)] transition hover:bg-brand-deep">
                 <Download className="h-5 w-5" aria-hidden="true" />
                 <span className="leading-tight">
-                  <span className="block font-bold">Download PublishRank</span>
+                  <span className="block font-bold">Get the free plugin</span>
                   <span className="text-xs opacity-85">
                     Free and open source · v{CURRENT_RELEASE}
                   </span>
@@ -218,7 +217,7 @@ function Index() {
               <Button variant="outline" asChild className="min-h-12 rounded-full border-brand px-6">
                 <Link to="/features">
                   <BookOpen className="text-brand" aria-hidden="true" />
-                  Explore platform capabilities
+                  Explore the capabilities
                 </Link>
               </Button>
             </div>
@@ -236,71 +235,54 @@ function Index() {
                 to="/enterprise"
                 className="inline-flex min-h-10 items-center gap-2 hover:text-brand"
               >
-                Read the publishing operating model
+                Explore the team workflow
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
-              Requires WordPress 6.3+ and PHP 7.4+. Search engines determine crawling, indexing and
-              rankings.
+              WordPress 6.3+ · PHP 7.4+. Search engines determine crawling, indexing and rankings.
             </p>
           </div>
 
           <aside
-            className="console-card"
-            aria-label="Illustrative Access Shield verification report"
+            className="console-card home-preview"
+            aria-label="Illustrative PublishRank product overview"
           >
             <div className="console-bar">
               <span className="console-dot" aria-hidden="true" />
               <span className="console-dot" aria-hidden="true" />
               <span className="console-dot" aria-hidden="true" />
-              <span className="ml-2 font-semibold">Access Shield · Example report</span>
+              <span className="ml-2 font-semibold">PublishRank · Product overview</span>
               <span className="ml-auto rounded-full border border-current/20 px-2 py-0.5">
-                v{CURRENT_RELEASE}
+                Example
               </span>
             </div>
             <div className="p-5 md:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="console-muted text-[11px] font-bold uppercase tracking-[0.16em]">
-                    Illustrative visitor checks
+                    A site-specific overview
                   </p>
-                  <p className="mt-1 text-2xl font-extrabold">Verification report</p>
+                  <p className="mt-1 text-2xl font-extrabold">Review the essentials.</p>
                 </div>
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand text-primary-foreground">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                  <Globe className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
-              <ul className="mt-5 grid gap-2">
-                {verificationRows.map((row, index) => (
-                  <li key={row} className="console-row" style={{ "--i": index } as CSSProperties}>
-                    <span className="console-pass" aria-hidden="true">
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                    </span>
-                    <span className="flex-1">{row}</span>
-                    <span className="console-muted text-xs">Example</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-current/10 p-3">
-                  <p className="console-muted text-xs">Theme fingerprint scan</p>
-                  <p className="mt-1 font-bold">Protected</p>
-                  <div className="console-meter mt-2" aria-hidden="true">
-                    <span style={{ "--value": "100%" } as CSSProperties} />
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                {overviewModules.map(({ Icon, label, detail }) => (
+                  <div
+                    key={label}
+                    className="home-preview__module rounded-xl border border-current/10 p-3"
+                  >
+                    <Icon className="h-4 w-4 text-brand" aria-hidden="true" />
+                    <p className="mt-3 text-sm font-bold">{label}</p>
+                    <p className="console-muted mt-1 text-[11px]">{detail}</p>
                   </div>
-                </div>
-                <div className="rounded-xl border border-current/10 p-3">
-                  <p className="console-muted text-xs">Report signature</p>
-                  <p className="mt-1 flex items-center gap-1.5 font-bold">
-                    <Fingerprint className="h-4 w-4 text-brand" aria-hidden="true" /> Example
-                  </p>
-                  <p className="console-signature mt-1">sha256 · 9f2c…e41a</p>
-                </div>
+                ))}
               </div>
               <p className="console-muted mt-4 text-[11px]">
-                Illustrative interface example. Run a verification on your own site from Access
-                Shield or with <code>wp publishrank shield verify</code>.
+                Illustrative overview only. Your WordPress site and settings determine what appears.
               </p>
             </div>
           </aside>

@@ -38,7 +38,7 @@ const basePages: Record<
     eyebrow: "Business SEO, Local SEO & publisher tools",
     image: "developer",
     intro:
-      "PublishRank provides a full WordPress SEO foundation for local businesses, service companies, online stores and organizations, as well as publisher sites. Configure Local SEO for 134 selectable business options across 14 niches; newsroom and editorial workflows are specialist capabilities for the teams that need them.",
+      "Bring search metadata, structured data, sitemaps, redirects and publishing tools into one WordPress workflow. Local SEO for businesses includes 134 selectable profiles across 14 niches; dedicated newsroom tools support teams that publish regularly.",
     description:
       "Explore WordPress SEO for businesses, websites and publishers: Local SEO for 134 business options across 14 niches, business profiles, type-specific LocalBusiness fields and schema, sitewide metadata, sitemaps and newsroom tools.",
     sections: [
@@ -181,7 +181,7 @@ const basePages: Record<
     ],
   },
   documentation: {
-    title: "The publisher’s handbook.",
+    title: "A practical handbook for WordPress SEO.",
     eyebrow: "Documentation",
     image: "writing",
     intro:
@@ -237,11 +237,11 @@ const basePages: Record<
     ],
   },
   comparisons: {
-    title: "Choose the right editorial fit.",
+    title: "Compare the workflow before you switch.",
     eyebrow: "Plugin comparisons",
     image: "developer",
     intro:
-      "Compare PublishRank with the major WordPress SEO plugins — Yoast SEO, Rank Math, SEOPress and All in One SEO — feature by feature, then judge on your own staging site.",
+      "Compare PublishRank with Yoast SEO, Rank Math, SEOPress and All in One SEO against your real publishing needs. Check current feature details, test representative pages on staging, and decide from the output your team will maintain.",
     description:
       "Compare PublishRank with Yoast SEO, Rank Math, SEOPress and All in One SEO: newsroom roles, Schema Aggregator endpoint, WP Hide Login, news sitemaps, redirects and bulk editing.",
     sections: [
@@ -295,11 +295,11 @@ const basePages: Record<
     ],
   },
   resources: {
-    title: "Better foundations. Better stories.",
+    title: "Clear guidance for healthier publishing.",
     eyebrow: "Publisher resources",
     image: "newsroom",
     intro:
-      "Practical reference notes for editors and site owners who care about discoverability without compromising the reporting.",
+      "Practical guidance for editors and site owners: improve discoverability while keeping reporting accurate, archives useful and expectations grounded.",
     description:
       "Read practical guidance on news SEO, Google Discover readiness, structured data and responsible archive maintenance.",
     sections: [

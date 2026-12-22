@@ -1,6 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, Download, ExternalLink, Search, X, Heart, Github } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  ExternalLink,
+  Search,
+  X,
+  Heart,
+  Github,
+  Palette,
+} from "lucide-react";
 import { SiteSearch } from "@/components/site-search";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +23,7 @@ import {
 import logo from "@/assets/publishrank-reference-logo.png.asset.json";
 import { DownloadLink } from "@/components/download-link";
 import { MotionEnhancer } from "@/components/motion-enhancer";
+import { useVisitorPalette } from "@/components/visitor-palette-context";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import {
   LOGO_GIF,
@@ -226,11 +236,35 @@ export function Logo() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const { cycling, reducedMotion, toggleCycling } = useVisitorPalette();
   return (
     <header className="site-header">
       <div className="site-width flex min-h-20 items-center justify-between gap-4 py-3">
         <Logo />
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleCycling}
+            className="nav-icon-button disabled:cursor-not-allowed disabled:opacity-50"
+            aria-label={
+              reducedMotion
+                ? "Automatic color changes are disabled by your reduced-motion preference"
+                : cycling
+                  ? "Pause automatic color changes"
+                  : "Resume automatic color changes"
+            }
+            aria-pressed={cycling}
+            title={
+              reducedMotion
+                ? "Automatic color changes are disabled by your motion preference"
+                : cycling
+                  ? "Pause color theme changes"
+                  : "Resume color theme changes"
+            }
+            disabled={reducedMotion}
+          >
+            <Palette aria-hidden="true" className="h-5 w-5" />
+          </button>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -257,7 +291,9 @@ export function SiteHeader() {
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand">
                   Navigation
                 </p>
-                <p className="mt-1 text-lg font-extrabold">Everything your WordPress team needs.</p>
+                <p className="mt-1 text-lg font-extrabold">
+                  Find the right tool, guide or next step.
+                </p>
               </div>
               <button
                 type="button"
@@ -347,13 +383,13 @@ export function SiteFooter() {
         >
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-foreground/65">
-              Keep improving the publishing workflow
+              A more considered publishing workflow
             </p>
             <h2 className="mt-2 text-xl font-extrabold md:text-2xl">
-              Clearer foundations for every story.
+              Practical SEO controls. More confident publishing.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-primary-foreground/75">
-              Review the setup handbook, explore newsroom articles, or get the latest release.
+              Start with the setup handbook, explore the product, or review the current release.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -408,8 +444,8 @@ export function SiteFooter() {
             </a>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
-            WordPress SEO for businesses, publishers and every kind of website, with Local SEO for
-            134 selectable business options across 14 niches.
+            An open-source WordPress SEO toolkit for site owners, businesses and publishers, with
+            dedicated Local SEO profiles and editorial tools.
           </p>
         </div>
         {footerGroups.map((group) => (
@@ -526,9 +562,9 @@ export function PageCta() {
     <section className="bg-brand text-primary-foreground">
       <div className="site-width grid gap-6 py-10 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <h2 className="text-2xl font-extrabold">A stronger publishing workflow.</h2>
+          <h2 className="text-2xl font-extrabold">Make your SEO workflow easier to review.</h2>
           <p className="mt-2 text-primary-foreground/85">
-            Start with the guide. Build a better foundation for every story.
+            Learn the controls, test them on your site, and keep ownership clear.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
