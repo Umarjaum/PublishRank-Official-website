@@ -46,7 +46,7 @@ export const Route = createFileRoute("/")({
     const seasonal = isNewYear2027Active(now);
     const title = seasonal
       ? "Happy New Year 2027 | PublishRank SEO for WordPress"
-      : "PublishRank SEO for WordPress | Free SEO Plugin";
+      : "Free WordPress SEO Plugin | PublishRank";
     const description = seasonal
       ? "Happy New Year 2027 from PublishRank. Wishing WordPress publishers a year of stronger publishing, clear settings, and reviewable SEO."
       : HOME_SEO_DESCRIPTION;
@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
       extraSchema: [softwareSchema, faqSchema, ...(seasonalSchema ? [seasonalSchema] : [])],
       keywords: seasonal
         ? "PublishRank SEO, Happy New Year 2027, New Year 2027, WordPress SEO plugin, business SEO, Local SEO, structured data, sitemaps"
-        : "PublishRank SEO, WordPress SEO plugin, business SEO, Local SEO, WooCommerce SEO, structured data, sitemaps, site security",
+        : "free WordPress SEO plugin, Local SEO WordPress plugin, WooCommerce SEO, schema markup, XML sitemap, Google News sitemap, WordPress redirects, PublishRank SEO",
     });
   },
   component: Index,
@@ -197,13 +197,13 @@ function Index() {
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
-              SEO and site operations for teams that need control.
+              Free WordPress SEO plugin for businesses, stores and publishers.
               <span className="text-gradient mt-2 block">Clear settings. Reviewable output.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Manage search metadata, structured data, sitemaps, Local SEO, redirects and technical
-              controls in one native WordPress plugin. Give business owners and publishing teams a
-              clear way to configure and review what their site publishes.
+              Manage SEO titles and descriptions, schema markup, XML and News sitemaps, Local SEO,
+              WooCommerce SEO, redirects and technical controls in one free, open-source WordPress
+              plugin. Built for business owners, publishers and teams that need reviewable output.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <DownloadLink className="flex min-h-12 items-center gap-3 rounded-full bg-brand px-6 py-3 text-primary-foreground shadow-[var(--shadow-card)] transition hover:bg-brand-deep">
