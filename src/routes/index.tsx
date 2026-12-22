@@ -23,6 +23,7 @@ import editorial from "@/assets/publishrank-writing.jpg.asset.json";
 import dev from "@/assets/publishrank-developer.jpg.asset.json";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site-shell";
 import { MotionEnhancer } from "@/components/motion-enhancer";
+import { SeoJourneyAnimation } from "@/components/seo-journey-animation";
 import { LocalBusinessOverview } from "@/components/feature-catalog-view";
 import { pageSeo } from "@/lib/page-seo";
 import { isNewYear2027Active, newYear2027CreativeWorkSchema } from "@/lib/new-year-2027";
@@ -355,6 +356,23 @@ function Index() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="seo-journey-title" className="py-10 md:py-14">
+          <div className="mb-7 max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              How search visibility works
+            </p>
+            <h2 id="seo-journey-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+              See the signals. Search engines choose the outcome.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Follow an illustrative path from discoverable URLs to page metadata and search
+              presentation. PublishRank helps configure on-site signals; search engines decide what
+              to crawl, index and show.
+            </p>
+          </div>
+          <SeoJourneyAnimation />
         </section>
 
         <section aria-labelledby="operating-model-title" className="border-y py-12 md:py-16">
