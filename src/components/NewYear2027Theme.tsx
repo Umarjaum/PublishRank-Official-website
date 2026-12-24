@@ -1,17 +1,22 @@
 import { useEffect, useState } from "react";
+import { ArrowRight, PartyPopper, Sparkles, X } from "lucide-react";
 import {
   isNewYear2027Active,
   isNewYear2027Preview,
   scheduleNewYear2027Transition,
 } from "@/lib/new-year-2027";
+import { CURRENT_RELEASE } from "@/lib/site";
+
+const DISMISS_KEY = "publishrank-new-year-2027-banner-dismissed-v1";
 
 export function NewYear2027Theme({
-  message = "A new year for stronger publishing.",
+  message = "Wishing the WordPress community a bright year of better publishing.",
 }: {
   message?: string;
 }) {
   const [active, setActive] = useState(() => isNewYear2027Active(Date.now()));
   const [preview, setPreview] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -21,15 +26,32 @@ export function NewYear2027Theme({
       const isPreview = isNewYear2027Preview(window.location.search);
       const isActive = isPreview || isNewYear2027Active(now);
       const root = document.documentElement;
+      let wasDismissed = false;
 
       if (isActive) {
         root.dataset.seasonalTheme = "new-year-2027";
-      } else if (root.dataset.seasonalTheme === "new-year-2027") {
-        delete root.dataset.seasonalTheme;
+        if (!isPreview) {
+          try {
+            wasDismissed = window.sessionStorage.getItem(DISMISS_KEY) === "1";
+          } catch {
+            wasDismissed = false;
+          }
+        }
+        if (wasDismissed) {
+          root.dataset.newYearBannerDismissed = "true";
+        } else {
+          delete root.dataset.newYearBannerDismissed;
+        }
+      } else {
+        if (root.dataset.seasonalTheme === "new-year-2027") {
+          delete root.dataset.seasonalTheme;
+        }
+        delete root.dataset.newYearBannerDismissed;
       }
+
       setActive(isActive);
       setPreview(isPreview);
-
+      setDismissed(wasDismissed);
       timer = isPreview ? undefined : (scheduleNewYear2027Transition(now, syncTheme) ?? undefined);
     };
 
@@ -39,10 +61,23 @@ export function NewYear2027Theme({
       if (document.documentElement.dataset.seasonalTheme === "new-year-2027") {
         delete document.documentElement.dataset.seasonalTheme;
       }
+      delete document.documentElement.dataset.newYearBannerDismissed;
     };
   }, []);
 
-  if (!active) return null;
+  if (!active || dismissed) return null;
+
+  const dismissBanner = () => {
+    if (!preview) {
+      try {
+        window.sessionStorage.setItem(DISMISS_KEY, "1");
+      } catch {
+        // Dismissal remains available for this render when storage is blocked.
+      }
+      document.documentElement.dataset.newYearBannerDismissed = "true";
+    }
+    setDismissed(true);
+  };
 
   return (
     <aside
@@ -52,17 +87,72 @@ export function NewYear2027Theme({
       <div className="new-year-2027-banner__inner">
         <div className="new-year-2027-banner__copy">
           <span className="new-year-2027-banner__tag">
+            <PartyPopper aria-hidden="true" />
             {preview ? "Preview · New Year celebration" : "New Year celebration"}
+            <span aria-hidden="true"> · 🎉 🥳</span>
           </span>
           <h2 className="new-year-2027-banner__heading">
             Happy New Year <span>2027</span>
           </h2>
-          <span className="new-year-2027-banner__message">{message}</span>
+          <p className="new-year-2027-banner__message">{message}</p>
+        </div>
+        <div className="new-year-2027-banner__actions">
+          <a
+            className="new-year-2027-banner__link"
+            href="/changelog"
+            aria-label={`Explore the latest PublishRank release, version ${CURRENT_RELEASE}`}
+          >
+            <Sparkles aria-hidden="true" />
+            <span>Explore</span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            className="new-year-2027-banner__dismiss"
+            onClick={dismissBanner}
+            aria-label="Dismiss New Year 2027 banner"
+            title="Dismiss celebration banner"
+          >
+            <X aria-hidden="true" />
+          </button>
         </div>
         <span className="new-year-2027-banner__year" aria-hidden="true">
           2027
         </span>
       </div>
     </aside>
+  );
+}
+
+export function NewYear2027HomeBanner() {
+  const [active, setActive] = useState(() => isNewYear2027Active(Date.now()));
+
+  useEffect(() => {
+    const sync = () =>
+      setActive(isNewYear2027Preview(window.location.search) || isNewYear2027Active(Date.now()));
+    sync();
+  }, []);
+
+  if (!active) return null;
+
+  return (
+    <section className="new-year-2027-home-banner" aria-labelledby="new-year-home-title">
+      <div className="new-year-2027-home-banner__copy">
+        <p className="new-year-2027-home-banner__eyebrow">
+          <Sparkles aria-hidden="true" /> A fresh year for your publishing workflow
+        </p>
+        <h2 id="new-year-home-title">Start 2027 with a clearer SEO workflow.</h2>
+        <p>
+          Celebrate with PublishRank {CURRENT_RELEASE}: open-source WordPress SEO tools for
+          metadata, structured data, sitemaps, Local SEO and publishing teams.
+        </p>
+      </div>
+      <a className="new-year-2027-home-banner__cta" href="/download">
+        Explore the free plugin <ArrowRight aria-hidden="true" />
+      </a>
+      <span className="new-year-2027-home-banner__confetti" aria-hidden="true">
+        ✨ 🎉 🥳
+      </span>
+    </section>
   );
 }

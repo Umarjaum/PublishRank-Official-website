@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { NewYear2027Theme } from "@/components/NewYear2027Theme";
+import { NewYear2027HomeBanner, NewYear2027Theme } from "@/components/NewYear2027Theme";
 import {
   NEW_YEAR_2027_END,
   NEW_YEAR_2027_START,
@@ -61,10 +61,18 @@ describe("New Year 2027 rendering and timer", () => {
   it("includes banner copy in server HTML only during the active window", () => {
     vi.useFakeTimers();
     vi.setSystemTime(NEW_YEAR_2027_START);
-    expect(renderToString(createElement(NewYear2027Theme))).toContain("Happy New Year");
+    const globalBanner = renderToString(createElement(NewYear2027Theme));
+    expect(globalBanner).toContain("Happy New Year");
+    expect(globalBanner).toContain("/changelog");
+
+    const homeBanner = renderToString(createElement(NewYear2027HomeBanner));
+    expect(homeBanner).toContain("Start 2027");
+    expect(homeBanner).toContain("3.1.1");
+    expect(homeBanner).toContain("/download");
 
     vi.setSystemTime(NEW_YEAR_2027_END);
     expect(renderToString(createElement(NewYear2027Theme))).not.toContain("Happy New Year");
+    expect(renderToString(createElement(NewYear2027HomeBanner))).toBe("");
   });
 
   it("fires the component's scheduled callback at the exact start and end instants", () => {

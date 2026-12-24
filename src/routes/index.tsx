@@ -23,6 +23,7 @@ import editorial from "@/assets/publishrank-writing.jpg.asset.json";
 import dev from "@/assets/publishrank-developer.jpg.asset.json";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site-shell";
 import { MotionEnhancer } from "@/components/motion-enhancer";
+import { NewYear2027HomeBanner } from "@/components/NewYear2027Theme";
 import { SeoJourneyAnimation } from "@/components/seo-journey-animation";
 import { LocalBusinessOverview } from "@/components/feature-catalog-view";
 import { pageSeo } from "@/lib/page-seo";
@@ -289,6 +290,8 @@ function Index() {
           </aside>
         </div>
       </section>
+
+      <NewYear2027HomeBanner />
 
       <main id="main-content" className="mx-auto max-w-6xl px-5">
         <section
