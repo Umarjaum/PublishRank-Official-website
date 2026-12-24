@@ -83,11 +83,11 @@ function DownloadPage() {
             </p>
             <h1 className="mt-3 text-4xl font-extrabold md:text-5xl">Download PublishRank</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Free, open-source WordPress SEO for businesses and websites of every kind. Version{" "}
-              {CURRENT_RELEASE} fixes stale cached WordPress toolbar CSS and doubled icons after a
-              core update when Hide the WordPress version is enabled. The opaque token on core CSS
-              and JavaScript URLs changes with each core release without revealing the version.
-              Package metadata declares WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.
+              Free, open-source WordPress SEO for businesses, stores, service providers and
+              publishers. Manage SEO titles, meta descriptions, structured data, XML sitemaps, Local
+              SEO, WooCommerce SEO and redirects from WordPress. Version {CURRENT_RELEASE} makes the
+              Action Centre easier to find, with clearer navigation on desktop and mobile. Requires
+              WordPress 6.3+ and PHP 7.4+; tested up to WordPress 7.1.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <DownloadLink

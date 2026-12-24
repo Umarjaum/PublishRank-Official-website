@@ -62,8 +62,8 @@ function VideoWatchPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             This 90-second video shows the 2.26.0 interface and is retained as historical product
-            context. It is not a video of the current 2.28.0 release. Read the current changelog for
-            Minor edit, the shorter editor and package compatibility metadata.
+            context. It is not a video of the current 3.1.1 release. Read the current changelog for
+            the Action Centre menu update and the declared package compatibility metadata.
           </p>
         </header>
 

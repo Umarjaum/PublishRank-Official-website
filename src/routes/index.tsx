@@ -460,12 +460,9 @@ function Index() {
                 Release notes that state the change and the test scope.
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                The current release adds one-save Minor edit for typo fixes on published posts,
-                shortens the admin menu and editor panel, and clarifies read-only behavior for users
-                without Edit SEO permission. Package metadata lists WordPress 6.3+, PHP 7.4+ and
-                tested up to WordPress 7.1. The supplied status note reports targeted sandbox checks
-                on WordPress 7.2 / PHP 8.4 / SQLite; PHP 7.4, MySQL/MariaDB and the owner's live
-                site were not verified.
+                Version 3.1.1 makes the Action Centre directly accessible from the PublishRank menu
+                and keeps navigation clearer across desktop and mobile. Requires WordPress 6.3+ and
+                PHP 7.4+; tested up to WordPress 7.1.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
@@ -475,10 +472,10 @@ function Index() {
                   Read the full changelog <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
-                  href="/reports/publishrank-2.28.0-release-report.md"
+                  href="/changelog"
                   className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
                 >
-                  Package report <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Release notes <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>

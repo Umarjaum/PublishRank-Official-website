@@ -113,7 +113,7 @@ export const Route = createFileRoute("/wordpress-org-release")({
     pageSeo(
       "/wordpress-org-release",
       `PublishRank SEO ${CURRENT_RELEASE} — WordPress SEO Plugin`,
-      `PublishRank SEO ${CURRENT_RELEASE} adds Minor edit, a shorter admin menu and permission-aware editor controls. Package metadata lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.`,
+      `PublishRank is a free WordPress SEO plugin for metadata, XML sitemaps, schema markup, Local SEO, WooCommerce SEO, redirects and publisher tools. Configure search appearance and technical SEO from your WordPress dashboard.`,
       {
         rawTitle: true,
         keywords: WORDPRESS_RELEASE_TAGS.join(", "),
@@ -129,7 +129,7 @@ export const Route = createFileRoute("/wordpress-org-release")({
             alternateName: "PublishRank SEO",
             url: `${SITE_URL}/wordpress-org-release`,
             description:
-              "Free, open-source WordPress SEO for businesses, publishers and websites. PublishRank 2.28.0 adds one-save Minor edit, a compact admin menu and permission-aware editor controls. Package metadata lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1.",
+              "PublishRank is a free, open-source WordPress SEO plugin for SEO titles and meta descriptions, XML sitemaps, schema markup, Local SEO, WooCommerce SEO, redirects and publisher workflows.",
             applicationCategory: "SEO",
             operatingSystem: "WordPress",
             isAccessibleForFree: true,
@@ -161,21 +161,16 @@ function WordPressOrgRelease() {
               Install PublishRank from WordPress.org
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              PublishRank SEO for WordPress is a free and open-source plugin for businesses, stores,
-              service providers, creators, publishers and sites of every kind. It combines technical
-              SEO, Local SEO, WooCommerce SEO and security with optional newsroom workflows. Find
-              the official listing and install it directly from your WordPress dashboard. Version
-              2.28.0 adds a one-save Minor edit option for typo fixes on published posts, shortens
-              the admin menu and editor panel, and fixes the block-editor read-only state for users
-              without Edit SEO permission. Package metadata lists WordPress 6.3+, PHP 7.4+ and
-              tested up to WordPress 7.1. The supplied status note reports sandbox checks on
-              WordPress 7.2 / PHP 8.4 / SQLite; PHP 7.4, MySQL/MariaDB and the owner's live site
-              were not verified.
+              PublishRank is a free, open-source WordPress SEO plugin for businesses, stores,
+              service providers, creators and publishers. Manage SEO titles, meta descriptions,
+              canonical URLs, structured data, XML sitemaps, Local SEO, WooCommerce SEO and
+              redirects from WordPress, with optional tools for editorial teams. Install it from the
+              official WordPress.org listing and review compatibility with your theme and other
+              plugins before enabling overlapping SEO features.
             </p>
             <p className="mt-3 max-w-3xl text-sm font-semibold text-brand">
-              New in {CURRENT_RELEASE}: Minor edit keeps the last real modified date for a one-save
-              typo fix on published content; the editor also has a shorter menu and clearer
-              permission state.
+              New in {CURRENT_RELEASE}: The Action Centre is directly accessible from the
+              PublishRank menu, with clearer navigation on desktop and mobile.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild className="rounded-full">
@@ -195,10 +190,10 @@ function WordPressOrgRelease() {
               </Button>
             </div>
             <a
-              href="/reports/publishrank-2.28.0-release-report.md"
+              href="/changelog"
               className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
             >
-              Read the 2.28.0 release report <ExternalLink aria-hidden="true" />
+              Read the release notes <ExternalLink aria-hidden="true" />
             </a>
             <ul aria-label="PublishRank topics" className="mt-7 flex flex-wrap gap-2">
               {WORDPRESS_RELEASE_TAGS.map((tag) => (

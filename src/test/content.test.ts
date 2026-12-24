@@ -34,9 +34,9 @@ describe("content", () => {
     expect(localSeo?.items.some((item) => item.includes("Retail & shopping (30)"))).toBe(true);
   });
 
-  it("points downloads at the versioned 2.28.0 release package", () => {
-    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-2.28.0.zip");
-    expect(CURRENT_RELEASE).toBe("2.28.0");
+  it("points downloads at the versioned 3.1.1 release package", () => {
+    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-3.1.1.zip");
+    expect(CURRENT_RELEASE).toBe("3.1.1");
   });
 
   it("includes a supplied screenshot for every installation guide step", () => {
@@ -79,9 +79,9 @@ describe("content", () => {
     const login = featureCatalog.find((category) => category.id === "login");
     expect(login?.badge).toBeUndefined();
     expect(login?.summary.toLowerCase()).not.toContain("new in");
-    const current = featureCatalog.find((category) => category.id === "release-2.28.0");
-    expect(current?.badge).toBe("CURRENT · 2.28.0");
-    expect(current?.items.join(" ")).toContain("Minor edit");
+    const current = featureCatalog.find((category) => category.id === "release-3.1.1");
+    expect(current?.badge).toBe("CURRENT · 3.1.1");
+    expect(current?.items.join(" ")).toContain("Action Centre");
     const previous271 = featureCatalog.find((category) => category.id === "release-2.27.1");
     expect(previous271?.badge).toBe("2.27.1");
     expect(previous271?.items.join(" ")).toContain("opaque, non-revealing cache token");

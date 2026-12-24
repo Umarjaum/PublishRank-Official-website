@@ -21,13 +21,13 @@ export const announcements: {
   path: string;
 }[] = [
   {
-    id: "release-2-28-0",
-    title: "PublishRank SEO 2.28.0 is available",
+    id: "release-3-1-1",
+    title: "PublishRank SEO 3.1.1 is available",
     summary:
-      "Shortens the admin menu and block-editor SEO panel, adds one-save Minor edit for typo fixes on published posts, and improves read-only permission handling. The package lists WordPress 6.3+, PHP 7.4+ and tested up to WordPress 7.1; the supplied WordPress 7.2/PHP 8.4/SQLite test record is release-specific.",
+      "The Action Centre is directly accessible from the PublishRank menu, with clearer navigation on desktop and mobile.",
     level: "important",
-    published_at: "2026-12-10T00:00:00Z",
-    path: `/changelog#${releaseAnchor("2.28.0")}`,
+    published_at: "2026-12-24T00:00:00Z",
+    path: `/changelog#${releaseAnchor("3.1.1")}`,
   },
   {
     id: "release-2-27-1",

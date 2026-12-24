@@ -758,11 +758,19 @@ Integration testing considerations`),
   },
 
   {
+    id: "release-3.1.1",
+    title: "3.1.1 Release — clearer Action Centre access",
+    summary:
+      "The Action Centre is now directly available from the PublishRank menu, with clearer navigation on desktop and mobile.",
+    badge: "CURRENT · 3.1.1",
+    items: releaseChangeTexts("3.1.1"),
+  },
+  {
     id: "release-2.28.0",
     title: "2.28.0 Release — minor edits and a more focused editor",
     summary:
       "Shorter admin navigation and editor panel, one-save Minor edit for published posts, and read-only SEO fields when users lack Edit SEO permission.",
-    badge: "CURRENT · 2.28.0",
+    badge: "2.28.0",
     items: releaseChangeTexts("2.28.0"),
   },
   {

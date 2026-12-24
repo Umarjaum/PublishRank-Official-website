@@ -28,6 +28,22 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 
 export const releases: Release[] = [
   {
+    version: "3.1.1",
+    date: "2026-12-24",
+    title: "PublishRank SEO 3.1.1 — clearer access to the Action Centre",
+    summary:
+      "Makes the Action Centre easier to find and keeps the PublishRank navigation clear across desktop and mobile. Requires WordPress 6.3+ and PHP 7.4+; tested up to WordPress 7.1.",
+    minimumWp: "6.3",
+    minimumPhp: "7.4",
+    testedUpTo: "7.1",
+    changes: [
+      {
+        kind: "improvement",
+        text: "The Action Centre is directly accessible from the PublishRank menu, with clearer navigation on desktop and mobile.",
+      },
+    ],
+  },
+  {
     version: "2.28.0",
     date: "2026-12-10",
     title: "PublishRank SEO 2.28.0 — minor edits and a more focused editor",
