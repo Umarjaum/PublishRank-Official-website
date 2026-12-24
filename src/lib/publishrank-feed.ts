@@ -30,6 +30,15 @@ export const announcements: {
     path: `/changelog#${releaseAnchor("3.1.1")}`,
   },
   {
+    id: "release-2-28-0",
+    title: "PublishRank SEO 2.28.0: minor edits and a focused editor",
+    summary:
+      "Adds one-save Minor edit for published typo fixes, groups less-used screens under More tools, and explains read-only SEO fields for users without Edit SEO permission.",
+    level: "info",
+    published_at: "2026-12-10T00:00:00Z",
+    path: `/changelog#${releaseAnchor("2.28.0")}`,
+  },
+  {
     id: "release-2-27-1",
     title: "PublishRank SEO 2.27.1 is available",
     summary:
@@ -37,6 +46,24 @@ export const announcements: {
     level: "important",
     published_at: "2026-12-08T00:00:00Z",
     path: `/changelog#${releaseAnchor("2.27.1")}`,
+  },
+  {
+    id: "release-2-27-0",
+    title: "PublishRank SEO 2.27.0: privacy and sitemap reliability",
+    summary:
+      "Corrects News sitemap eligibility, strengthens analytics privacy and REST protections, and improves sitemap freshness and article-score feedback. The supplied report records WordPress 7.1.5, PHP 8.4 and SQLite checks; PHP 7.4, MySQL/MariaDB and the live site were not verified.",
+    level: "info",
+    published_at: "2026-12-07T00:00:00Z",
+    path: `/changelog#${releaseAnchor("2.27.0")}`,
+  },
+  {
+    id: "release-2-26-2",
+    title: "PublishRank SEO 2.26.2: editor, media and REST API updates",
+    summary:
+      "Unifies Classic and block-editor workflows, protects SEO edits and REST editorial data, adds media-management and licence fields, expands previews, and introduces the REST API. The included report documents WordPress 7.1.5, PHP 8.3 and SQLite checks, with untested areas noted.",
+    level: "info",
+    published_at: "2026-11-24T00:00:00Z",
+    path: `/changelog#${releaseAnchor("2.26.2")}`,
   },
 ];
 

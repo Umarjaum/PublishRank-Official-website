@@ -44,6 +44,58 @@ export const releases: Release[] = [
     ],
   },
   {
+    version: "3.1.0",
+    date: null,
+    title: "PublishRank SEO 3.1.0 — Action Centre and deeper content analysis",
+    summary:
+      "Introduces the Action Centre for query insights, click-rescue reviews, content decay, topic clusters, site audits and issue resolution, alongside deeper article analysis in the editors. The release notes do not record a publication date.",
+    minimumWp: "6.3",
+    minimumPhp: "7.4",
+    testedUpTo: "7.1",
+    changes: [
+      {
+        kind: "fix",
+        text: "Dashboard tool-card button labels are corrected for contrast in the Aurora look, with the plugin screens and editor checked at desktop and phone widths.",
+      },
+      {
+        kind: "feature",
+        text: "The Action Centre brings an action queue, Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit, issue resolution and settings into one reviewable workspace.",
+      },
+      {
+        kind: "feature",
+        text: "Query Intelligence groups Search Console queries with their pages, clicks, impressions, CTR, position, intent and period comparisons, with filters, pagination and CSV export. Search appearance and ranking outcomes remain under search-engine control.",
+      },
+      {
+        kind: "feature",
+        text: "Click Rescue identifies snippets whose clicks are low relative to position, offers locally generated title and description alternatives for review, stores approved edits with revisions, and supports rollback and later comparison. It does not promise ranking gains.",
+      },
+      {
+        kind: "feature",
+        text: "Content Decay tracks configurable declines in clicks, impressions, position or query coverage with a minimum-data floor, affected queries, history and suggested recovery steps.",
+      },
+      {
+        kind: "feature",
+        text: "Topic Clusters provide editable groups, pillar detection, missing-link and overlap signals, a link map and content-gap views; the plugin does not merge, rewrite or link articles automatically.",
+      },
+      {
+        kind: "feature",
+        text: "Site Audit uses a bounded crawler limited to the site's own host and reports technical issues such as broken links, redirect chains, canonical or noindex conflicts, missing metadata and invalid JSON-LD.",
+      },
+      {
+        kind: "feature",
+        text: "The Issue Resolution Centre de-duplicates findings and records evidence, explanations, recommended corrections, available fixes, review status and history.",
+      },
+      {
+        kind: "improvement",
+        text: "Block and Classic editor content analysis adds checks for vague or thin sections, heading order, repeated text, unexplained abbreviations, old years, image text and captions, with reasons shown for each finding.",
+      },
+      {
+        kind: "compatibility",
+        text: "The release notes state that database version 9 adds four tables while leaving existing tables, settings and public output unchanged.",
+      },
+    ],
+  },
+  {
     version: "2.28.0",
     date: "2026-12-10",
     title: "PublishRank SEO 2.28.0 — minor edits and a more focused editor",

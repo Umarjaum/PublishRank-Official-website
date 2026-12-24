@@ -21,8 +21,23 @@ describe("PublishRank JSON feed", () => {
     expect(feed.releases[0]?.minimum_wp).toBe("6.3");
     expect(feed.releases[0]?.minimum_php).toBe("7.4");
     expect(feed.releases[0]?.tested_up_to).toBe("7.1");
-    expect(feed.releases[1]?.version).toBe("2.28.0");
-    expect(feed.releases[2]?.version).toBe("2.27.1");
+    expect(feed.releases[1]?.version).toBe("3.1.0");
+    expect(feed.releases[1]?.date).toBeNull();
+    expect(feed.releases[1]?.changes.map((change) => change.text).join(" ")).toContain(
+      "Click Rescue",
+    );
+    expect(feed.releases[2]?.version).toBe("2.28.0");
+    expect(feed.releases[3]?.version).toBe("2.27.1");
+    expect(feed.news[0]?.id).toBe("publishrank-3-1-action-centre-workflows");
+    expect(feed.news).toHaveLength(9);
+    expect(feed.announcements).toHaveLength(5);
+    expect(feed.announcements.map((announcement) => announcement.id)).toEqual([
+      "release-3-1-1",
+      "release-2-28-0",
+      "release-2-27-1",
+      "release-2-27-0",
+      "release-2-26-2",
+    ]);
     expect(feed.announcements[0]?.summary).toContain("Action Centre");
     expect(feed.announcements[0]?.url).toContain("/changelog#v3-1-1");
     expect(feed.announcements[0]?.title).toContain("3.1.1");

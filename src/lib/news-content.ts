@@ -20,6 +20,48 @@ export type NewsArticle = {
 
 export const newsArticles: NewsArticle[] = [
   {
+    slug: "publishrank-3-1-action-centre-workflows",
+    title: "Inside PublishRank 3.1: an Action Centre for reviewable SEO work",
+    dek: "A closer look at Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit and issue resolution—and the 3.1.1 navigation update that makes the workspace easier to reach.",
+    category: "Product updates",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    author: "PublishRank Editorial Desk",
+    image: "/media/publishrank-newsroom.jpg",
+    imageWidth: 1800,
+    imageHeight: 1202,
+    imageAlt: "Editorial team reviewing publishing work together",
+    readTime: "4 min read",
+    keywords:
+      "PublishRank 3.1, WordPress SEO Action Centre, Search Console query intelligence, site audit, content decay",
+    sections: [
+      {
+        heading: "Bring follow-up work into one place",
+        paragraphs: [
+          "The PublishRank 3.1 Action Centre is a workspace for reviewing search, content and site-health signals. Its tabs include an action queue, Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit and issue resolution. Each area is intended to show evidence and a possible next step, rather than make an unreviewed change to a live site.",
+        ],
+      },
+      {
+        heading: "Use search data as evidence, not a promise",
+        paragraphs: [
+          "Query Intelligence organizes Search Console queries alongside pages, clicks, impressions, click-through rate, position, intent and period comparisons. Click Rescue highlights snippets with fewer clicks than their position might suggest and offers locally generated title and description alternatives for an editor to review. Approved edits are recorded with revisions and can be rolled back; the plugin does not promise ranking or traffic gains.",
+        ],
+      },
+      {
+        heading: "Review content and technical health",
+        paragraphs: [
+          "Content Decay tracks configurable changes in clicks, impressions, position and query coverage. Topic Clusters help teams inspect groups, pillar coverage and possible linking gaps without merging or rewriting articles automatically. The bounded Site Audit crawler checks the site’s own host for technical problems including broken links, redirects, canonical conflicts, missing metadata and invalid structured data.",
+        ],
+      },
+      {
+        heading: "What changed in 3.1.1",
+        paragraphs: [
+          "Version 3.1.1 makes the Action Centre directly accessible from the PublishRank menu on desktop and mobile, and adds a New label in the sidebar, in PublishRank navigation and on the dashboard card. The release note keeps this update focused on discoverability of the existing workspace.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "enterprise-publisher-seo-operating-model",
     title: "The enterprise publisher SEO operating model: from story desk to archive",
     dek: "A practical framework for making technical SEO a repeatable newsroom habit without slowing down the people who publish.",
