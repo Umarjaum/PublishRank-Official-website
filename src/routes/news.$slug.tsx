@@ -5,6 +5,7 @@ import {
   Check,
   Clock,
   Copy,
+  ExternalLink,
   Facebook,
   Linkedin,
   Share2,
@@ -193,6 +194,34 @@ function NewsArticlePage() {
                 </section>
               ))}
             </div>
+            {article.sources && article.sources.length > 0 && (
+              <aside
+                aria-labelledby="article-sources-title"
+                className="mt-8 border-y-2 border-double py-6"
+              >
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+                  Sourcebook
+                </p>
+                <h2 id="article-sources-title" className="mt-2 font-serif text-2xl font-bold">
+                  Official references
+                </h2>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {article.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-2 text-sm font-semibold leading-6 text-brand underline-offset-4 hover:underline"
+                      >
+                        <ExternalLink className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
               <p className="text-sm text-muted-foreground">
                 This article is part of the {SITE_NAME} publisher journal.

@@ -220,6 +220,23 @@ describe("content", () => {
     ).toBe(article!.imageWidth);
   });
 
+  it("publishes the Google Search update briefing with official citations", () => {
+    const article = newsArticles.find(
+      (item) => item.slug === "google-december-2026-core-update-policy-briefing",
+    );
+    expect(article?.published).toBe("2026-12-26");
+    expect(article?.sources?.map((source) => source.url)).toEqual(
+      expect.arrayContaining([
+        "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+        "https://developers.google.com/search/docs/ranking/core-updates",
+        "https://developers.google.com/search/blog/2026/04/back-button-hijacking",
+      ]),
+    );
+    expect(editorialArticleSchema(article!).citation).toHaveLength(5);
+    expect(JSON.stringify(article?.sections)).toContain("23 days and 19 hours");
+    expect(JSON.stringify(article?.sections)).toContain("June 15, 2026");
+  });
+
   it("includes only articles published in the previous 48 hours in the News sitemap", () => {
     const article = newsArticles[0]!;
     const publishedAt = Date.parse(`${article.published}T00:00:00Z`);

@@ -28,8 +28,11 @@ describe("PublishRank JSON feed", () => {
     );
     expect(feed.releases[2]?.version).toBe("2.28.0");
     expect(feed.releases[3]?.version).toBe("2.27.1");
-    expect(feed.news[0]?.id).toBe("publishrank-3-1-action-centre-workflows");
-    expect(feed.news).toHaveLength(9);
+    expect(feed.news[0]?.id).toBe("google-december-2026-core-update-policy-briefing");
+    expect(feed.news[0]?.category).toBe("Search briefing");
+    expect(feed.news[0]?.summary).toContain("23-day, 19-hour");
+    expect(feed.news[0]?.featured).toBe(true);
+    expect(feed.news).toHaveLength(10);
     expect(feed.announcements).toHaveLength(5);
     expect(feed.announcements.map((announcement) => announcement.id)).toEqual([
       "release-3-1-1",

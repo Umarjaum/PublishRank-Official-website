@@ -1985,3 +1985,134 @@ html[data-seasonal-theme="new-year-2027"][data-new-year-banner-dismissed="true"]
     transform: none;
   }
 }
+
+/* Newspaper-style editorial treatment for the Publisher's Journal. */
+.newspaper-masthead {
+  border-color: color-mix(in oklch, var(--brand) 38%, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--brand-soft) 48%, var(--background)),
+    var(--background) 88%
+  );
+}
+.newspaper-topline {
+  font-variant-numeric: tabular-nums;
+}
+.newspaper-masthead-lockup {
+  border-top: 1px solid color-mix(in oklch, var(--brand) 22%, var(--border));
+}
+.newspaper-masthead-title {
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.newspaper-masthead-dek {
+  text-wrap: pretty;
+}
+.newspaper-edition {
+  border-bottom: 3px double color-mix(in oklch, var(--brand) 38%, var(--border));
+}
+.newspaper-headline-rail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 1.25rem;
+  border-block: 1px solid var(--border);
+  background: color-mix(in oklch, var(--brand-soft) 30%, var(--background));
+}
+.newspaper-rail-label {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: var(--brand);
+  color: var(--primary-foreground);
+  font-size: 0.67rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.newspaper-headline-rail ol {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.newspaper-headline-rail li {
+  display: flex;
+  min-width: 15rem;
+  flex: 1 0 0;
+  border-right: 1px solid var(--border);
+}
+.newspaper-headline-rail a {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.newspaper-headline-rail a span {
+  color: var(--brand);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+}
+.newspaper-headline-rail a:hover {
+  background: color-mix(in oklch, var(--brand-soft) 68%, var(--background));
+}
+.newspaper-headline-rail a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+.newspaper-frontpage {
+  border-color: color-mix(in oklch, var(--brand) 30%, var(--border));
+}
+.newspaper-lead-title,
+.newspaper-section-heading h2,
+.newspaper-brief-title {
+  text-wrap: balance;
+}
+.newspaper-lead-image {
+  border: 1px solid color-mix(in oklch, var(--brand) 16%, var(--border));
+}
+.newspaper-wire {
+  border-color: color-mix(in oklch, var(--brand) 24%, var(--border));
+}
+.newspaper-wire li + li {
+  border-color: color-mix(in oklch, var(--brand) 18%, var(--border));
+}
+.newspaper-desk {
+  border-bottom: 3px double color-mix(in oklch, var(--brand) 30%, var(--border));
+}
+.newspaper-section-heading {
+  border-color: color-mix(in oklch, var(--brand) 30%, var(--border));
+}
+.newspaper-brief {
+  border-color: color-mix(in oklch, var(--brand) 32%, var(--border));
+}
+
+@media (max-width: 640px) {
+  .newspaper-headline-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .newspaper-rail-label {
+    padding-block: 0.55rem;
+  }
+  .newspaper-headline-rail li {
+    min-width: min(78vw, 19rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newspaper-headline-rail a {
+    transition: none;
+  }
+}

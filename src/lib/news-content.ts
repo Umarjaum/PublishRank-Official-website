@@ -15,10 +15,84 @@ export type NewsArticle = {
   readTime: string;
   keywords: string;
   schemaType?: "NewsArticle" | "Article";
+  sources?: { label: string; url: string }[];
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
 };
 
 export const newsArticles: NewsArticle[] = [
+  {
+    slug: "google-december-2026-core-update-policy-briefing",
+    title: "Google’s December 2026 Search updates: core rollout and spam policy",
+    dek: "Google’s dashboard records a 23-day, 19-hour December core rollout and a separate spam update. Here is how publishers can review Search Console changes and check the back-button policy now in force.",
+    category: "Search briefing",
+    published: "2026-12-26",
+    updated: "2026-12-26",
+    author: "PublishRank Editorial Desk",
+    image: "/media/publishrank-newsroom.jpg",
+    imageWidth: 1800,
+    imageHeight: 1202,
+    imageAlt: "Editors reviewing the latest publishing and search guidance",
+    readTime: "5 min read",
+    keywords:
+      "Google December 2026 core update, Google Search spam update, back button hijacking policy, Search Console publisher checklist",
+    sources: [
+      {
+        label: "Google Search Status Dashboard — Ranking history",
+        url: "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history",
+      },
+      {
+        label: "Google Search Central — Core updates",
+        url: "https://developers.google.com/search/docs/ranking/core-updates",
+      },
+      {
+        label: "Google Search Central — Stay informed on ranking updates",
+        url: "https://developers.google.com/search/docs/ranking/stay-informed",
+      },
+      {
+        label: "Google Search Central — Back button hijacking policy announcement",
+        url: "https://developers.google.com/search/blog/2026/04/back-button-hijacking",
+      },
+      {
+        label: "Google Search Central — Spam policies",
+        url: "https://developers.google.com/search/docs/essentials/spam-policies",
+      },
+    ],
+    sections: [
+      {
+        heading: "Two different Search updates, not one diagnosis",
+        paragraphs: [
+          "Google’s Search Status Dashboard lists a December 2026 core update that began on November 24 and ran for 23 days and 19 hours. It separately lists a December spam update beginning December 8 that ran for 1 day and 4 hours. The dashboard records rollout timing; it does not explain an individual site’s traffic movement or establish that a particular update caused it.",
+          "Google describes core updates as broad changes to ranking systems intended to improve helpful, reliable results—not changes aimed at a particular site or page. Treat the dates as context for analysis, not as a verdict on any single article or publisher.",
+        ],
+      },
+      {
+        heading: "Give the rollout room, then compare like with like",
+        paragraphs: [
+          "Google recommends waiting at least a full week after a core update is complete before evaluating performance in Search Console. Compare a full week after the rollout with the week before it began, inspect the pages and queries most affected, and separate Web Search from other search types such as Images, Video and News.",
+          "A small position change is not a reason for drastic edits. For a large, sustained drop, Google recommends a careful site-wide and page-level review against its people-first content questions. Avoid quick fixes and remember that improvements may take time to be reflected; no change guarantees a ranking or traffic gain.",
+        ],
+      },
+      {
+        heading: "The policy desk: back-button hijacking",
+        paragraphs: [
+          "A separate policy development concerns browser navigation, not the December core rollout. Google announced on April 13, 2026 that interfering with a visitor’s browser Back button to send them to pages they did not visit, show unsolicited material or prevent normal navigation would be an explicit malicious-practices spam-policy violation from June 15, 2026. Google says affected pages may face manual spam actions or automated demotions.",
+          "Publishers should test their own scripts and audit third-party libraries, ad tags and embedded tools. Google specifically warns that the behavior can come from included code, so checking only first-party features may miss the cause. The practical standard is straightforward: a reader who taps Back should be able to return to the page they came from.",
+        ],
+      },
+      {
+        heading: "A compact publisher checklist",
+        paragraphs: [
+          "Use the Search Status Dashboard for confirmed rollout dates and completion notices; Google also offers an RSS feed for status updates and a documentation changelog for policy and technical guidance. Keep a dated record of Search Console comparisons, affected URLs, search types and any site changes so the newsroom can distinguish evidence from timing alone.",
+        ],
+        bullets: [
+          "Wait at least one week after a core rollout completes before drawing conclusions.",
+          "Compare the same date ranges and review pages, queries and search types separately.",
+          "Investigate sustained, substantial drops without deleting content or changing templates as a reflex.",
+          "Test browser Back behavior on mobile and desktop, including pages with third-party scripts and ads.",
+        ],
+      },
+    ],
+  },
   {
     slug: "publishrank-3-1-action-centre-workflows",
     title: "Inside PublishRank 3.1: an Action Centre for reviewable SEO work",
@@ -474,6 +548,13 @@ export function editorialArticleSchema(article: NewsArticle) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
     keywords: article.keywords,
+    ...(article.sources && {
+      citation: article.sources.map((source) => ({
+        "@type": "CreativeWork",
+        name: source.label,
+        url: source.url,
+      })),
+    }),
     inLanguage: "en-US",
   };
 }
