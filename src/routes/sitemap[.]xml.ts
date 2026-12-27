@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_URL } from "@/lib/site";
 import { newsArticles, newsBySlug } from "@/lib/news-content";
-import { PRODUCT_VIDEO, RELEASE_VIDEO_226 } from "@/lib/promo-video";
+import { DEMO_VIDEO_320, PRODUCT_VIDEO, RELEASE_VIDEO_226 } from "@/lib/promo-video";
 
 // Every public page of the site, in editorial priority order.
 export const publicPaths = [
@@ -33,7 +33,9 @@ export const publicPaths = [
 const escapeXml = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-function videoXml(video: typeof PRODUCT_VIDEO | typeof RELEASE_VIDEO_226): string {
+function videoXml(
+  video: typeof PRODUCT_VIDEO | typeof RELEASE_VIDEO_226 | typeof DEMO_VIDEO_320,
+): string {
   return [
     "    <video:video>",
     `      <video:thumbnail_loc>${escapeXml(`${SITE_URL}${video.thumbnailPath}`)}</video:thumbnail_loc>`,
@@ -53,13 +55,13 @@ export function createSitemapXml(): string {
       const location = `${SITE_URL}${path === "/" ? "/" : path}`;
       const lastmod =
         path === PRODUCT_VIDEO.path
-          ? "<lastmod>2026-11-20</lastmod>"
+          ? "<lastmod>2026-12-27</lastmod>"
           : article?.updated
             ? `<lastmod>${article.updated}</lastmod>`
             : "";
       const videos =
         path === PRODUCT_VIDEO.path
-          ? `\n${videoXml(RELEASE_VIDEO_226)}\n${videoXml(PRODUCT_VIDEO)}\n  `
+          ? `\n${videoXml(DEMO_VIDEO_320)}\n${videoXml(RELEASE_VIDEO_226)}\n${videoXml(PRODUCT_VIDEO)}\n  `
           : "";
       return `  <url><loc>${escapeXml(location)}</loc>${lastmod}${videos}</url>`;
     })
