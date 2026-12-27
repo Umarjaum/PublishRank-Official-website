@@ -28,6 +28,54 @@ export const CHANGE_KIND_LABELS: Record<ChangeKind, string> = {
 
 export const releases: Release[] = [
   {
+    version: "3.2.0",
+    date: "2026-12-27",
+    title: "PublishRank SEO 3.2.0 — Smart Coach, Schema Studio templates and a 12-step Setup Wizard",
+    summary:
+      "Fixes custom names showing as Sample in Site Navigation and Article schema, adds the editor Smart Coach, 75 Schema Studio templates, a 12-step Setup Wizard, automatic year and starter translations. Requires WordPress 6.3+ and PHP 7.4+; tested up to WordPress 7.1. Existing settings are preserved.",
+    minimumWp: "6.3",
+    minimumPhp: "7.4",
+    testedUpTo: "7.1",
+    changes: [
+      {
+        kind: "fix",
+        text: "Custom names in Site Navigation now appear in the preview and published structured data instead of Sample. Site Navigation was rebuilt: several groups, custom links, drag-and-drop, two levels, per-page names, duplicate/invalid address checks, follow-a-WordPress-menu option, live preview and breadcrumb names.",
+      },
+      {
+        kind: "fix",
+        text: "Article schema now uses your headline or entered name in the preview and on the live page in Simple and Advanced mode, instead of showing Sample.",
+      },
+      {
+        kind: "feature",
+        text: "Schema Studio modes are now called Simple and Advanced, with 75 ready-made templates in 19 categories. The type chooser lists every Schema.org type (1,016 types and 1,624 properties bundled), with an on-request check for newer types, any-property editing and pasted JSON-LD import in Advanced mode, and previews on a real matching page instead of Sample Page.",
+      },
+      {
+        kind: "feature",
+        text: "Smart Coach in the block and Classic Editor: what searchers most likely want for the focus keyword and whether the article delivers it, a headline check, next steps most important first with why and how, main topics and reader questions. It runs on your own site; no text is sent to any service and no account or key is needed.",
+      },
+      {
+        kind: "feature",
+        text: "Automatic year: copyright notices and year tokens follow the current year, while publication years and historical dates are never changed. It can be switched off.",
+      },
+      {
+        kind: "feature",
+        text: "Setup Wizard expanded to 12 steps with validation, Back, Skip, Save & exit and revisiting. Existing settings change only when a step is saved, recommended site-type settings apply only when ticked, and hiding the sign-in page is now optional in the wizard.",
+      },
+      {
+        kind: "security",
+        text: "Access Shield hidden sign-in address: the doubled-slash route to the standard sign-in page is closed, and the classic-theme error page with the hidden address active is fixed. Tested with four themes.",
+      },
+      {
+        kind: "improvement",
+        text: "How-to hints on every main screen: a short box with one ? mark that stays closed once dismissed and returns via ?. The Classic Editor recommendation now explains the benefits and that nothing is switched automatically.",
+      },
+      {
+        kind: "compatibility",
+        text: "Translation template regenerated (8,379 texts); starter translations for Arabic, Persian, Hindi, Bengali, Chinese, Japanese, Korean, Russian, French, German, Spanish and Portuguese; Urdu keeps its existing translation. RTL checked in Arabic/Urdu; screens checked at 390–1366px; existing settings preserved.",
+      },
+    ],
+  },
+  {
     version: "3.1.1",
     date: "2026-12-24",
     title: "PublishRank SEO 3.1.1 — clearer access to the Action Centre",

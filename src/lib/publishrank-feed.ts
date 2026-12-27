@@ -21,6 +21,15 @@ export const announcements: {
   path: string;
 }[] = [
   {
+    id: "release-3-2-0",
+    title: "PublishRank SEO 3.2.0 is available",
+    summary:
+      "Smart Coach in the editor, 75 Schema Studio templates, a 12-step Setup Wizard, Site Navigation and Article schema name fixes, automatic year and starter translations. Existing settings are preserved.",
+    level: "important",
+    published_at: "2026-12-27T00:00:00Z",
+    path: `/changelog#${releaseAnchor("3.2.0")}`,
+  },
+  {
     id: "release-3-1-1",
     title: "PublishRank SEO 3.1.1 is available",
     summary:

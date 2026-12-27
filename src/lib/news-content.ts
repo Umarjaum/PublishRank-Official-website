@@ -94,6 +94,48 @@ export const newsArticles: NewsArticle[] = [
     ],
   },
   {
+    slug: "publishrank-3-2-smart-coach-schema-studio",
+    title: "Inside PublishRank 3.2: a Smart Coach, 75 schema templates and a 12-step Setup Wizard",
+    dek: "PublishRank 3.2 fixes custom names showing as Sample in Site Navigation and Article schema, and adds an on-site editor Smart Coach, Simple and Advanced Schema Studio with 75 templates, a 12-step Setup Wizard, automatic year and starter translations.",
+    category: "Product updates",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    author: "PublishRank Editorial Desk",
+    image: "/brand/publishrank-hero-banner.jpg",
+    imageWidth: 1920,
+    imageHeight: 360,
+    imageAlt: "PublishRank 3.2 banner: every screen fits a phone, from dashboard to Schema Studio",
+    readTime: "4 min read",
+    keywords:
+      "PublishRank 3.2, WordPress SEO Smart Coach, Schema Studio templates, Setup Wizard, Site Navigation schema",
+    sections: [
+      {
+        heading: "Your names, in the preview and on the page",
+        paragraphs: [
+          "Version 3.2.0 fixes two places where a placeholder replaced your words. A name you type for a page in Site Navigation now appears in the preview and in the published structured data, and an Article headline entered in Schema Studio or per article now reaches the preview and the live page in Simple and Advanced mode. Site Navigation itself was rebuilt with several navigation groups, custom links, drag-and-drop ordering, two levels, per-page names, duplicate and invalid address checks, a live preview and an option to follow a WordPress menu including its Navigation Labels.",
+        ],
+      },
+      {
+        heading: "Schema Studio: Simple, Advanced and 75 templates",
+        paragraphs: [
+          "The two Schema Studio modes are now called Simple and Advanced. Seventy-five ready-made templates in 19 categories ship switched off, so a site does not change until a template is switched on. The type chooser lists every Schema.org type — 1,016 types and 1,624 properties bundled — Advanced mode can add any property and import pasted JSON-LD, and previews use a real page that matches the template instead of Sample Page.",
+        ],
+      },
+      {
+        heading: "A Smart Coach that stays on your site",
+        paragraphs: [
+          "The new Smart Coach works in the block editor and the Classic Editor. It tells you what a searcher most likely wants for your focus keyword and whether the article delivers it, checks the headline for length, shape and word balance, and lists the next steps most important first with why and how. It runs entirely on your own site: no text is sent to any service and no account or key is needed.",
+        ],
+      },
+      {
+        heading: "Setup, years and languages",
+        paragraphs: [
+          "The Setup Wizard now has 12 steps with validation, Back, Skip, Save & exit and revisiting; existing settings change only when you save a step, and recommended site-type settings apply only if you tick the box. Copyright notices and year tokens follow the current year while publication years are never rewritten. Starter translations cover 13 more languages alongside Urdu, right-to-left layout was checked in Arabic and Urdu, and every screen was checked at phone widths. Existing settings, saved schema templates and the public output of unchanged features are preserved.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "publishrank-3-1-action-centre-workflows",
     title: "Inside PublishRank 3.1: an Action Centre for reviewable SEO work",
     dek: "A closer look at Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit and issue resolution—and the 3.1.1 navigation update that makes the workspace easier to reach.",

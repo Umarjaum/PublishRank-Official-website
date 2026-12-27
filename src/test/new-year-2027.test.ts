@@ -67,7 +67,7 @@ describe("New Year 2027 rendering and timer", () => {
 
     const homeBanner = renderToString(createElement(NewYear2027HomeBanner));
     expect(homeBanner).toContain("Start 2027");
-    expect(homeBanner).toContain("3.1.1");
+    expect(homeBanner).toContain("3.2.0");
     expect(homeBanner).toContain("/download");
 
     vi.setSystemTime(NEW_YEAR_2027_END);

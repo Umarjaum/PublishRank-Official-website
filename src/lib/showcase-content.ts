@@ -14,10 +14,10 @@ export const screenshots = featuredProductScreenshots;
 export const brandCards = [
   {
     src: "/brand/publishrank-hero-banner.jpg",
-    title: "WordPress SEO for every kind of site",
-    alt: "PublishRank hero banner showing a search performance dashboard",
+    title: "PublishRank 3.2 — every screen fits a phone",
+    alt: "PublishRank 3.2 banner: installed from the ZIP, 12-step Setup Wizard, Site Navigation with your own names, Schema Studio with 75 templates, Smart Coach in the editor, 14 languages right-to-left and on phone screens",
     width: 1920,
-    height: 1088,
+    height: 360,
   },
   {
     src: "/brand/publishrank-features-showcase.jpg",

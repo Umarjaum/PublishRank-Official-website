@@ -758,11 +758,19 @@ Integration testing considerations`),
   },
 
   {
+    id: "release-3.2.0",
+    title: "3.2.0 Release — Smart Coach, Schema Studio templates and 12-step Setup Wizard",
+    summary:
+      "Editor Smart Coach, 75 Schema Studio templates, a 12-step Setup Wizard, Site Navigation and Article schema name fixes, automatic year and starter translations in 13 more languages.",
+    badge: "CURRENT · 3.2.0",
+    items: releaseChangeTexts("3.2.0"),
+  },
+  {
     id: "release-3.1.1",
     title: "3.1.1 Release — clearer Action Centre access",
     summary:
       "The Action Centre is now directly available from the PublishRank menu, with clearer navigation on desktop and mobile.",
-    badge: "CURRENT · 3.1.1",
+    badge: "3.1.1",
     items: releaseChangeTexts("3.1.1"),
   },
   {

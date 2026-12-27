@@ -34,9 +34,9 @@ describe("content", () => {
     expect(localSeo?.items.some((item) => item.includes("Retail & shopping (30)"))).toBe(true);
   });
 
-  it("points downloads at the versioned 3.1.1 release package", () => {
-    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-3.1.1.zip");
-    expect(CURRENT_RELEASE).toBe("3.1.1");
+  it("points downloads at the versioned 3.2.0 release package", () => {
+    expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-3.2.0.zip");
+    expect(CURRENT_RELEASE).toBe("3.2.0");
   });
 
   it("includes a supplied screenshot for every installation guide step", () => {
@@ -79,9 +79,12 @@ describe("content", () => {
     const login = featureCatalog.find((category) => category.id === "login");
     expect(login?.badge).toBeUndefined();
     expect(login?.summary.toLowerCase()).not.toContain("new in");
-    const current = featureCatalog.find((category) => category.id === "release-3.1.1");
-    expect(current?.badge).toBe("CURRENT · 3.1.1");
-    expect(current?.items.join(" ")).toContain("Action Centre");
+    const current = featureCatalog.find((category) => category.id === "release-3.2.0");
+    expect(current?.badge).toBe("CURRENT · 3.2.0");
+    expect(current?.items.join(" ")).toContain("Smart Coach");
+    const previous311 = featureCatalog.find((category) => category.id === "release-3.1.1");
+    expect(previous311?.badge).toBe("3.1.1");
+    expect(previous311?.items.join(" ")).toContain("Action Centre");
     const previous271 = featureCatalog.find((category) => category.id === "release-2.27.1");
     expect(previous271?.badge).toBe("2.27.1");
     expect(previous271?.items.join(" ")).toContain("opaque, non-revealing cache token");
@@ -316,21 +319,26 @@ describe("content", () => {
     expect(screenshots.some((image) => image.src.endsWith("/publishrank-seo-dashboard.jpg"))).toBe(
       true,
     );
-    expect(productScreenshotGroups).toHaveLength(7);
-    expect(allProductScreenshots).toHaveLength(50);
-    expect(new Set(allProductScreenshots.map((image) => image.src)).size).toBe(50);
-    // All supplied desktop screenshots are current 2.26.0 captures.
+    expect(productScreenshotGroups).toHaveLength(8);
+    expect(allProductScreenshots).toHaveLength(57);
+    expect(new Set(allProductScreenshots.map((image) => image.src)).size).toBe(57);
     expect(
       allProductScreenshots.every((image) => existsSync(join(process.cwd(), "public", image.src))),
     ).toBe(true);
+    // Historical desktop screenshots remain the supplied 2.26.0 captures.
+    const historical = allProductScreenshots.filter((image) => image.version === "2.26.0");
+    expect(historical).toHaveLength(50);
     expect(
-      allProductScreenshots.every(
+      historical.every(
         (image) =>
-          image.src.startsWith("/media/screens/publishrank-2.26.0/") && image.version === "2.26.0",
+          image.src.startsWith("/media/screens/publishrank-2.26.0/") && image.width === 1280 && image.height === 900,
       ),
     ).toBe(true);
+    // New 3.2.0 captures carry their real dimensions.
+    const current320 = allProductScreenshots.filter((image) => image.version === "3.2.0");
+    expect(current320).toHaveLength(7);
     expect(
-      allProductScreenshots.every((image) => image.width === 1280 && image.height === 900),
+      current320.every((image) => image.src.startsWith("/media/screens/publishrank-3.2.0/")),
     ).toBe(true);
     expect(brandCards.some((image) => image.src === "/brand/publishrank_logo_landscape.jpg")).toBe(
       true,

@@ -30,7 +30,74 @@ const current = (filename: string, title: string, text?: string): ProductScreens
   version: SCREENSHOT_VERSION,
 });
 
+const v320 = (filename: string, title: string, text: string, width: number, height: number): ProductScreenshot => ({
+  src: `/media/screens/publishrank-3.2.0/${filename}.jpg`,
+  title,
+  text,
+  alt: `PublishRank ${title} screen from the PublishRank 3.2.0 recording on a real WordPress site.`,
+  width,
+  height,
+  version: "3.2.0",
+});
+
 export const productScreenshotGroups: ProductScreenshotGroup[] = [
+  {
+    id: "new-in-3-2",
+    title: "New in 3.2.0",
+    description:
+      "Real 3.2.0 screens from the recording: the 12-step Setup Wizard, Smart Coach in the Classic Editor, Schema Studio on a phone, and Site Navigation and the Wizard in Urdu and Arabic (right-to-left).",
+    screenshots: [
+      v320(
+        "publishrank-dashboard",
+        "Dashboard",
+        "The PublishRank dashboard in the current design, with real site data.",
+        1280,
+        720,
+      ),
+      v320(
+        "publishrank-setup-wizard-site-type",
+        "Setup Wizard — site type",
+        "Step 4 of 12: choose the kind of website. Recommended settings apply only if you tick the box.",
+        1366,
+        1800,
+      ),
+      v320(
+        "publishrank-smart-coach-classic",
+        "Smart Coach in the Classic Editor",
+        "What searchers want, a headline check and next steps most important first — running entirely on your own site.",
+        830,
+        1230,
+      ),
+      v320(
+        "publishrank-schema-studio-phone",
+        "Schema Studio on a phone",
+        "Ready-made templates in Simple and Advanced modes at 390 pixels wide, with no sideways scrolling.",
+        390,
+        844,
+      ),
+      v320(
+        "publishrank-site-navigation-ur",
+        "Site Navigation in Urdu",
+        "Right-to-left Site Navigation with your own names for pages.",
+        1366,
+        900,
+      ),
+      v320(
+        "publishrank-setup-wizard-ar",
+        "Setup Wizard in Arabic",
+        "The Setup Wizard in Arabic (right-to-left), part of 14 languages.",
+        1366,
+        900,
+      ),
+      v320(
+        "publishrank-3-2-recording-sheet",
+        "PublishRank 3.2 recording",
+        "Installation to daily use on a real WordPress site, with captions: Wizard schema step, Site Navigation with your own names, Schema Studio type chooser, automatic year, Access Shield and languages.",
+        1440,
+        1080,
+      ),
+    ],
+  },
   {
     id: "new-in-2-26",
     title: "Historical captures · 2.26.0",

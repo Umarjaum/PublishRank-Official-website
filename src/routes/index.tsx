@@ -463,8 +463,8 @@ function Index() {
                 Release notes that state the change and the test scope.
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Version 3.1.1 makes the Action Centre directly accessible from the PublishRank menu
-                and keeps navigation clearer across desktop and mobile. Requires WordPress 6.3+ and
+                Version 3.2.0 adds the editor Smart Coach, 75 Schema Studio templates and a 12-step
+                Setup Wizard, and fixes custom names in Site Navigation and Article schema. Requires WordPress 6.3+ and
                 PHP 7.4+; tested up to WordPress 7.1.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
