@@ -91,6 +91,41 @@ describe("content", () => {
     expect(home.indexOf('id="keep-exploring-title"')).toBeGreaterThan(home.indexOf("<FaqSection />"));
   });
 
+  it("renders the comparisons route as a structured visual comparison, not plain text", () => {
+    const route = readFileSync(join(process.cwd(), "src/routes/comparisons.tsx"), "utf8");
+    expect(route).toContain("ComparisonExperience");
+    expect(route).toContain("Jump to the comparison tables");
+    expect(route).not.toContain("PublisherPage");
+    expect(route).toContain("PublishRank vs Yoast SEO, Rank Math, SEOPress & AIOSEO");
+  });
+
+  it("groups comparison features with a verdict, legend and safe-switch guidance", () => {
+    const table = readFileSync(join(process.cwd(), "src/components/comparison-table.tsx"), "utf8");
+    for (const groupId of ["core-seo", "publishing", "business", "editor", "protection"]) {
+      expect(table).toContain(`id: "${groupId}"`);
+    }
+    for (const label of [
+      "Choose by the job — not by the loudest feature list.",
+      "How to read this table",
+      "Dry run first. Rollback ready. Then switch.",
+      "A fair test takes an afternoon.",
+      "134 Local SEO business profiles",
+      "Schema Aggregator endpoint",
+      "Built-in WP Hide Login",
+      "Smart Coach in the editor",
+      "75 ready-made templates",
+      "No plugin guarantees rankings",
+    ]) {
+      expect(table).toContain(label);
+    }
+    expect(table).toContain("Yoast SEO");
+    expect(table).toContain("Rank Math");
+    expect(table).toContain("SEOPress");
+    expect(table).toContain("All in One SEO");
+    expect(table).not.toContain("planned for PublishRank, not currently available");
+    expect(table).toContain("migration workspace previews every field before writing");
+  });
+
   it("includes a supplied screenshot for every installation guide step", () => {
     expect(INSTALLATION_SCREENSHOT_BASE_PATH).toBe(
       `/media/installation/${INSTALLATION_SCREENSHOT_VERSION}`,
