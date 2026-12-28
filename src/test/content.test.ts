@@ -126,6 +126,19 @@ describe("content", () => {
     expect(table).toContain("migration workspace previews every field before writing");
   });
 
+  it("keeps comparison tables contained and horizontally scrollable on mobile", () => {
+    const table = readFileSync(join(process.cwd(), "src/components/comparison-table.tsx"), "utf8");
+    const styles = readFileSync(join(process.cwd(), "src/styles.css"), "utf8");
+    expect(table).toContain("mt-5 w-full min-w-0 max-w-full overflow-x-auto");
+    expect(table).toContain("min-w-[820px]");
+    expect(table).toContain("min-w-0 max-w-full scroll-mt-28");
+    expect(table).toContain("mt-12 min-w-0 space-y-14");
+    expect(table).not.toContain("mt-12 grid gap-14");
+    expect(table).toContain("Swipe sideways on the table to see all five plugins.");
+    expect(table).toContain("md:hidden");
+    expect(styles).toContain("overflow-x: clip;");
+  });
+
   it("includes a supplied screenshot for every installation guide step", () => {
     expect(INSTALLATION_SCREENSHOT_BASE_PATH).toBe(
       `/media/installation/${INSTALLATION_SCREENSHOT_VERSION}`,

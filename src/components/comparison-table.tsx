@@ -220,7 +220,7 @@ function CellValue({ value, brand }: { value: Cell; brand?: boolean }) {
 function GroupTable({ group }: { group: ComparisonGroup }) {
   const GroupIcon = group.Icon;
   return (
-    <section id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-28">
+    <section id={group.id} aria-labelledby={`${group.id}-title`} className="min-w-0 max-w-full scroll-mt-28">
       <div className="flex items-start gap-4">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
           <GroupIcon className="h-6 w-6" aria-hidden="true" />
@@ -236,7 +236,7 @@ function GroupTable({ group }: { group: ComparisonGroup }) {
         </div>
       </div>
 
-      <div className="mt-5 overflow-x-auto rounded-2xl border bg-card shadow-[var(--shadow-card)]">
+      <div className="mt-5 w-full min-w-0 max-w-full overflow-x-auto rounded-2xl border bg-card shadow-[var(--shadow-card)]">
         <table className="w-full min-w-[820px] border-collapse text-left text-sm">
           <caption className="sr-only">
             {group.title}: PublishRank compared with Yoast SEO, Rank Math, SEOPress and All in One
@@ -292,6 +292,9 @@ function GroupTable({ group }: { group: ComparisonGroup }) {
           </tbody>
         </table>
       </div>
+      <p className="mt-2 text-xs font-semibold text-muted-foreground md:hidden">
+        Swipe sideways on the table to see all five plugins.
+      </p>
     </section>
   );
 }
@@ -378,7 +381,7 @@ export function ComparisonExperience() {
       </nav>
 
       {/* Grouped tables */}
-      <div className="mt-12 grid gap-14">
+      <div className="mt-12 min-w-0 space-y-14">
         {groups.map((group) => (
           <GroupTable key={group.id} group={group} />
         ))}

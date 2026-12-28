@@ -212,6 +212,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Safety net: wide inner scrollers (e.g. comparison tables) must never
+       widen the whole page on phones. `clip` avoids creating a scroll
+       container, so sticky headers keep working. */
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
   }
   h1,
   h2,
