@@ -43,12 +43,14 @@ describe("content", () => {
   it("keeps the homepage in visitor sequence: demo, what's new, capabilities, how-to, audiences", () => {
     const home = readFileSync(join(process.cwd(), "src/routes/index.tsx"), "utf8");
     const order = [
+      'id="explore-title"',
       'id="demo-title"',
       'id="whats-new-title"',
       'id="controls-title"',
       'id="operating-model-title"',
       'id="audiences-title"',
       'id="screenshots-title"',
+      'id="keep-exploring-title"',
     ];
     const positions = order.map((marker) => home.indexOf(marker));
     for (const position of positions) expect(position).toBeGreaterThan(-1);
@@ -57,6 +59,36 @@ describe("content", () => {
     expect(home).toContain("Automatic year for 2027");
     const shell = readFileSync(join(process.cwd(), "src/components/site-shell.tsx"), "utf8");
     expect(shell.indexOf('"/features"')).toBeLessThan(shell.indexOf('"/website-creation"'));
+  });
+
+  it("works as a landing page hub linking visitors to the other pages", () => {
+    const home = readFileSync(join(process.cwd(), "src/routes/index.tsx"), "utf8");
+    expect(home).toContain('href="#explore"');
+    expect(home).toContain("Start exploring PublishRank");
+    expect(home).toContain('id="explore"');
+    expect(home).toContain("Where would you like to go next?");
+    for (const destination of [
+      'to: "/features"',
+      'to: "/video"',
+      'to: "/install"',
+      'to: "/documentation"',
+      'to: "/changelog"',
+      'to: "/download"',
+      'to: "/comparisons"',
+      'to: "/resources"',
+      'to: "/news"',
+      'to: "/enterprise"',
+      'to: "/support"',
+      'to: "/wordpress-org-release"',
+      'to="/about"',
+      'to="/contact"',
+      'to="/website-creation"',
+    ]) {
+      expect(home).toContain(destination);
+    }
+    expect(home).toContain('id="keep-exploring"');
+    expect(home.indexOf('id="explore-title"')).toBeLessThan(home.indexOf('id="demo-title"'));
+    expect(home.indexOf('id="keep-exploring-title"')).toBeGreaterThan(home.indexOf("<FaqSection />"));
   });
 
   it("includes a supplied screenshot for every installation guide step", () => {

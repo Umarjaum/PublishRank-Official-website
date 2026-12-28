@@ -7,12 +7,16 @@ import {
   CalendarDays,
   Check,
   Code2,
+  Compass,
   Download,
   ExternalLink,
   Gauge,
   Globe,
   Languages,
+  LayoutGrid,
   Lock,
+  Map,
+  MousePointerClick,
   Newspaper,
   Play,
   Search,
@@ -22,6 +26,7 @@ import {
   type LucideIcon,
   UserCog,
   Wand2,
+  Wrench,
 } from "lucide-react";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site-shell";
 import { MotionEnhancer } from "@/components/motion-enhancer";
@@ -85,17 +90,19 @@ export const Route = createFileRoute("/")({
 /*
  * Homepage sequence (one story, top to bottom):
  *  1 Hero — what it is + download
- *  2 New Year 2027 — seasonal banner (when active)
- *  3 Watch the 3.2.0 demo — video
- *  4 What's new in 3.2.0 — current release highlights
- *  5 Core capabilities — the four control areas
- *  6 How search visibility works — journey animation
- *  7 How to use it — 4-step operating model
- *  8 Local SEO — 134 business profiles
- *  9 Who it's for — audiences
- * 10 Screenshots — product interface
- * 11 FAQ
- * 12 Download CTA
+ *  2 Start exploring — landing hub to every major page
+ *  3 New Year 2027 — seasonal banner (when active)
+ *  4 Watch the 3.2.0 demo — video
+ *  5 What's new in 3.2.0 — current release highlights
+ *  6 Core capabilities — the four control areas
+ *  7 How search visibility works — journey animation
+ *  8 How to use it — 4-step operating model
+ *  9 Local SEO — 134 business profiles
+ * 10 Who it's for — audiences
+ * 11 Screenshots — product interface
+ * 12 FAQ
+ * 13 Keep exploring — choose your next page
+ * 14 Download CTA
  */
 
 const whatsNew320: { Icon: LucideIcon; title: string; text: string }[] = [
@@ -238,6 +245,123 @@ const overviewModules: { Icon: LucideIcon; label: string; detail: string }[] = [
   { Icon: Building2, label: "Local SEO", detail: "Profiles · services" },
 ];
 
+const exploreDestinations: {
+  Icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: string;
+  to: "/features" | "/video" | "/install" | "/documentation" | "/changelog" | "/download";
+}[] = [
+  {
+    Icon: LayoutGrid,
+    eyebrow: "See what it does",
+    title: "Explore features",
+    text: "Sitewide SEO, Local SEO for 134 business types, schema, sitemaps and newsroom tools — all in one catalogue.",
+    cta: "Browse features",
+    to: "/features",
+  },
+  {
+    Icon: Play,
+    eyebrow: "Watch it work",
+    title: "Watch the demo",
+    text: "The 7m 45s captioned 3.2.0 tour: Setup Wizard, Smart Coach, Schema Studio and the Arabic right-to-left screens.",
+    cta: "Watch videos",
+    to: "/video",
+  },
+  {
+    Icon: MousePointerClick,
+    eyebrow: "Install it yourself",
+    title: "Install guide",
+    text: "Step-by-step screenshots from ZIP upload to activation, plus what to check on a staging copy first.",
+    cta: "Follow the guide",
+    to: "/install",
+  },
+  {
+    Icon: BookOpen,
+    eyebrow: "Learn the workflow",
+    title: "Documentation",
+    text: "The setup and editorial handbook: ownership, metadata, schema, sitemaps and maintenance in order.",
+    cta: "Read the handbook",
+    to: "/documentation",
+  },
+  {
+    Icon: Sparkles,
+    eyebrow: "Latest release",
+    title: "What's new",
+    text: "Release notes for every version, newest first — Smart Coach, the Sample-name fix and automatic year included.",
+    cta: "See the changelog",
+    to: "/changelog",
+  },
+  {
+    Icon: Download,
+    eyebrow: "Get the plugin",
+    title: "Download PublishRank",
+    text: `Free and open source, WordPress 6.3+ and PHP 7.4+. Get v${CURRENT_RELEASE} or install it from WordPress.org.`,
+    cta: "Download now",
+    to: "/download",
+  },
+];
+
+const keepExploringPaths: {
+  Icon: LucideIcon;
+  title: string;
+  text: string;
+  cta: string;
+  to:
+    | "/comparisons"
+    | "/resources"
+    | "/news"
+    | "/enterprise"
+    | "/support"
+    | "/contact"
+    | "/about"
+    | "/wordpress-org-release";
+}[] = [
+  {
+    Icon: Compass,
+    title: "Compare plugins",
+    text: "Evaluate PublishRank against your workflow, business type and editorial needs before you switch.",
+    cta: "Compare",
+    to: "/comparisons",
+  },
+  {
+    Icon: Map,
+    title: "Publisher resources",
+    text: "Practical guidance on news SEO, archive health and keeping published output reviewable.",
+    cta: "Read resources",
+    to: "/resources",
+  },
+  {
+    Icon: Newspaper,
+    title: "Newsroom",
+    text: "Product thinking, technical notes and publishing strategy from the team behind the plugin.",
+    cta: "Read articles",
+    to: "/news",
+  },
+  {
+    Icon: Building2,
+    title: "Enterprise publishing",
+    text: "Governance, scale and SEO operations for larger teams and multi-site publishers.",
+    cta: "For larger teams",
+    to: "/enterprise",
+  },
+  {
+    Icon: Wrench,
+    title: "Support & troubleshooting",
+    text: "Checks for metadata, sitemaps, schema and duplicate output when something looks wrong.",
+    cta: "Get help",
+    to: "/support",
+  },
+  {
+    Icon: Globe,
+    title: "Official WordPress.org release",
+    text: "See the official listing, screenshots and installation options in the WordPress directory.",
+    cta: "View the listing",
+    to: "/wordpress-org-release",
+  },
+];
+
 function Index() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -299,10 +423,10 @@ function Index() {
                 <ExternalLink aria-hidden="true" className="h-4 w-4" />
               </a>
               <Link
-                to="/features"
+                href="#explore"
                 className="inline-flex min-h-10 items-center gap-2 hover:text-brand"
               >
-                Explore the capabilities
+                Start exploring PublishRank
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
@@ -360,6 +484,58 @@ function Index() {
       <NewYear2027HomeBanner />
 
       <main id="main-content" className="mx-auto max-w-6xl px-5">
+        {/* 2 · Start exploring — landing hub */}
+        <section id="explore" aria-labelledby="explore-title" className="scroll-mt-24 py-10 md:py-14">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              Start exploring
+            </p>
+            <h2 id="explore-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+              Where would you like to go next?
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              New here? Pick a door. See what PublishRank does, watch it working, install it step by
+              step, or jump straight to the download — every major page is one click from this
+              homepage.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {exploreDestinations.map(({ Icon, eyebrow, title, text, cta, to }) => (
+              <article
+                key={title}
+                className="flex h-full flex-col rounded-xl border bg-card p-6 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-window)]"
+              >
+                <span className="icon-tile">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand">
+                  {eyebrow}
+                </p>
+                <h3 className="mt-1 text-lg font-bold">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <Link
+                  to={to}
+                  className="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand underline underline-offset-4"
+                >
+                  {cta}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-sm text-muted-foreground">
+            Prefer to keep reading this page?{" "}
+            <a href="#demo-title" className="font-bold text-brand underline underline-offset-4">
+              Continue to the demo
+            </a>{" "}
+            — or jump to the{" "}
+            <a href="#faq" className="font-bold text-brand underline underline-offset-4">
+              questions everyone asks
+            </a>
+            .
+          </p>
+        </section>
+
         {/* Quick facts */}
         <section
           aria-label="PublishRank product snapshot"
@@ -661,6 +837,58 @@ function Index() {
         {/* 11 · FAQ */}
         <section className="py-10 md:py-14">
           <FaqSection />
+        </section>
+
+        {/* 13 · Keep exploring */}
+        <section
+          id="keep-exploring"
+          aria-labelledby="keep-exploring-title"
+          className="scroll-mt-24 border-t py-12 md:py-16"
+        >
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              Keep exploring
+            </p>
+            <h2 id="keep-exploring-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+              Still curious? There&apos;s more to discover.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Compare your options, read the publisher guides, follow the newsroom, or talk to the
+              team. The homepage is your map — these doors lead everywhere else.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {keepExploringPaths.map(({ Icon, title, text, cta, to }) => (
+              <article
+                key={title}
+                className="flex h-full flex-col rounded-xl border bg-card p-6 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-window)]"
+              >
+                <span className="icon-tile">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-bold">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <Link
+                  to={to}
+                  className="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand underline underline-offset-4"
+                >
+                  {cta}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+            <Link to="/about" className="inline-flex min-h-10 items-center gap-2 text-brand underline underline-offset-4">
+              About PublishRank <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/contact" className="inline-flex min-h-10 items-center gap-2 text-brand underline underline-offset-4">
+              Talk to the team <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/website-creation" className="inline-flex min-h-10 items-center gap-2 text-muted-foreground hover:text-brand">
+              Optional extra: website creation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </section>
       </main>
 
