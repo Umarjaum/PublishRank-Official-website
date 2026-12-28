@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { contactSchema } from "@/lib/contact-schema";
@@ -37,6 +38,25 @@ describe("content", () => {
   it("points downloads at the versioned 3.2.0 release package", () => {
     expect(DOWNLOAD_URL).toBe("/downloads/PublishRank-3.2.0.zip");
     expect(CURRENT_RELEASE).toBe("3.2.0");
+  });
+
+  it("keeps the homepage in visitor sequence: demo, what's new, capabilities, how-to, audiences", () => {
+    const home = readFileSync(join(process.cwd(), "src/routes/index.tsx"), "utf8");
+    const order = [
+      'id="demo-title"',
+      'id="whats-new-title"',
+      'id="controls-title"',
+      'id="operating-model-title"',
+      'id="audiences-title"',
+      'id="screenshots-title"',
+    ];
+    const positions = order.map((marker) => home.indexOf(marker));
+    for (const position of positions) expect(position).toBeGreaterThan(-1);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(home).toContain("DEMO_VIDEO_320");
+    expect(home).toContain("Automatic year for 2027");
+    const shell = readFileSync(join(process.cwd(), "src/components/site-shell.tsx"), "utf8");
+    expect(shell.indexOf('"/features"')).toBeLessThan(shell.indexOf('"/website-creation"'));
   });
 
   it("includes a supplied screenshot for every installation guide step", () => {

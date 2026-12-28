@@ -1,6 +1,10 @@
-export const NEW_YEAR_2027_START = Date.parse("2027-01-01T00:00:00+05:00");
+// Preview/celebration window opens early (Dec 28) so visitors see the New Year
+// theme in the days before Jan 1; the CreativeWork schema still dates the
+// celebration itself from Jan 1 (see NEW_YEAR_2027_CELEBRATION_START_ISO).
+export const NEW_YEAR_2027_START = Date.parse("2026-12-28T00:00:00+05:00");
 export const NEW_YEAR_2027_END = Date.parse("2027-01-08T00:00:00+05:00");
-export const NEW_YEAR_2027_START_ISO = "2027-01-01T00:00:00+05:00";
+export const NEW_YEAR_2027_START_ISO = "2026-12-28T00:00:00+05:00";
+export const NEW_YEAR_2027_CELEBRATION_START_ISO = "2027-01-01T00:00:00+05:00";
 export const NEW_YEAR_2027_END_ISO = "2027-01-08T00:00:00+05:00";
 
 export function isNewYear2027Preview(search: string): boolean {

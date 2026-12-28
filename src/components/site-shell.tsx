@@ -37,17 +37,16 @@ const WORDPRESS_LAUNCH_DISMISS_KEY = "publishrank-wordpress-org-launch-dismissed
 
 const navigationGroups = [
   {
-    label: "Product",
+    label: "1 · Product",
     intro:
-      "A complete SEO foundation for businesses, publishers and WordPress websites of every kind.",
+      "Start here: see what PublishRank does, watch the demo, then install it.",
     links: [
-      ["/website-creation", "Website creation", "Next.js websites with SEO setup, from $2 once."],
       [
         "/features",
         "Explore features",
-        "Local SEO for 134 business options, plus sitewide SEO and newsroom tools.",
+        "Sitewide SEO, Local SEO for 134 business types, plus newsroom tools.",
       ],
-      ["/video", "Product video", "Watch the 15-second PublishRank introduction."],
+      ["/video", "Watch videos", "The 7m 45s 3.2.0 demo, plus the short introductions."],
       [
         "/comparisons",
         "Compare plugins",
@@ -58,24 +57,24 @@ const navigationGroups = [
         "Official WordPress.org release",
         "See the official listing, features and installation options.",
       ],
-      ["/install", "Install guide", "Follow the WordPress installation screenshots step by step."],
-      ["/changelog", "What's new", "Release notes for every version, newest first."],
-      ["/download", "Download PublishRank", "Get the latest free, open-source release."],
     ],
   },
   {
-    label: "Learn",
-    intro: "Practical guides for setup, publishing and site maintenance.",
+    label: "2 · Set up & learn",
+    intro: "Install step by step, then follow the handbook.",
     links: [
+      ["/install", "Install guide", "Follow the WordPress installation screenshots step by step."],
       ["/documentation", "Documentation", "Follow the setup and editorial handbook."],
       ["/resources", "Resources", "Read guidance on news SEO and archive health."],
       ["/news", "Newsroom", "Product thinking, technical notes and publisher strategy."],
     ],
   },
   {
-    label: "Enterprise",
-    intro: "A durable operating model for growing WordPress teams.",
+    label: "3 · Releases, teams & help",
+    intro: "What's new, team workflows, support — and getting the plugin.",
     links: [
+      ["/changelog", "What's new", "Release notes for every version, newest first."],
+      ["/download", "Download PublishRank", "Get the latest free, open-source release."],
       [
         "/enterprise",
         "Enterprise publishing",
@@ -83,47 +82,51 @@ const navigationGroups = [
       ],
       ["/support", "Support & troubleshooting", "Find checks for metadata, sitemaps and schema."],
       ["/contact", "Talk to the team", "Send a question, issue or partnership enquiry."],
+      [
+        "/website-creation",
+        "Website creation",
+        "Optional extra: Next.js websites with SEO setup, from $2 once.",
+      ],
     ],
   },
 ] as const;
 
 const footerGroups = [
   {
-    title: "Product",
+    title: "Product · Start here",
     links: [
-      ["/website-creation", "Website creation"],
       ["/features", "Features"],
-      ["/video", "Product video"],
+      ["/video", "Watch videos"],
       ["/comparisons", "Compare plugins"],
       ["/wordpress-org-release", "WordPress.org release"],
-      ["/changelog", "What's new"],
-      ["/download", "Download"],
     ],
   },
   {
-    title: "Learn",
+    title: "Set up & learn",
     links: [
-      ["/documentation", "Documentation"],
       ["/install", "Installation guide"],
+      ["/documentation", "Documentation"],
       ["/resources", "Publisher resources"],
       ["/news", "Newsroom articles"],
-      ["/support", "Support"],
     ],
   },
   {
-    title: "Company",
+    title: "Releases & company",
     links: [
+      ["/changelog", "What's new"],
+      ["/download", "Download"],
       ["/about", "About"],
       ["/contact", "Contact"],
       ["/accessibility", "Accessibility"],
     ],
   },
   {
-    title: "Operations",
+    title: "Teams & help",
     links: [
       ["/enterprise", "Enterprise publishing"],
       ["/support", "Troubleshooting"],
       ["/contact", "Contact the team"],
+      ["/website-creation", "Website creation"],
     ],
   },
 ] as const;

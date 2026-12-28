@@ -19,8 +19,8 @@ describe("New Year 2027 theme window", () => {
     expect(isNewYear2027Preview("")).toBe(false);
   });
 
-  it("starts exactly at midnight on January 1 in UTC+05:00", () => {
-    expect(NEW_YEAR_2027_START).toBe(Date.parse("2026-12-31T19:00:00Z"));
+  it("opens early at midnight on December 28 in UTC+05:00, ahead of January 1", () => {
+    expect(NEW_YEAR_2027_START).toBe(Date.parse("2026-12-27T19:00:00Z"));
     expect(isNewYear2027Active(NEW_YEAR_2027_START - 1)).toBe(false);
     expect(isNewYear2027Active(NEW_YEAR_2027_START)).toBe(true);
   });
@@ -48,7 +48,7 @@ describe("New Year 2027 theme window", () => {
       "@type": "CreativeWork",
       "@id": "https://publishrankseo.vercel.app/#new-year-2027",
       headline: "Happy New Year 2027",
-      datePublished: "2027-01-01T00:00:00+05:00",
+      datePublished: "2026-12-28T00:00:00+05:00",
       expires: "2027-01-08T00:00:00+05:00",
     });
     expect(newYear2027CreativeWorkSchema(NEW_YEAR_2027_END, options)).toBeNull();
@@ -66,9 +66,9 @@ describe("New Year 2027 rendering and timer", () => {
     expect(globalBanner).toContain("/changelog");
 
     const homeBanner = renderToString(createElement(NewYear2027HomeBanner));
-    expect(homeBanner).toContain("Start 2027");
+    expect(homeBanner).toContain("Happy New Year 2027");
     expect(homeBanner).toContain("3.2.0");
-    expect(homeBanner).toContain("/download");
+    expect(homeBanner).toContain("/video");
 
     vi.setSystemTime(NEW_YEAR_2027_END);
     expect(renderToString(createElement(NewYear2027Theme))).not.toContain("Happy New Year");

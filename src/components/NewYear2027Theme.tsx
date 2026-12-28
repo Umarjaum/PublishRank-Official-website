@@ -139,16 +139,17 @@ export function NewYear2027HomeBanner() {
     <section className="new-year-2027-home-banner" aria-labelledby="new-year-home-title">
       <div className="new-year-2027-home-banner__copy">
         <p className="new-year-2027-home-banner__eyebrow">
-          <Sparkles aria-hidden="true" /> A fresh year for your publishing workflow
+          <Sparkles aria-hidden="true" /> Happy New Year 2027 · A fresh year for publishing
         </p>
-        <h2 id="new-year-home-title">Start 2027 with a clearer SEO workflow.</h2>
+        <h2 id="new-year-home-title">Happy New Year 2027 — start the year with a clearer SEO workflow.</h2>
         <p>
-          Celebrate with PublishRank {CURRENT_RELEASE}: open-source WordPress SEO tools for
+          Celebrate with PublishRank {CURRENT_RELEASE}: the editor Smart Coach, Schema Studio
+          templates, a 12-step Setup Wizard and automatic year updates — free and open source for
           metadata, structured data, sitemaps, Local SEO and publishing teams.
         </p>
       </div>
-      <a className="new-year-2027-home-banner__cta" href="/download">
-        Explore the free plugin <ArrowRight aria-hidden="true" />
+      <a className="new-year-2027-home-banner__cta" href="/video">
+        Watch what&apos;s new in {CURRENT_RELEASE} <ArrowRight aria-hidden="true" />
       </a>
       <span className="new-year-2027-home-banner__confetti" aria-hidden="true">
         ✨ 🎉 🥳

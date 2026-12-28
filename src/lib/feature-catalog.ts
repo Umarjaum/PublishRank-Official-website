@@ -774,6 +774,14 @@ Integration testing considerations`),
     items: releaseChangeTexts("3.1.1"),
   },
   {
+    id: "release-3.1.0",
+    title: "3.1.0 Release — Action Centre and deeper content analysis",
+    summary:
+      "Query Intelligence, Click Rescue, Content Decay, Topic Clusters, Site Audit and the Issue Resolution Centre in one reviewable workspace, plus deeper editor analysis.",
+    badge: "3.1.0",
+    items: releaseChangeTexts("3.1.0"),
+  },
+  {
     id: "release-2.28.0",
     title: "2.28.0 Release — minor edits and a more focused editor",
     summary:

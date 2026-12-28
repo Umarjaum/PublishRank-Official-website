@@ -4,23 +4,25 @@ import {
   BarChart3,
   BookOpen,
   Building2,
+  CalendarDays,
   Check,
   Code2,
   Download,
   ExternalLink,
+  Gauge,
   Globe,
+  Languages,
   Lock,
-  type LucideIcon,
   Newspaper,
-  PenTool,
+  Play,
   Search,
   Settings,
   ShieldCheck,
+  Sparkles,
+  type LucideIcon,
   UserCog,
+  Wand2,
 } from "lucide-react";
-import newsroom from "@/assets/publishrank-newsroom.jpg.asset.json";
-import editorial from "@/assets/publishrank-writing.jpg.asset.json";
-import dev from "@/assets/publishrank-developer.jpg.asset.json";
 import { SiteHeader, SiteFooter, SkipLink } from "@/components/site-shell";
 import { MotionEnhancer } from "@/components/motion-enhancer";
 import { NewYear2027HomeBanner } from "@/components/NewYear2027Theme";
@@ -28,6 +30,8 @@ import { SeoJourneyAnimation } from "@/components/seo-journey-animation";
 import { LocalBusinessOverview } from "@/components/feature-catalog-view";
 import { pageSeo } from "@/lib/page-seo";
 import { isNewYear2027Active, newYear2027CreativeWorkSchema } from "@/lib/new-year-2027";
+import { DEMO_VIDEO_320 } from "@/lib/promo-video";
+import { latestRelease } from "@/lib/releases";
 import {
   CURRENT_RELEASE,
   HOME_SEO_DESCRIPTION,
@@ -48,29 +52,89 @@ export const Route = createFileRoute("/")({
       ? "Happy New Year 2027 | PublishRank SEO for WordPress"
       : "Free WordPress SEO Plugin | PublishRank";
     const description = seasonal
-      ? "Happy New Year 2027 from PublishRank. Wishing WordPress publishers a year of stronger publishing, clear settings, and reviewable SEO."
+      ? "Happy New Year 2027 from PublishRank. Start the year with Smart Coach, Schema Studio, a 12-step Setup Wizard and automatic year updates in the free WordPress SEO plugin."
       : HOME_SEO_DESCRIPTION;
     const seasonalSchema = newYear2027CreativeWorkSchema(now, {
       siteUrl: SITE_URL,
       siteName: "PublishRank",
       description,
     });
+    const demoSchema = {
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#demo-320`,
+      name: DEMO_VIDEO_320.title,
+      description: DEMO_VIDEO_320.description,
+      thumbnailUrl: `${SITE_URL}${DEMO_VIDEO_320.thumbnailPath}`,
+      uploadDate: DEMO_VIDEO_320.uploadDate,
+      duration: DEMO_VIDEO_320.durationIso,
+      contentUrl: `${SITE_URL}${DEMO_VIDEO_320.filePath}`,
+      inLanguage: "en",
+    };
 
     return pageSeo("/", title, description, {
       rawTitle: true,
-      extraSchema: [softwareSchema, faqSchema, ...(seasonalSchema ? [seasonalSchema] : [])],
+      extraSchema: [softwareSchema, faqSchema, demoSchema, ...(seasonalSchema ? [seasonalSchema] : [])],
       keywords: seasonal
-        ? "PublishRank SEO, Happy New Year 2027, New Year 2027, WordPress SEO plugin, business SEO, Local SEO, structured data, sitemaps"
-        : "free WordPress SEO plugin, Local SEO WordPress plugin, WooCommerce SEO, schema markup, XML sitemap, Google News sitemap, WordPress redirects, PublishRank SEO",
+        ? "PublishRank SEO, Happy New Year 2027, New Year 2027, WordPress SEO plugin, Smart Coach, Schema Studio, Setup Wizard, business SEO, Local SEO, structured data, sitemaps"
+        : "free WordPress SEO plugin, Local SEO WordPress plugin, WooCommerce SEO, schema markup, XML sitemap, Google News sitemap, WordPress redirects, Smart Coach, PublishRank SEO",
     });
   },
   component: Index,
 });
 
+/*
+ * Homepage sequence (one story, top to bottom):
+ *  1 Hero — what it is + download
+ *  2 New Year 2027 — seasonal banner (when active)
+ *  3 Watch the 3.2.0 demo — video
+ *  4 What's new in 3.2.0 — current release highlights
+ *  5 Core capabilities — the four control areas
+ *  6 How search visibility works — journey animation
+ *  7 How to use it — 4-step operating model
+ *  8 Local SEO — 134 business profiles
+ *  9 Who it's for — audiences
+ * 10 Screenshots — product interface
+ * 11 FAQ
+ * 12 Download CTA
+ */
+
+const whatsNew320: { Icon: LucideIcon; title: string; text: string }[] = [
+  {
+    Icon: Sparkles,
+    title: "Smart Coach in the editor",
+    text: "What a searcher most likely wants for your focus keyword, whether the article delivers it, a headline check, and next steps most important first. It runs on your own site — no text is sent anywhere and no account is needed.",
+  },
+  {
+    Icon: Code2,
+    title: "Schema Studio, rebuilt",
+    text: "Simple and Advanced modes, 75 ready-made templates in 19 categories, and a type chooser listing every Schema.org type (1,016 types, 1,624 properties). Previews use a real page, and your headline reaches the live page instead of “Sample”.",
+  },
+  {
+    Icon: Wand2,
+    title: "12-step Setup Wizard",
+    text: "Publisher, details, site type, social, search appearance, sitemaps, schema, technical SEO, local, security and review — with validation, Back, Skip, Save & exit and revisiting. Recommended settings apply only if you tick the box.",
+  },
+  {
+    Icon: CalendarDays,
+    title: "Automatic year for 2027",
+    text: "Copyright notices and year tokens follow the current year automatically, so your footer and notices roll into 2027 on their own. Publication years and historical dates are never changed, and it can be switched off.",
+  },
+  {
+    Icon: Languages,
+    title: "14 languages, right-to-left ready",
+    text: "Starter translations for Arabic, Persian, Hindi, Bengali, Chinese, Japanese, Korean, Russian, French, German, Spanish and Portuguese, plus Urdu. Arabic and Urdu layouts are checked right-to-left; Schema.org type names stay untranslated so search engines still read them.",
+  },
+  {
+    Icon: ShieldCheck,
+    title: "Site Navigation names fixed",
+    text: "Names you type for pages now appear in the preview and in published structured data instead of being replaced by “Sample”, with drag-and-drop ordering, custom links and a follow-a-WordPress-menu option.",
+  },
+];
+
 const controlAreas = [
   {
     Icon: Search,
-    eyebrow: "Search presentation",
+    eyebrow: "Step 1 · Search presentation",
     title: "Set clear rules for public pages.",
     description:
       "Manage titles, descriptions, canonicals, robots directives and social previews from WordPress.",
@@ -78,7 +142,7 @@ const controlAreas = [
   },
   {
     Icon: Code2,
-    eyebrow: "Structured data and discovery",
+    eyebrow: "Step 2 · Structured data and discovery",
     title: "Inspect what the site publishes.",
     description:
       "Connect schema entities and maintain XML, News, image and video sitemap output with diagnostics.",
@@ -86,7 +150,7 @@ const controlAreas = [
   },
   {
     Icon: Building2,
-    eyebrow: "Business visibility",
+    eyebrow: "Step 3 · Business visibility",
     title: "Represent services and locations accurately.",
     description:
       "Choose from 134 Local SEO business profiles across 14 niches, with fields shaped around each type.",
@@ -94,7 +158,7 @@ const controlAreas = [
   },
   {
     Icon: UserCog,
-    eyebrow: "Publishing and site operations",
+    eyebrow: "Step 4 · Publishing and operations",
     title: "Give teams tools they can review.",
     description:
       "Support editorial workflows with role-aware controls, redirects, site diagnostics and optional site protection.",
@@ -113,7 +177,7 @@ const operatingSteps = [
     number: "02",
     Icon: Settings,
     title: "Configure the site",
-    text: "Set business identity, page defaults, locations, services and the WordPress features your team uses.",
+    text: "Run the 12-step Setup Wizard: set business identity, page defaults, locations, services and the features your team uses.",
   },
   {
     number: "03",
@@ -125,39 +189,39 @@ const operatingSteps = [
     number: "04",
     Icon: ShieldCheck,
     title: "Maintain the system",
-    text: "Keep settings, redirects and business details aligned as content and WordPress change.",
+    text: "Keep settings, redirects and business details aligned as content and WordPress change. Automatic year keeps notices current.",
   },
 ] as const;
 
 const audiences = [
-  [
-    "/media/screens/publishrank-2.26.0/publishrank-local-seo.jpg",
-    Building2,
-    "Businesses and local organizations",
-    "Build a detailed local business profile with service areas, hours, industry-specific fields and schema options.",
-    "Businesses",
-  ],
-  [
-    newsroom.url,
-    Newspaper,
-    "Newsrooms",
-    "Manage article SEO, News sitemaps and editorial workflows when publishing teams need them.",
-    "Newsrooms",
-  ],
-  [
-    editorial.url,
-    PenTool,
-    "Creators and publishers",
-    "Improve the technical presentation of articles, resources and content libraries.",
-    "Creators",
-  ],
-  [
-    dev.url,
-    Code2,
-    "Developers and technical teams",
-    "Inspect WordPress output and work with structured data, redirects and technical controls.",
-    "Developers",
-  ],
+  {
+    Icon: Building2,
+    title: "Businesses and local organizations",
+    text: "Build a detailed local business profile with service areas, hours, industry-specific fields and schema options.",
+    cta: "Explore for businesses",
+    to: "/features" as const,
+  },
+  {
+    Icon: Newspaper,
+    title: "Newsrooms",
+    text: "Manage article SEO, News sitemaps and editorial workflows when publishing teams need them.",
+    cta: "Explore for newsrooms",
+    to: "/features" as const,
+  },
+  {
+    Icon: Gauge,
+    title: "Creators and publishers",
+    text: "Improve the technical presentation of articles, resources and content libraries with the editor Smart Coach.",
+    cta: "Explore for creators",
+    to: "/features" as const,
+  },
+  {
+    Icon: Code2,
+    title: "Developers and technical teams",
+    text: "Inspect WordPress output and work with structured data, redirects and technical controls.",
+    cta: "Read the documentation",
+    to: "/documentation" as const,
+  },
 ] as const;
 
 const trustItems: { Icon: LucideIcon; label: string }[] = [
@@ -180,6 +244,7 @@ function Index() {
       <MotionEnhancer />
       <SkipLink />
 
+      {/* 1 · Hero */}
       <section className="home-hero aurora" data-gsap-reveal>
         <SiteHeader />
         <div className="home-hero__inner relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:pb-20">
@@ -217,9 +282,9 @@ function Index() {
                 </span>
               </DownloadLink>
               <Button variant="outline" asChild className="min-h-12 rounded-full border-brand px-6">
-                <Link to="/features">
-                  <BookOpen className="text-brand" aria-hidden="true" />
-                  Explore the capabilities
+                <Link to="/video">
+                  <Play className="text-brand" aria-hidden="true" />
+                  Watch the {CURRENT_RELEASE} demo
                 </Link>
               </Button>
             </div>
@@ -234,10 +299,10 @@ function Index() {
                 <ExternalLink aria-hidden="true" className="h-4 w-4" />
               </a>
               <Link
-                to="/enterprise"
+                to="/features"
                 className="inline-flex min-h-10 items-center gap-2 hover:text-brand"
               >
-                Explore the team workflow
+                Explore the capabilities
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
@@ -291,9 +356,11 @@ function Index() {
         </div>
       </section>
 
+      {/* 2 · New Year 2027 (shown during the seasonal window) */}
       <NewYear2027HomeBanner />
 
       <main id="main-content" className="mx-auto max-w-6xl px-5">
+        {/* Quick facts */}
         <section
           aria-label="PublishRank product snapshot"
           className="grid gap-3 py-10 sm:grid-cols-2 lg:grid-cols-4"
@@ -302,7 +369,7 @@ function Index() {
             ["GPLv2+", "Free and open source"],
             ["134", "Local SEO profiles across 14 niches"],
             [`v${CURRENT_RELEASE}`, "Current release"],
-            ["WordPress", "Native plugin"],
+            ["14", "Languages with right-to-left support"],
           ].map(([value, label]) => (
             <div
               key={label}
@@ -314,10 +381,97 @@ function Index() {
           ))}
         </section>
 
-        <section aria-labelledby="controls-title" className="py-12 md:py-16">
+        {/* 3 · Watch the demo */}
+        <section aria-labelledby="demo-title" className="py-10 md:py-14">
           <div className="max-w-3xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
-              Product control areas
+              Watch · 7m 45s captioned tour
+            </p>
+            <h2 id="demo-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+              See PublishRank {CURRENT_RELEASE} in action.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              The 12-step Setup Wizard, Site Navigation schema with your own page names, Smart
+              Coach in the editor, Schema Studio templates on desktop and phone, and the Arabic
+              right-to-left interface.
+            </p>
+          </div>
+          <figure className="mt-8 overflow-hidden rounded-2xl border bg-card shadow-[var(--shadow-card)]">
+            <video
+              className="aspect-video w-full bg-black"
+              controls
+              preload="none"
+              poster={DEMO_VIDEO_320.thumbnailPath}
+              aria-label={DEMO_VIDEO_320.title}
+            >
+              <source src={DEMO_VIDEO_320.filePath} type="video/mp4" />
+              Your browser does not support HTML5 video.{" "}
+              <a href={DEMO_VIDEO_320.filePath}>Download the demo video</a>.
+            </video>
+            <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm text-muted-foreground">
+              <span>
+                <strong className="text-foreground">{DEMO_VIDEO_320.title}</strong> — captioned
+                tour, no audio track needed.
+              </span>
+              <span className="flex flex-wrap gap-4 font-bold">
+                <a href={DEMO_VIDEO_320.filePath} className="text-brand underline underline-offset-4">
+                  Download MP4
+                </a>
+                <Link to="/video" className="text-brand underline underline-offset-4">
+                  All videos
+                </Link>
+              </span>
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* 4 · What's new in the current release */}
+        <section aria-labelledby="whats-new-title" className="border-t py-12 md:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              What&apos;s new · Version {CURRENT_RELEASE}
+            </p>
+            <h2 id="whats-new-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
+              New in {CURRENT_RELEASE}: coach your content, template your schema, finish setup in
+              12 steps.
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              {latestRelease.summary} Requires WordPress {latestRelease.minimumWp}+ and PHP{" "}
+              {latestRelease.minimumPhp}+; tested up to WordPress {latestRelease.testedUpTo}.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-gsap-stagger>
+            {whatsNew320.map(({ Icon, title, text }) => (
+              <article key={title} className="spotlight flex h-full flex-col p-6">
+                <span className="icon-tile">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg font-bold">{title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link
+              to="/changelog"
+              className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
+            >
+              Read the full changelog <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/wordpress-org-release"
+              className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
+            >
+              Official WordPress.org release <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 5 · Core capabilities */}
+        <section aria-labelledby="controls-title" className="border-t py-12 md:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              Core capabilities · In order
             </p>
             <h2 id="controls-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
               One place to manage the parts of WordPress SEO your team owns.
@@ -359,9 +513,16 @@ function Index() {
               </li>
             ))}
           </ul>
+          <Link
+            to="/features"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
+          >
+            Browse every feature <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </section>
 
-        <section aria-labelledby="seo-journey-title" className="py-10 md:py-14">
+        {/* 6 · How search visibility works */}
+        <section aria-labelledby="seo-journey-title" className="border-t py-10 md:py-14">
           <div className="mb-7 max-w-3xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
               How search visibility works
@@ -378,25 +539,25 @@ function Index() {
           <SeoJourneyAnimation />
         </section>
 
-        <section aria-labelledby="operating-model-title" className="border-y py-12 md:py-16">
+        {/* 7 · How to use it */}
+        <section aria-labelledby="operating-model-title" className="border-t py-12 md:py-16">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
-                A repeatable operating model
+                How to use it · A repeatable model
               </p>
               <h2 id="operating-model-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
                 Make each change reviewable before it reaches production.
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Start with clear ownership, validate representative pages on staging, and keep a
-                record of how your site handles search output.
+                Start with clear ownership, run the Setup Wizard, validate representative pages on
+                staging, and keep a record of how your site handles search output.
               </p>
               <Link
-                to="/enterprise"
+                to="/documentation"
                 className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
               >
-                Explore the enterprise publishing guide
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Read the setup handbook <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <ol className="grid gap-3 sm:grid-cols-2">
@@ -417,130 +578,44 @@ function Index() {
           </div>
         </section>
 
+        {/* 8 · Local SEO */}
         <LocalBusinessOverview />
 
-        <section id="audiences" aria-labelledby="audiences-title" className="py-12 md:py-16">
-          <div className="flex items-center gap-6">
-            <span className="h-px flex-1 bg-brand/50" aria-hidden="true" />
-            <h2 id="audiences-title" className="text-center text-2xl font-extrabold md:text-3xl">
+        {/* 9 · Who it's for */}
+        <section id="audiences" aria-labelledby="audiences-title" className="border-t py-12 md:py-16">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
+              Who it&apos;s for
+            </p>
+            <h2 id="audiences-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
               Built for business and publishing teams.
             </h2>
-            <span className="h-px flex-1 bg-brand/50" aria-hidden="true" />
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {audiences.map(([img, Icon, title, text, cta]) => (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {audiences.map(({ Icon, title, text, cta, to }) => (
               <article
                 key={title}
-                className="overflow-hidden rounded-xl border bg-card shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-window)]"
+                className="flex h-full flex-col rounded-xl border bg-card p-6 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-window)]"
               >
-                <img src={img} alt="" loading="lazy" className="h-36 w-full object-cover" />
-                <div className="flex gap-3 p-5">
-                  <Icon className="h-7 w-7 shrink-0 text-brand" aria-hidden="true" />
-                  <div>
-                    <h3 className="font-bold">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                    <Link
-                      to={cta === "Developers" ? "/documentation" : "/features"}
-                      className="mt-3 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand underline underline-offset-4"
-                    >
-                      Explore for {cta}
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
+                <span className="icon-tile">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-bold">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <Link
+                  to={to}
+                  className="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand underline underline-offset-4"
+                >
+                  {cta}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </article>
             ))}
           </div>
         </section>
 
-        <section aria-labelledby="release-title" className="py-12 md:py-16">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
-                Release {CURRENT_RELEASE}
-              </p>
-              <h2 id="release-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-                Release notes that state the change and the test scope.
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Version 3.2.0 adds the editor Smart Coach, 75 Schema Studio templates and a 12-step
-                Setup Wizard, and fixes custom names in Site Navigation and Article schema. Requires WordPress 6.3+ and
-                PHP 7.4+; tested up to WordPress 7.1.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link
-                  to="/changelog"
-                  className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
-                >
-                  Read the full changelog <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="/changelog"
-                  className="inline-flex min-h-11 items-center gap-2 font-bold text-brand underline underline-offset-4"
-                >
-                  Release notes <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <article className="rounded-xl border bg-card p-6 shadow-[var(--shadow-card)]">
-                <Code2 className="h-6 w-6 text-brand" aria-hidden="true" />
-                <h3 className="mt-4 text-lg font-bold">Minor edit</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  One save can correct a typo on a published post without moving its modified date.
-                  Headline, date and status changes bypass the option.
-                </p>
-              </article>
-              <article className="rounded-xl border bg-card p-6 shadow-[var(--shadow-card)]">
-                <ShieldCheck className="h-6 w-6 text-brand" aria-hidden="true" />
-                <h3 className="mt-4 text-lg font-bold">Permission-aware editor</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Users without Edit SEO permission see read-only fields in the block-editor panel
-                  and an explanation of the required capability.
-                </p>
-              </article>
-              <article className="rounded-xl border bg-card p-6 shadow-[var(--shadow-card)]">
-                <ShieldCheck className="h-6 w-6 text-brand" aria-hidden="true" />
-                <h3 className="mt-4 text-lg font-bold">Package requirements</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  WordPress 6.3+, PHP 7.4+, and tested up to WordPress 7.1. The supplied 7.2 sandbox
-                  run is release-specific; PHP 7.4, MySQL/MariaDB and the owner's live site were not
-                  verified.
-                </p>
-              </article>
-            </div>
-          </div>
-          <div className="mt-8 rounded-xl border bg-muted/30 p-5 md:p-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <p className="font-bold">
-                  Install from the official directory or review the package first.
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Free and open source · WordPress 6.3+ · PHP 7.4+
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild className="rounded-full">
-                  <a
-                    href={PUBLISHRANK_WORDPRESS_PLUGIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WordPress.org <ExternalLink aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full">
-                  <Link to="/wordpress-org-release">
-                    Release details <ArrowRight aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="screenshots-title" className="py-8 md:py-12">
+        {/* 10 · Screenshots */}
+        <section aria-labelledby="screenshots-title" className="border-t py-8 md:py-12">
           <div className="mb-6 max-w-3xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand">
               Product interface
@@ -555,6 +630,7 @@ function Index() {
           <ScreenshotShowcase />
         </section>
 
+        {/* Principles */}
         <section
           className="my-10 rounded-xl bg-brand-soft p-6 md:p-8"
           aria-labelledby="trust-title"
@@ -582,11 +658,13 @@ function Index() {
           </div>
         </section>
 
+        {/* 11 · FAQ */}
         <section className="py-10 md:py-14">
           <FaqSection />
         </section>
       </main>
 
+      {/* 12 · Download */}
       <section className="text-primary-foreground" style={{ background: "var(--gradient-cta)" }}>
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 md:grid-cols-[1.6fr_1fr_auto]">
           <div>
