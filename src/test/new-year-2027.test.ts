@@ -3,11 +3,14 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NewYear2027HomeBanner, NewYear2027Theme } from "@/components/NewYear2027Theme";
 import {
+  NEW_YEAR_2027_CELEBRATION_START,
   NEW_YEAR_2027_END,
   NEW_YEAR_2027_START,
+  getNewYear2027Countdown,
   isNewYear2027Active,
   isNewYear2027Preview,
   newYear2027CreativeWorkSchema,
+  newYear2027EventSchema,
   nextNewYear2027Transition,
   scheduleNewYear2027Transition,
 } from "@/lib/new-year-2027";
@@ -53,6 +56,45 @@ describe("New Year 2027 theme window", () => {
     });
     expect(newYear2027CreativeWorkSchema(NEW_YEAR_2027_END, options)).toBeNull();
   });
+
+  it("counts down to January 1, then to the January 15 celebration end", () => {
+    expect(getNewYear2027Countdown(NEW_YEAR_2027_CELEBRATION_START - 1000)).toMatchObject({
+      phase: "countdown",
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 1,
+    });
+    expect(
+      getNewYear2027Countdown(NEW_YEAR_2027_CELEBRATION_START - 2 * 86400 * 1000),
+    ).toMatchObject({ phase: "countdown", days: 2, hours: 0 });
+    expect(getNewYear2027Countdown(NEW_YEAR_2027_CELEBRATION_START)).toMatchObject({
+      phase: "celebration",
+      days: 14,
+    });
+    expect(getNewYear2027Countdown(NEW_YEAR_2027_END)).toMatchObject({
+      phase: "ended",
+      totalMs: 0,
+    });
+  });
+
+  it("publishes the seasonal Event schema only within the date window", () => {
+    const options = {
+      siteUrl: "https://publishrankseo.vercel.app/",
+      siteName: "PublishRank",
+      description: "Happy New Year 2027 from PublishRank.",
+    };
+    expect(newYear2027EventSchema(NEW_YEAR_2027_START - 1, options)).toBeNull();
+    expect(newYear2027EventSchema(NEW_YEAR_2027_CELEBRATION_START, options)).toMatchObject({
+      "@type": "Event",
+      "@id": "https://publishrankseo.vercel.app/#new-year-2027-event",
+      startDate: "2027-01-01T00:00:00+05:00",
+      endDate: "2027-01-15T00:00:00+05:00",
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    });
+    expect(newYear2027EventSchema(NEW_YEAR_2027_END, options)).toBeNull();
+  });
 });
 
 describe("New Year 2027 rendering and timer", () => {
@@ -69,6 +111,14 @@ describe("New Year 2027 rendering and timer", () => {
     expect(homeBanner).toContain("Happy New Year 2027");
     expect(homeBanner).toContain("3.2.0");
     expect(homeBanner).toContain("/video");
+    expect(homeBanner).toContain("Counting down to 2027");
+    expect(homeBanner).toContain("2027 SEO resolutions");
+    expect(homeBanner).toContain("Finish setup in 12 steps");
+    expect(homeBanner).toContain("Launch the year with a finished setup");
+    expect(homeBanner).toContain("0 of 5 resolutions complete");
+    expect(homeBanner).toContain("Celebrate");
+    expect(homeBanner).toContain("/download");
+    expect(homeBanner).toContain("new-year-snow__flake");
 
     vi.setSystemTime(NEW_YEAR_2027_END);
     expect(renderToString(createElement(NewYear2027Theme))).not.toContain("Happy New Year");

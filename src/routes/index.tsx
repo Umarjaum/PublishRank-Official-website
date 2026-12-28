@@ -34,7 +34,11 @@ import { NewYear2027HomeBanner } from "@/components/NewYear2027Theme";
 import { SeoJourneyAnimation } from "@/components/seo-journey-animation";
 import { LocalBusinessOverview } from "@/components/feature-catalog-view";
 import { pageSeo } from "@/lib/page-seo";
-import { isNewYear2027Active, newYear2027CreativeWorkSchema } from "@/lib/new-year-2027";
+import {
+  isNewYear2027Active,
+  newYear2027CreativeWorkSchema,
+  newYear2027EventSchema,
+} from "@/lib/new-year-2027";
 import { DEMO_VIDEO_320 } from "@/lib/promo-video";
 import { latestRelease } from "@/lib/releases";
 import {
@@ -64,6 +68,11 @@ export const Route = createFileRoute("/")({
       siteName: "PublishRank",
       description,
     });
+    const seasonalEventSchema = newYear2027EventSchema(now, {
+      siteUrl: SITE_URL,
+      siteName: "PublishRank",
+      description,
+    });
     const demoSchema = {
       "@type": "VideoObject",
       "@id": `${SITE_URL}/#demo-320`,
@@ -78,7 +87,13 @@ export const Route = createFileRoute("/")({
 
     return pageSeo("/", title, description, {
       rawTitle: true,
-      extraSchema: [softwareSchema, faqSchema, demoSchema, ...(seasonalSchema ? [seasonalSchema] : [])],
+      extraSchema: [
+        softwareSchema,
+        faqSchema,
+        demoSchema,
+        ...(seasonalSchema ? [seasonalSchema] : []),
+        ...(seasonalEventSchema ? [seasonalEventSchema] : []),
+      ],
       keywords: seasonal
         ? "PublishRank SEO, Happy New Year 2027, New Year 2027, WordPress SEO plugin, Smart Coach, Schema Studio, Setup Wizard, business SEO, Local SEO, structured data, sitemaps"
         : "free WordPress SEO plugin, Local SEO WordPress plugin, WooCommerce SEO, schema markup, XML sitemap, Google News sitemap, WordPress redirects, Smart Coach, PublishRank SEO",
@@ -90,8 +105,8 @@ export const Route = createFileRoute("/")({
 /*
  * Homepage sequence (one story, top to bottom):
  *  1 Hero — what it is + download
- *  2 Start exploring — landing hub to every major page
- *  3 New Year 2027 — seasonal banner (when active)
+ *  2 New Year 2027 — seasonal celebration (when active)
+ *  3 Start exploring — landing hub to every major page
  *  4 Watch the 3.2.0 demo — video
  *  5 What's new in 3.2.0 — current release highlights
  *  6 Core capabilities — the four control areas
@@ -480,7 +495,7 @@ function Index() {
         </div>
       </section>
 
-      {/* 2 · New Year 2027 (shown during the seasonal window) */}
+      {/* 2 · New Year 2027 celebration (shown during the seasonal window) */}
       <NewYear2027HomeBanner />
 
       <main id="main-content" className="mx-auto max-w-6xl px-5">

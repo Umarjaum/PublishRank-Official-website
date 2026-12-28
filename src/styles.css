@@ -2123,3 +2123,250 @@ html[data-seasonal-theme="new-year-2027"][data-new-year-banner-dismissed="true"]
     transition: none;
   }
 }
+
+/* New Year 2027 grand celebration: snow, countdown, resolutions, confetti burst. */
+.new-year-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.new-year-snow__flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 90%);
+  box-shadow: 0 0 6px oklch(1 0 0 / 55%);
+  animation-name: new-year-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes new-year-snowfall {
+  0% { transform: translate3d(0, -4vh, 0); }
+  100% { transform: translate3d(2.5rem, 112%, 0); }
+}
+.new-year-2027-home-banner { flex-direction: column; align-items: stretch; }
+.new-year-2027-home-banner__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+}
+.new-year-2027-home-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+.new-year-2027-home-banner__cta--ghost {
+  border-color: oklch(0.9 0.14 86 / 55%);
+  background: oklch(1 0 0 / 10%);
+  color: oklch(0.99 0.01 92);
+}
+.new-year-2027-home-banner__cta--ghost:hover { background: oklch(1 0 0 / 20%); }
+button.new-year-2027-home-banner__cta { cursor: pointer; font: inherit; }
+.new-year-countdown {
+  border: 1px solid oklch(0.9 0.14 86 / 45%);
+  border-radius: 1.25rem;
+  background: oklch(1 0 0 / 8%);
+  padding: 1.25rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+.new-year-countdown__label {
+  color: oklch(0.9 0.14 86);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.new-year-countdown__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+.new-year-countdown__unit {
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, oklch(1 0 0 / 16%), oklch(1 0 0 / 6%));
+  padding: 0.7rem 0.25rem;
+}
+.new-year-countdown__value {
+  display: block;
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.new-year-countdown__unit-label {
+  display: block;
+  margin-top: 0.3rem;
+  color: oklch(0.91 0.02 86);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.new-year-countdown__note { margin-top: 0.85rem; color: oklch(0.91 0.02 86); font-size: 0.8rem; }
+.new-year-2027-home-banner__highlights {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+.new-year-highlight {
+  border: 1px solid oklch(1 0 0 / 16%);
+  border-radius: 1.1rem;
+  background: oklch(1 0 0 / 7%);
+  padding: 1.1rem;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+.new-year-highlight:hover { transform: translateY(-3px); background: oklch(1 0 0 / 12%); }
+.new-year-highlight__icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: oklch(0.9 0.14 86);
+  color: oklch(0.2 0.035 265);
+}
+.new-year-highlight__icon svg { width: 1.2rem; height: 1.2rem; }
+.new-year-highlight h3 { margin-top: 0.7rem; font-size: 1rem; font-weight: 800; color: oklch(0.99 0.01 92); }
+.new-year-highlight p { margin-top: 0.35rem; color: oklch(0.91 0.02 86); font-size: 0.85rem; line-height: 1.6; }
+.new-year-resolutions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin-top: 1.75rem;
+  border-top: 1px solid oklch(1 0 0 / 16%);
+  padding-top: 1.75rem;
+}
+.new-year-resolutions__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: oklch(0.9 0.14 86);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.new-year-resolutions__eyebrow svg { width: 1rem; height: 1rem; }
+.new-year-resolutions__intro h3 { margin-top: 0.5rem; font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 800; letter-spacing: -0.02em; color: oklch(0.99 0.01 92); }
+.new-year-resolutions__intro > p:not(.new-year-resolutions__eyebrow) { margin-top: 0.55rem; color: oklch(0.91 0.02 86); font-size: 0.92rem; line-height: 1.65; }
+.new-year-resolutions__progress { font-weight: 800; color: oklch(0.99 0.01 92) !important; }
+.new-year-resolutions__bar {
+  height: 0.55rem;
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 14%);
+}
+.new-year-resolutions__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, oklch(0.9 0.14 86), oklch(0.72 0.16 24));
+  transition: width 350ms ease;
+}
+.new-year-resolutions__list { display: grid; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+.new-year-resolution {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid oklch(1 0 0 / 16%);
+  border-radius: 1rem;
+  background: oklch(1 0 0 / 7%);
+  padding: 0.8rem 0.95rem;
+  color: oklch(0.99 0.01 92);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.new-year-resolution:hover { background: oklch(1 0 0 / 13%); transform: translateY(-1px); }
+.new-year-resolution:focus-visible { outline: 3px solid var(--new-year-2027-gold, oklch(0.86 0.14 86)); outline-offset: 2px; }
+.new-year-resolution__check {
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 2px solid oklch(0.9 0.14 86 / 70%);
+  border-radius: 999px;
+  color: oklch(0.2 0.035 265);
+}
+.new-year-resolution__check svg { width: 1rem; height: 1rem; }
+.new-year-resolution.is-done .new-year-resolution__check { background: oklch(0.9 0.14 86); }
+.new-year-resolution__icon { display: grid; width: 2.35rem; height: 2.35rem; flex-shrink: 0; place-items: center; border-radius: 0.75rem; background: oklch(1 0 0 / 12%); color: oklch(0.9 0.14 86); }
+.new-year-resolution__icon svg { width: 1.15rem; height: 1.15rem; }
+.new-year-resolution__text strong { display: block; font-size: 0.95rem; font-weight: 800; }
+.new-year-resolution__text small { display: block; margin-top: 0.15rem; color: oklch(0.91 0.02 86); font-size: 0.82rem; line-height: 1.5; }
+.new-year-resolution.is-done .new-year-resolution__text strong { text-decoration: line-through; text-decoration-color: oklch(0.9 0.14 86); text-decoration-thickness: 2px; }
+.new-year-2027-home-banner__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: 1.5rem;
+  color: oklch(0.91 0.02 86);
+  font-size: 0.9rem;
+}
+.new-year-2027-home-banner__foot a { color: oklch(0.9 0.14 86); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.new-year-2027-home-banner__foot svg { width: 1rem; height: 1rem; color: oklch(0.9 0.14 86); }
+.new-year-burst {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: 3;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.new-year-burst__piece {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: oklch(0.9 0.14 86);
+  animation: new-year-burst-fly 1.15s cubic-bezier(0.17, 0.67, 0.35, 1) forwards;
+}
+.new-year-burst__piece:nth-child(3n) { background: oklch(0.72 0.16 24); border-radius: 999px; }
+.new-year-burst__piece:nth-child(3n + 2) { background: oklch(0.8 0.13 330); }
+@keyframes new-year-burst-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% {
+    transform:
+      translate(calc(cos(calc(var(--burst-i) * 15deg)) * clamp(120px, 26vw, 260px)),
+        calc(sin(calc(var(--burst-i) * 15deg)) * clamp(90px, 20vw, 190px) + 90px))
+      rotate(calc(var(--burst-i) * 47deg)) scale(0.4);
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  .new-year-2027-home-banner__grid { grid-template-columns: minmax(0, 1fr); }
+  .new-year-2027-home-banner__highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .new-year-resolutions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .new-year-2027-home-banner__highlights { grid-template-columns: minmax(0, 1fr); }
+  .new-year-countdown__units { gap: 0.4rem; }
+  .new-year-2027-home-banner__actions .new-year-2027-home-banner__cta { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-snow__flake, .new-year-burst__piece { animation: none; }
+  .new-year-burst { display: none; }
+  .new-year-highlight, .new-year-resolution { transition: none; }
+  .new-year-highlight:hover, .new-year-resolution:hover { transform: none; }
+}
