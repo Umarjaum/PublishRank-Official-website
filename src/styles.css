@@ -2516,3 +2516,31 @@ button.new-year-2027-home-banner__cta { cursor: pointer; font: inherit; }
   .new-year-celebrate-button { animation: none; }
   .new-year-celebrate-button:hover, .new-year-overlay__button:hover { transform: none; }
 }
+
+/* Celebration overlay sound toggle */
+.new-year-overlay__sound {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  margin-left: 0.6rem;
+  border: 1px solid oklch(1 0 0 / 35%);
+  border-radius: 999px;
+  background: oklch(1 0 0 / 10%);
+  padding: 0.55rem 1.05rem;
+  color: oklch(0.98 0.02 92);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 160ms ease, transform 160ms ease;
+  animation: new-year-pop-in 650ms cubic-bezier(0.2, 1.4, 0.4, 1) 400ms both;
+}
+.new-year-overlay__sound:hover { background: oklch(1 0 0 / 20%); transform: translateY(-1px); }
+.new-year-overlay__sound:focus-visible { outline: 3px solid oklch(1 0 0 / 90%); outline-offset: 3px; }
+.new-year-overlay__sound svg { width: 1.1rem; height: 1.1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .new-year-overlay__sound { animation: none; }
+  .new-year-overlay__sound:hover { transform: none; }
+}

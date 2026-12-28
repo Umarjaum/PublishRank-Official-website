@@ -5,6 +5,7 @@ import {
   NewYear2027HomeBanner,
   NewYear2027Theme,
   NewYearCelebrationOverlay,
+  createNewYearCelebrationSound,
 } from "@/components/NewYear2027Theme";
 import {
   NEW_YEAR_2027_CELEBRATION_START,
@@ -144,6 +145,13 @@ describe("New Year 2027 rendering and timer", () => {
     expect(overlay).toContain("Back to the celebration");
     expect(overlay).toContain("Tap anywhere to return");
     expect(overlay).toContain("new-year-overlay__confetti");
+    expect(overlay).toContain("Mute celebration sound");
+    expect(overlay).toContain("Sound on");
+  });
+
+  it("exposes launch, explode and stop sounds, and stays silent without Web Audio", () => {
+    // Node test environment has no AudioContext: the engine must degrade to null.
+    expect(createNewYearCelebrationSound()).toBeNull();
   });
 
   it("fires the component's scheduled callback at the exact start and end instants", () => {

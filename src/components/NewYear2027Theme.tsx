@@ -14,6 +14,8 @@ import {
   ShieldCheck,
   Sparkles,
   Trophy,
+  Volume2,
+  VolumeX,
   Wand2,
   X,
   type LucideIcon,
@@ -52,6 +54,148 @@ type FireworkRocket = {
 
 const FIREWORK_COLORS = ["#f2c94c", "#f2994a", "#eb5757", "#bb6bd9", "#56ccf2", "#6fcf97", "#fff3c4"];
 
+export type NewYearCelebrationSound = {
+  /** Rising whistle as a rocket launches. */
+  launch: () => void;
+  /** Deep boom plus sizzling crackle as a firework explodes. */
+  explode: () => void;
+  /** Stops every scheduled sound and closes the audio context. */
+  stop: () => void;
+};
+
+/**
+ * Synthesized celebration audio (Web Audio API — no audio files to license
+ * or download): launch whooshes, explosion booms with crackle, and a gentle
+ * “Auld Lang Syne”-style chime melody under the show. Created lazily on the
+ * first user gesture so browser autoplay policies are respected, and kept
+ * deliberately quiet. Returns null when Web Audio is unavailable.
+ */
+export function createNewYearCelebrationSound(): NewYearCelebrationSound | null {
+  if (typeof window === "undefined") return null;
+  const AudioContextCtor =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioContextCtor) return null;
+
+  const ctx = new AudioContextCtor();
+  const master = ctx.createGain();
+  master.gain.value = 0.5;
+  master.connect(ctx.destination);
+  const startedAt = ctx.currentTime;
+  let stopped = false;
+
+  const noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 2), ctx.sampleRate);
+  const channelData = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < channelData.length; i++) channelData[i] = Math.random() * 2 - 1;
+
+  const noiseSource = (when: number, duration: number) => {
+    const source = ctx.createBufferSource();
+    source.buffer = noiseBuffer;
+    source.loop = true;
+    source.start(when, Math.random());
+    source.stop(when + duration + 0.05);
+    return source;
+  };
+
+  const launch = () => {
+    if (stopped) return;
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(320, t);
+    osc.frequency.exponentialRampToValueAtTime(1480, t + 0.55);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    osc.connect(gain).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.65);
+    // Soft filtered-noise whoosh under the whistle.
+    const noise = noiseSource(t, 0.45);
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(500, t);
+    filter.frequency.exponentialRampToValueAtTime(2400, t + 0.4);
+    filter.Q.value = 1.2;
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.035, t);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+    noise.connect(filter).connect(noiseGain).connect(master);
+  };
+
+  const explode = () => {
+    if (stopped) return;
+    const t = ctx.currentTime;
+    // Deep boom: pitch-dropping sine thump.
+    const osc = ctx.createOscillator();
+    const oscGain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.exponentialRampToValueAtTime(38, t + 0.5);
+    oscGain.gain.setValueAtTime(0.22, t);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+    osc.connect(oscGain).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.7);
+    // Burst body: low-passed noise wash.
+    const body = noiseSource(t, 0.55);
+    const bodyFilter = ctx.createBiquadFilter();
+    bodyFilter.type = "lowpass";
+    bodyFilter.frequency.setValueAtTime(3200, t);
+    bodyFilter.frequency.exponentialRampToValueAtTime(240, t + 0.5);
+    const bodyGain = ctx.createGain();
+    bodyGain.gain.setValueAtTime(0.16, t);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+    body.connect(bodyFilter).connect(bodyGain).connect(master);
+    // Crackle tail: short high-passed pops sprinkled after the boom.
+    for (let i = 0; i < 9; i++) {
+      const popAt = t + 0.08 + Math.random() * 0.7;
+      const pop = noiseSource(popAt, 0.05);
+      const popFilter = ctx.createBiquadFilter();
+      popFilter.type = "highpass";
+      popFilter.frequency.value = 3200;
+      const popGain = ctx.createGain();
+      popGain.gain.setValueAtTime(0.05 + Math.random() * 0.05, popAt);
+      popGain.gain.exponentialRampToValueAtTime(0.0001, popAt + 0.05);
+      pop.connect(popFilter).connect(popGain).connect(master);
+    }
+  };
+
+  // Festive chime melody (public-domain tune) scheduled once under the show.
+  const melody: [number, number][] = [
+    [392, 0.5], [523.25, 1], [523.25, 0.5], [587.33, 1], [659.25, 1], [783.99, 1.5],
+    [659.25, 0.5], [783.99, 1], [880, 1], [1046.5, 1.5], [880, 0.5], [783.99, 1],
+    [659.25, 1], [587.33, 1], [523.25, 2],
+  ];
+  const beat = 0.42;
+  let cursor = startedAt + 0.35;
+  for (const [frequency, beats] of melody) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = frequency;
+    const peak = 0.07;
+    gain.gain.setValueAtTime(0.0001, cursor);
+    gain.gain.exponentialRampToValueAtTime(peak, cursor + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, cursor + beats * beat * 0.95);
+    osc.connect(gain).connect(master);
+    osc.start(cursor);
+    osc.stop(cursor + beats * beat);
+    cursor += beats * beat;
+  }
+
+  return {
+    launch,
+    explode,
+    stop: () => {
+      if (stopped) return;
+      stopped = true;
+      void ctx.close().catch(() => undefined);
+    },
+  };
+}
+
 /**
  * Full-screen celebration: canvas fireworks launch across the sky while a
  * confetti rain falls, behind a giant animated New Year greeting.
@@ -66,6 +210,8 @@ export function NewYearCelebrationOverlay({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const soundRef = useRef<NewYearCelebrationSound | null>(null);
+  const [soundOn, setSoundOn] = useState(true);
   // Portals mount at the page root so the fixed overlay covers the whole
   // viewport (no transformed ancestor can shrink or offset it). The inline
   // fallback keeps server rendering working.
@@ -75,6 +221,9 @@ export function NewYearCelebrationOverlay({
   useEffect(() => {
     if (showKey === 0) return;
     closeRef.current?.focus();
+    // The overlay only ever opens from a click, so audio may start here.
+    soundRef.current?.stop();
+    soundRef.current = createNewYearCelebrationSound();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -84,6 +233,8 @@ export function NewYearCelebrationOverlay({
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
+      soundRef.current?.stop();
+      soundRef.current = null;
     };
   }, [showKey, onClose]);
 
@@ -129,6 +280,7 @@ export function NewYearCelebrationOverlay({
     };
 
     const launch = (now: number) => {
+      soundRef.current?.launch();
       rockets.push({
         x: window.innerWidth * (0.08 + Math.random() * 0.84),
         y: window.innerHeight + 10,
@@ -164,6 +316,7 @@ export function NewYearCelebrationOverlay({
         ctx.fill();
         ctx.shadowBlur = 0;
         if (rocket.y <= rocket.targetY) {
+          soundRef.current?.explode();
           explode(rocket);
           rockets.splice(i, 1);
         }
@@ -253,6 +406,26 @@ export function NewYearCelebrationOverlay({
           }}
         >
           <Sparkles aria-hidden="true" /> Back to the celebration
+        </button>
+        <button
+          type="button"
+          className="new-year-overlay__sound"
+          aria-pressed={soundOn}
+          aria-label={soundOn ? "Mute celebration sound" : "Unmute celebration sound"}
+          onClick={(event) => {
+            event.stopPropagation();
+            if (soundOn) {
+              soundRef.current?.stop();
+              soundRef.current = null;
+              setSoundOn(false);
+            } else {
+              soundRef.current = createNewYearCelebrationSound();
+              setSoundOn(true);
+            }
+          }}
+        >
+          {soundOn ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
+          <span>{soundOn ? "Sound on" : "Sound off"}</span>
         </button>
         <p className="new-year-overlay__hint">Tap anywhere to return</p>
       </div>
