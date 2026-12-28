@@ -1,7 +1,11 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { NewYear2027HomeBanner, NewYear2027Theme } from "@/components/NewYear2027Theme";
+import {
+  NewYear2027HomeBanner,
+  NewYear2027Theme,
+  NewYearCelebrationOverlay,
+} from "@/components/NewYear2027Theme";
 import {
   NEW_YEAR_2027_CELEBRATION_START,
   NEW_YEAR_2027_END,
@@ -116,13 +120,30 @@ describe("New Year 2027 rendering and timer", () => {
     expect(homeBanner).toContain("Finish setup in 12 steps");
     expect(homeBanner).toContain("Launch the year with a finished setup");
     expect(homeBanner).toContain("0 of 5 resolutions complete");
-    expect(homeBanner).toContain("Celebrate");
+    expect(homeBanner).toContain("Celebrate 2027");
+    expect(homeBanner).toContain("new-year-celebrate-button");
     expect(homeBanner).toContain("/download");
     expect(homeBanner).toContain("new-year-snow__flake");
+    expect(homeBanner).not.toContain("new-year-overlay__title");
 
     vi.setSystemTime(NEW_YEAR_2027_END);
     expect(renderToString(createElement(NewYear2027Theme))).not.toContain("Happy New Year");
     expect(renderToString(createElement(NewYear2027HomeBanner))).toBe("");
+  });
+
+  it("renders the full-screen celebration overlay only when triggered", () => {
+    expect(
+      renderToString(createElement(NewYearCelebrationOverlay, { showKey: 0, onClose: () => {} })),
+    ).toBe("");
+    const overlay = renderToString(
+      createElement(NewYearCelebrationOverlay, { showKey: 1, onClose: () => {} }),
+    );
+    expect(overlay).toContain("new-year-overlay__canvas");
+    expect(overlay).toContain("Happy New Year");
+    expect(overlay).toContain("2027");
+    expect(overlay).toContain("Back to the celebration");
+    expect(overlay).toContain("Tap anywhere to return");
+    expect(overlay).toContain("new-year-overlay__confetti");
   });
 
   it("fires the component's scheduled callback at the exact start and end instants", () => {

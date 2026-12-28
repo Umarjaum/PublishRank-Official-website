@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowRight,
   CalendarDays,
@@ -29,6 +30,237 @@ const DISMISS_KEY = "publishrank-new-year-2027-banner-dismissed-v1";
 const RESOLUTIONS_KEY = "publishrank-new-year-2027-resolutions-v1";
 
 const pad2 = (value: number) => String(value).padStart(2, "0");
+
+type FireworkParticle = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  alpha: number;
+  decay: number;
+  color: string;
+  size: number;
+};
+
+type FireworkRocket = {
+  x: number;
+  y: number;
+  targetY: number;
+  speed: number;
+  color: string;
+};
+
+const FIREWORK_COLORS = ["#f2c94c", "#f2994a", "#eb5757", "#bb6bd9", "#56ccf2", "#6fcf97", "#fff3c4"];
+
+/**
+ * Full-screen celebration: canvas fireworks launch across the sky while a
+ * confetti rain falls, behind a giant animated New Year greeting.
+ * Click anywhere, press Escape, or wait ~7s for it to bow out.
+ */
+export function NewYearCelebrationOverlay({
+  showKey,
+  onClose,
+}: {
+  showKey: number;
+  onClose: () => void;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // Portals mount at the page root so the fixed overlay covers the whole
+  // viewport (no transformed ancestor can shrink or offset it). The inline
+  // fallback keeps server rendering working.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (showKey === 0) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [showKey, onClose]);
+
+  useEffect(() => {
+    if (showKey === 0) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const rockets: FireworkRocket[] = [];
+    const particles: FireworkParticle[] = [];
+    const startedAt = performance.now();
+    const showMs = reducedMotion ? 2500 : 7000;
+    let raf = 0;
+    let lastLaunch = 0;
+
+    const explode = (rocket: FireworkRocket) => {
+      const count = 90 + Math.floor(Math.random() * 60);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.2 + Math.random() * 5.2;
+        particles.push({
+          x: rocket.x,
+          y: rocket.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.012,
+          color: rocket.color,
+          size: 1.4 + Math.random() * 2.2,
+        });
+      }
+    };
+
+    const launch = (now: number) => {
+      rockets.push({
+        x: window.innerWidth * (0.08 + Math.random() * 0.84),
+        y: window.innerHeight + 10,
+        targetY: window.innerHeight * (0.12 + Math.random() * 0.38),
+        speed: 9 + Math.random() * 5,
+        color: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)] ?? "#f2c94c",
+      });
+      lastLaunch = now;
+    };
+
+    // Opening salvo so the sky lights up the moment the overlay appears.
+    launch(startedAt);
+    launch(startedAt);
+    launch(startedAt);
+
+    const frame = (now: number) => {
+      const elapsed = now - startedAt;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      if (!reducedMotion && elapsed < showMs) {
+        if (now - lastLaunch > 380) launch(now);
+        if (elapsed > showMs - 1800 && Math.random() < 0.25) launch(now);
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rocket = rockets[i]!;
+        rocket.y -= rocket.speed;
+        ctx.beginPath();
+        ctx.arc(rocket.x, rocket.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = rocket.color;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = rocket.color;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        if (rocket.y <= rocket.targetY) {
+          explode(rocket);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i]!;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0 || p.y > window.innerHeight + 20) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      }
+
+      if (elapsed < showMs + 1600) {
+        raf = requestAnimationFrame(frame);
+      }
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+    // `mounted` is a dependency because moving the overlay into the portal
+    // swaps in a fresh canvas element; the loop must restart on the new one.
+  }, [showKey, mounted]);
+
+  if (showKey === 0) return null;
+
+  const overlay = (
+    <div
+      className="new-year-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Happy New Year 2027 celebration"
+      onClick={onClose}
+    >
+      <canvas ref={canvasRef} className="new-year-overlay__canvas" aria-hidden="true" />
+      <span className="new-year-overlay__rain" aria-hidden="true">
+        {Array.from({ length: 42 }, (_, i) => (
+          <span
+            key={i}
+            className="new-year-overlay__confetti"
+            style={
+              {
+                left: `${(i * 37 + 11) % 100}%`,
+                animationDelay: `${-((i * 13) % 12)}s`,
+                animationDuration: `${5.5 + ((i * 7) % 5)}s`,
+                backgroundColor: FIREWORK_COLORS[i % FIREWORK_COLORS.length],
+              } as CSSProperties
+            }
+          />
+        ))}
+      </span>
+      <div className="new-year-overlay__card">
+        <p className="new-year-overlay__eyebrow">
+          <PartyPopper aria-hidden="true" /> PublishRank celebrates with you
+        </p>
+        <p className="new-year-overlay__title" aria-hidden="true">
+          Happy New Year <span>2027</span>
+        </p>
+        <p className="new-year-overlay__text">
+          A new year, a faster way to publish, and a site ready to be found. May 2027 bring your
+          WordPress site more readers, more customers, and searches that end at your door.
+        </p>
+        <button
+          ref={closeRef}
+          type="button"
+          className="new-year-overlay__button"
+          onClick={(event) => {
+            event.stopPropagation();
+            onClose();
+          }}
+        >
+          <Sparkles aria-hidden="true" /> Back to the celebration
+        </button>
+        <p className="new-year-overlay__hint">Tap anywhere to return</p>
+      </div>
+    </div>
+  );
+
+  return mounted ? createPortal(overlay, document.body) : overlay;
+}
 
 /** Decorative falling snow, generated once per mount so SSR and hydration agree. */
 function NewYearSnow({ count = 26, className }: { count?: number; className: string }) {
@@ -257,7 +489,7 @@ const resolutions: { Icon: LucideIcon; title: string; text: string }[] = [
 export function NewYear2027HomeBanner() {
   const [active, setActive] = useState(() => isNewYear2027Active(Date.now()));
   const [checked, setChecked] = useState<boolean[]>(() => resolutions.map(() => false));
-  const [burstKey, setBurstKey] = useState(0);
+  const [celebrationKey, setCelebrationKey] = useState(0);
   const countdown = useNewYearCountdown();
 
   useEffect(() => {
@@ -277,6 +509,12 @@ export function NewYear2027HomeBanner() {
     }
   }, []);
 
+  useEffect(() => {
+    if (celebrationKey === 0) return;
+    const id = window.setTimeout(() => setCelebrationKey(0), 9000);
+    return () => window.clearTimeout(id);
+  }, [celebrationKey]);
+
   if (!active) return null;
 
   const doneCount = checked.filter(Boolean).length;
@@ -290,12 +528,13 @@ export function NewYear2027HomeBanner() {
       } catch {
         // Keep the ticks for this visit only.
       }
-      if (next.every(Boolean)) setBurstKey((key) => key + 1);
+      if (next.every(Boolean)) setCelebrationKey((key) => key + 1);
       return next;
     });
   };
 
-  const celebrate = () => setBurstKey((key) => key + 1);
+  const celebrate = () => setCelebrationKey((key) => key + 1);
+  const closeCelebration = () => setCelebrationKey(0);
 
   const countdownUnits = [
     { value: countdown.days, label: "Days" },
@@ -307,13 +546,7 @@ export function NewYear2027HomeBanner() {
   return (
     <section className="new-year-2027-home-banner" aria-labelledby="new-year-home-title">
       <NewYearSnow className="new-year-snow new-year-snow--hero" count={30} />
-      {burstKey > 0 && (
-        <span key={burstKey} className="new-year-burst" aria-hidden="true">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} className="new-year-burst__piece" style={{ "--burst-i": i } as CSSProperties} />
-          ))}
-        </span>
-      )}
+      <NewYearCelebrationOverlay showKey={celebrationKey} onClose={closeCelebration} />
       <div className="new-year-2027-home-banner__grid">
         <div className="new-year-2027-home-banner__copy">
           <p className="new-year-2027-home-banner__eyebrow">
@@ -334,8 +567,13 @@ export function NewYear2027HomeBanner() {
             <a className="new-year-2027-home-banner__cta new-year-2027-home-banner__cta--ghost" href="/video">
               <Play aria-hidden="true" /> Watch what&apos;s new in {CURRENT_RELEASE}
             </a>
-            <button type="button" className="new-year-2027-home-banner__cta new-year-2027-home-banner__cta--ghost" onClick={celebrate}>
-              <Sparkles aria-hidden="true" /> Celebrate
+            <button
+              type="button"
+              className="new-year-2027-home-banner__cta new-year-celebrate-button"
+              onClick={celebrate}
+              aria-haspopup="dialog"
+            >
+              <PartyPopper aria-hidden="true" /> Celebrate 2027
             </button>
           </div>
         </div>
