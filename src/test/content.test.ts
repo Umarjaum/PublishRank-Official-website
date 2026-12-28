@@ -21,7 +21,7 @@ import {
   SITE_DESCRIPTION,
   SITE_TAGLINE,
 } from "@/lib/site";
-import { brandCards, faqs, screenshots, softwareSchema } from "@/lib/showcase-content";
+import { brandCards, faqSchema, faqs, screenshots, softwareSchema } from "@/lib/showcase-content";
 import { createNewsSitemapXml } from "@/routes/news-sitemap[.]xml";
 import { createSitemapXml } from "@/routes/sitemap[.]xml";
 
@@ -146,13 +146,36 @@ describe("content", () => {
     expect(featureText).toContain("rolling out soon");
   });
 
-  it("answers the current release, Minor edit and declared-version FAQs", () => {
+  it("answers curiosity-led FAQs for the current release without ranking promises", () => {
     const faqText = faqs.map(({ q, a }) => `${q} ${a}`).join(" ");
-    expect(faqText).toContain("What changed in PublishRank 2.28.0?");
-    expect(faqText).toContain("How does Minor edit work?");
+    expect(faqs.length).toBeGreaterThanOrEqual(10);
+    expect(faqText).toContain("Why does Google still ignore my perfectly good page?");
+    expect(faqText).toContain("What is Smart Coach");
+    expect(faqText).toContain("no text sent to any service");
+    expect(faqText).toContain("turned into “Sample”");
+    expect(faqText).toContain("automatic year");
+    expect(faqText).toContain("134 selectable Local SEO business profiles");
+    expect(faqText).toContain("What changed in PublishRank 2.28.0");
+    expect(faqText).toContain("How does Minor edit work");
     expect(faqText).toContain("WordPress 6.3 or later and PHP 7.4 or later");
     expect(faqText).toContain("tested up to WordPress 7.1");
     expect(faqText).toContain("WordPress 7.2, PHP 8.4 and SQLite");
+    expect(faqText).toContain("does not establish general WordPress 7.2 compatibility");
+    expect(faqText).toContain("will PublishRank put me at #1 on Google?");
+    expect(faqText).toContain("no plugin can promise that");
+    expect(faqText).toContain("remain entirely under search-engine control");
+    expect(faqText).not.toContain("guarantee ranking");
+    expect(faqText).not.toContain("guaranteed rankings");
+  });
+
+  it("publishes FAQPage schema generated from the visible FAQs", () => {
+    expect(faqSchema["@type"]).toBe("FAQPage");
+    expect(faqSchema.mainEntity).toHaveLength(faqs.length);
+    expect(faqSchema.mainEntity[0].name).toBe(faqs[0].q);
+    expect(faqSchema.mainEntity[0].acceptedAnswer.text).toBe(faqs[0].a);
+    const home = readFileSync(join(process.cwd(), "src/routes/index.tsx"), "utf8");
+    expect(home).toContain("faqSchema");
+    expect(home).toContain("<FaqSection />");
   });
 
   it("has complete content and render profiles for every legal page", () => {

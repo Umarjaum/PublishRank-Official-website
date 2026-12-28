@@ -178,7 +178,10 @@ export function FaqSection() {
       <h2 id="faq-title" className="sr-only">
         Frequently asked questions
       </h2>
-      <SectionTitle title="Frequently Asked Questions" />
+      <SectionTitle
+        title="Curious? 🤔 The questions everyone asks us"
+        intro="The mysteries, the myths and the one question every site owner asks first — answered straight, with no ranking promises hiding in the small print."
+      />
       <Accordion type="single" collapsible className="mx-auto mt-8 max-w-3xl">
         {faqs.map((f, i) => (
           <AccordionItem key={f.q} value={`faq-${i}`}>

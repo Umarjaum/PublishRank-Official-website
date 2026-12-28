@@ -87,48 +87,48 @@ export const photoFallback = "/brand/publishrank-features-showcase.jpg";
 
 export const faqs = [
   {
-    q: "What does PublishRank do for WordPress search visibility?",
-    a: "PublishRank gives WordPress site teams controls for SEO titles, descriptions, canonical and robots directives, structured data, XML and News sitemaps, redirects, and technical checks. Search engines decide what to crawl, index and rank.",
+    q: "🤔 Why does Google still ignore my perfectly good page?",
+    a: "Usually the page itself is fine — the signals around it are missing or contradictory. PublishRank puts titles, descriptions, canonicals, robots directives, structured data, XML and News sitemaps, redirects and technical checks in one place so you can see exactly what your site publishes. What Google then crawls, indexes and ranks stays Google's decision — but at least the mystery becomes inspectable.",
   },
   {
-    q: "What changed in PublishRank 2.28.0?",
-    a: "The admin menu and block-editor SEO panel are shorter. A one-save Minor edit option preserves the modified date for typo fixes on published content. Users without the Edit SEO permission now see read-only SEO fields in the block editor.",
+    q: "🤯 What is Smart Coach — and does it secretly send my drafts somewhere?",
+    a: "No secret, and nothing leaves your site. Smart Coach lives in the block and Classic Editor, tells you what a searcher most likely wants for your focus keyword and whether the article actually delivers it, checks your headline, and lists next steps most important first with why and how. It runs entirely on your own WordPress site — no account, no key, no text sent to any service.",
   },
   {
-    q: "How does Minor edit work?",
-    a: "Minor edit applies to one save of a published post in either editor. It keeps the last real modified date, never changes the publication date, is skipped if the headline, date or status changes, and records who used it and when.",
+    q: "😲 Wait — my page names turned into “Sample”?!",
+    a: "That bug is real, and 3.2.0 fixes it. Custom names in Site Navigation and Article schema were being replaced by “Sample” in previews and published structured data. Now the name you type appears in the preview and on the live page, in both Simple and Advanced Schema Studio modes. Site Navigation was also rebuilt: several groups, custom links, drag-and-drop, two levels, duplicate/invalid address checks and a live preview.",
   },
   {
-    q: "Which WordPress and PHP versions does 2.28.0 list?",
-    a: "The package requires WordPress 6.3 or later and PHP 7.4 or later. It lists WordPress 7.1 as tested up to. The supplied test note reports targeted WordPress 7.2, PHP 8.4 and SQLite checks; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
+    q: "🎉 Will my copyright footer update itself for 2027?",
+    a: "Yes — that is exactly what automatic year does. Copyright notices and year tokens follow the current year, so your footer rolls into 2027 on its own. Publication years and historical dates are never touched, and you can switch it off any time.",
   },
   {
-    q: "Does the 2.28.0 test note establish general WordPress 7.2 compatibility?",
-    a: "No. It describes a targeted sandbox run with WordPress 7.2, PHP 8.4 and SQLite. The package still lists tested up to WordPress 7.1.",
+    q: "🗺️ 134 business types… is that a typo?",
+    a: "No typo. PublishRank ships 134 selectable Local SEO business profiles across 14 niches — restaurants, clinics, hotels, shops, venues, schools and more — each mapped to the right LocalBusiness schema type with fields shaped around that trade: hours, services, areas served, menus, check-in details, brands and beyond. They are profile options, not 134 separate Schema.org classes, and the structured data describes your business without promising rankings.",
   },
   {
-    q: "Who can use PublishRank?",
-    a: "PublishRank is a free, open-source WordPress SEO plugin for businesses, stores, service providers, blogs, creators, publishers and newsrooms. Newsroom workflows are optional.",
+    q: "🔒 Can two SEO plugins share one site without a fight?",
+    a: "They can — if you assign one plugin to own each output type: titles, canonicals, schema, sitemaps. Duplicate tags are where the fights start. PublishRank makes ownership visible in the dashboard, and you can check any public page afterwards for duplicate output. Migration importers for other major SEO plugins are included when you switch.",
   },
   {
-    q: "Can PublishRank run with another SEO plugin?",
-    a: "Yes, but assign one plugin to manage each output type, such as titles, canonicals, schema and sitemaps. Check a public page for duplicate output after changing settings.",
+    q: "🕵️ What changed in PublishRank 2.28.0 — and why does it still matter?",
+    a: "It quietly fixed everyday editor annoyances: a shorter admin menu and block-editor panel, a one-save Minor edit that preserves the modified date for typo fixes on published posts, and read-only SEO fields with a clear explanation for users without the Edit SEO permission. Those safeguards still ship in 3.2.0.",
   },
   {
-    q: "Does PublishRank guarantee indexing, rankings or rich results?",
-    a: "No. Metadata, schema and sitemaps provide technical signals, but search engines control crawling, indexing, ranking and rich-result display. PublishRank does not guarantee traffic or Google News inclusion.",
+    q: "✍️ How does Minor edit work — and what stops it being abused?",
+    a: "Minor edit applies to one save of a published post in either editor. It keeps the last real modified date, never changes the publication date, is skipped automatically if the headline, date or status changes, and records who used it and when. Small fix, honest timestamps.",
   },
   {
-    q: "How do I install or update PublishRank?",
-    a: `Download ${DOWNLOAD_FILE}, then use Plugins → Add New → Upload Plugin in WordPress. Install and activate the ZIP, follow the illustrated guide at ${SITE_URL}/install, and test updates on a staging copy first.`,
+    q: "⚙️ Which WordPress and PHP versions does 3.2.0 need — and what about WordPress 7.2?",
+    a: "PublishRank 3.2.0 requires WordPress 6.3 or later and PHP 7.4 or later, and lists tested up to WordPress 7.1. Earlier release notes report targeted WordPress 7.2, PHP 8.4 and SQLite sandbox checks, but that targeted run does not establish general WordPress 7.2 compatibility — the package still lists tested up to WordPress 7.1, and PHP 7.4, MySQL/MariaDB and the owner's live site were not verified in those reports.",
   },
   {
-    q: "Where can I get the source and release history?",
-    a: `The current plugin ZIP is ${DOWNLOAD_FILE}. The GitHub repository contains the source and release assets, and the WordPress.org listing is available from the site navigation.`,
+    q: "🏆 So… will PublishRank put me at #1 on Google?",
+    a: "Honest answer: no plugin can promise that — and anyone who does is selling suspense, not SEO. PublishRank prepares the on-site signals search engines read: metadata, connected schema, sitemaps, redirects and technical hygiene. Crawling, indexing, ranking and rich results remain entirely under search-engine control, and Google News inclusion is never guaranteed. What you gain is control you can inspect, instead of hope.",
   },
   {
-    q: "Where can I find installation help?",
-    a: `Use the illustrated installation guide at ${SITE_URL}/install and the documentation linked from the PublishRank site. For release-specific changes, read the current changelog and release report.`,
+    q: "🚀 How do I install it — and where is the proof it works?",
+    a: `Download ${DOWNLOAD_FILE}, then Plugins → Add New → Upload Plugin in WordPress, install and activate. The illustrated step-by-step guide at ${SITE_URL}/install walks through every screen, and the 7m 45s captioned demo on this site shows the Setup Wizard, Smart Coach, Schema Studio and the Arabic right-to-left interface before you install anything. Test updates on a staging copy first. Source and release history live on GitHub and the WordPress.org listing.`,
   },
 ] as const;
 
