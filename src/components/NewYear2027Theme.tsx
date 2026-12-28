@@ -139,11 +139,11 @@ export function NewYear2027HomeBanner() {
     <section className="new-year-2027-home-banner" aria-labelledby="new-year-home-title">
       <div className="new-year-2027-home-banner__copy">
         <p className="new-year-2027-home-banner__eyebrow">
-          <Sparkles aria-hidden="true" /> Happy New Year 2027 · A fresh year for publishing
+          <Sparkles aria-hidden="true" /> The countdown to 2027 has started · Happy New Year 2027
         </p>
-        <h2 id="new-year-home-title">Happy New Year 2027 — start the year with a clearer SEO workflow.</h2>
+        <h2 id="new-year-home-title">Happy New Year 2027 is almost here — start the year with a clearer SEO workflow.</h2>
         <p>
-          Celebrate with PublishRank {CURRENT_RELEASE}: the editor Smart Coach, Schema Studio
+          Get ready for 2027 with PublishRank {CURRENT_RELEASE}: the editor Smart Coach, Schema Studio
           templates, a 12-step Setup Wizard and automatic year updates — free and open source for
           metadata, structured data, sitemaps, Local SEO and publishing teams.
         </p>
