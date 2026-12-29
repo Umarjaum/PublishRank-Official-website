@@ -45,7 +45,7 @@ export function ScreenshotShowcase() {
       </h2>
       <SectionTitle
         title="See PublishRank Inside WordPress"
-        intro="Unedited screens from the plugin dashboard, captured on a local WordPress test site with demo content. Select a card to view the full screen."
+        intro="Verified 3.0.0 interface captures from a local WordPress test site, plus the latest 3.2.0 screens. Select a card to view the full screen."
       />
       <div className="mt-8">
         <AutoCarousel

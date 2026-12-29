@@ -452,12 +452,12 @@ describe("content", () => {
     expect([...screenshots, ...brandCards].every((image) => image.alt.trim().length > 0)).toBe(
       true,
     );
-    expect(screenshots.some((image) => image.src.endsWith("/publishrank-seo-dashboard.jpg"))).toBe(
+    expect(screenshots.some((image) => image.src.endsWith("/publishrank-seo-dashboard.png"))).toBe(
       true,
     );
-    expect(productScreenshotGroups).toHaveLength(8);
-    expect(allProductScreenshots).toHaveLength(57);
-    expect(new Set(allProductScreenshots.map((image) => image.src)).size).toBe(57);
+    expect(productScreenshotGroups).toHaveLength(9);
+    expect(allProductScreenshots).toHaveLength(69);
+    expect(new Set(allProductScreenshots.map((image) => image.src)).size).toBe(69);
     expect(
       allProductScreenshots.every((image) => existsSync(join(process.cwd(), "public", image.src))),
     ).toBe(true);
@@ -475,6 +475,11 @@ describe("content", () => {
     expect(current320).toHaveLength(7);
     expect(
       current320.every((image) => image.src.startsWith("/media/screens/publishrank-3.2.0/")),
+    ).toBe(true);
+    const verified300 = allProductScreenshots.filter((image) => image.version === "3.0.0");
+    expect(verified300).toHaveLength(12);
+    expect(
+      verified300.every((image) => image.src.startsWith("/media/screens/publishrank-3.0.0/")),
     ).toBe(true);
     expect(brandCards.some((image) => image.src === "/brand/publishrank_logo_landscape.jpg")).toBe(
       true,

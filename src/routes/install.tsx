@@ -224,6 +224,36 @@ function InstallPage() {
               <StepCard key={step.id} step={step} />
             ))}
           </div>
+          <div className="mt-8">
+            <h3 className="text-xl font-extrabold">New 3.0.0 interface reference</h3>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">
+              Use these verified captures to recognize the current dashboard, setup and verification
+              areas. Labels and layout can vary by WordPress version, theme and role.
+            </p>
+            <div className="mt-5 grid gap-5 md:grid-cols-3">
+              {[
+                ["publishrank-onboarding.png", "Setup Wizard", "The onboarding and configuration screen."],
+                ["publishrank-sitemap-health.png", "Sitemap Hub", "Review sitemap coverage and submission links."],
+                ["publishrank-seo-inspector.png", "SEO Inspector", "Inspect live metadata, schema and page checks."],
+              ].map(([file, title, text]) => (
+                <figure key={file} className="overflow-hidden rounded-xl border bg-card">
+                  <img
+                    src={`/media/screens/publishrank-3.0.0/admin/${file}`}
+                    alt={`PublishRank 3.0.0 ${title} in a local WordPress test site`}
+                    width={1280}
+                    height={1800}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full"
+                  />
+                  <figcaption className="p-4">
+                    <strong className="block">{title}</strong>
+                    <span className="mt-1 block text-sm leading-6 text-muted-foreground">{text}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section id="troubleshooting" className="scroll-mt-24 pt-14">

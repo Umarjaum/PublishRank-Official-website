@@ -40,7 +40,37 @@ const v320 = (filename: string, title: string, text: string, width: number, heig
   version: "3.2.0",
 });
 
+const v300 = (path: string, title: string, text: string, width: number, height: number): ProductScreenshot => ({
+  src: `/media/screens/publishrank-3.0.0/${path}.png`,
+  title,
+  text,
+  alt: `PublishRank ${title} 3.0.0 interface capture from a local WordPress test site with demo content.`,
+  width,
+  height,
+  version: "3.0.0",
+});
+
 export const productScreenshotGroups: ProductScreenshotGroup[] = [
+  {
+    id: "verified-3-0",
+    title: "Verified 3.0.0 interface captures",
+    description:
+      "Real desktop, phone, editor and frontend captures from the PublishRank 3.0.0 WordPress 7.2 / PHP 8.3 / SQLite verification environment.",
+    screenshots: [
+      v300("admin/publishrank-seo-dashboard", "Dashboard", "The 3.0.0 dashboard with live PublishRank status cards and the Aurora navigation.", 1280, 1800),
+      v300("admin/publishrank-onboarding", "Setup Wizard", "The 3.0.0 setup and onboarding interface in the WordPress administrator.", 1280, 1800),
+      v300("admin/publishrank-image-optimizer", "Image Optimizer", "Media optimization tools and image delivery settings.", 1280, 1800),
+      v300("admin/publishrank-schema-studio", "Schema Studio", "Schema Studio templates and structured-data editing.", 1280, 1800),
+      v300("admin/publishrank-media-links", "Media Link Manager", "Media URL, reference and host-management tools.", 1280, 1800),
+      v300("admin/block-editor", "Block Editor", "PublishRank controls alongside the WordPress block editor.", 1440, 1800),
+      v300("admin/phone-publishrank-seo-dashboard", "Phone dashboard", "The responsive WordPress administrator dashboard at 390 pixels.", 390, 844),
+      v300("admin/phone-publishrank-breadcrumbs", "Phone breadcrumbs", "Breadcrumb settings and preview at a mobile viewport.", 390, 844),
+      v300("front/article-desktop", "Desktop article", "PublishRank breadcrumbs and frontend controls on a real article layout.", 1280, 1800),
+      v300("front/phone-article-top", "Phone article", "Frontend article layout checked at a 390-pixel viewport.", 390, 844),
+      v300("front/faq-glass", "FAQ block", "Accessible FAQ presentation with the Glass design.", 1280, 900),
+      v300("front/toc-glass", "Table of contents", "Frontend table-of-contents block with the Glass design.", 1280, 900),
+    ],
+  },
   {
     id: "new-in-3-2",
     title: "New in 3.2.0",
@@ -229,11 +259,11 @@ export const productScreenshotGroups: ProductScreenshotGroup[] = [
 export const allProductScreenshots = productScreenshotGroups.flatMap((group) => group.screenshots);
 
 const featuredFilenames = [
-  "publishrank-seo-dashboard.jpg",
-  "publishrank-schema-studio.jpg",
-  "publishrank-local-seo.jpg",
-  "publishrank-traffic-guard.jpg",
-  "publishrank-analytics.jpg",
+  "publishrank-seo-dashboard.png",
+  "publishrank-schema-studio.png",
+  "publishrank-image-optimizer.png",
+  "phone-publishrank-seo-dashboard.png",
+  "block-editor.png",
 ];
 
 export const featuredProductScreenshots = featuredFilenames.map((filename) => {

@@ -210,17 +210,18 @@ function WordPressOrgRelease() {
 
         <section className="site-width py-10" aria-labelledby="release-screenshots-title">
           <h2 id="release-screenshots-title" className="text-2xl font-extrabold">
-            PublishRank 2.27.0 historical interface evidence
+            PublishRank 3.0.0 verified interface evidence
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
-            These screenshots and their report belong to the previous 2.27.0 release. They show a
-            disposable WordPress test site with demo data, not customer or production records.
+            These captures document the supplied 3.0.0 verification environment: WordPress 7.2,
+            PHP 8.3, SQLite, the default block theme and Chromium. They show demo data, not customer
+            or production records.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <figure className="overflow-hidden rounded-xl border bg-card">
               <img
-                src="/media/screens/publishrank-2.27.0/publishrank-seo-score.png"
-                alt="PublishRank 2.27.0 SEO Score screen in a local test site"
+                src="/media/screens/publishrank-3.0.0/admin/publishrank-seo-score.png"
+                alt="PublishRank 3.0.0 SEO Score screen in a local test site"
                 width={1280}
                 height={1800}
                 loading="lazy"
@@ -232,28 +233,28 @@ function WordPressOrgRelease() {
             </figure>
             <figure className="overflow-hidden rounded-xl border bg-card">
               <img
-                src="/media/screens/publishrank-2.27.0/frontend-analytics-opt-out-button.png"
-                alt="Visitor opt-out confirmation displayed on the test site"
+                src="/media/screens/publishrank-3.0.0/admin/publishrank-schema-studio.png"
+                alt="PublishRank 3.0.0 Schema Studio screen in a local test site"
                 width={1280}
                 height={1800}
                 loading="lazy"
                 className="h-auto w-full"
               />
               <figcaption className="p-4 text-sm font-semibold">
-                Visitor analytics opt-out flow
+                Schema Studio template and preview tools
               </figcaption>
             </figure>
             <figure className="overflow-hidden rounded-xl border bg-card">
               <img
-                src="/media/screens/publishrank-2.27.0/publishrank-sitemap-health-mobile.png"
-                alt="PublishRank 2.27.0 Sitemap Hub on a phone-sized test viewport"
+                src="/media/screens/publishrank-3.0.0/admin/phone-publishrank-seo-dashboard.png"
+                alt="PublishRank 3.0.0 dashboard on a phone-sized test viewport"
                 width={390}
                 height={844}
                 loading="lazy"
                 className="h-auto w-full"
               />
               <figcaption className="p-4 text-sm font-semibold">
-                Sitemap Hub at mobile width
+                Responsive dashboard at mobile width
               </figcaption>
             </figure>
           </div>

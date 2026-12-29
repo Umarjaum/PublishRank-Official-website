@@ -40,7 +40,7 @@ const basePages: Record<
     intro:
       "Bring search metadata, structured data, sitemaps, redirects and publishing tools into one WordPress workflow. Local SEO for businesses includes 134 selectable profiles across 14 niches; dedicated newsroom tools support teams that publish regularly.",
     description:
-      "Explore WordPress SEO for businesses, websites and publishers: Local SEO for 134 business options across 14 niches, business profiles, type-specific LocalBusiness fields and schema, sitewide metadata, sitemaps and newsroom tools.",
+      "Explore WordPress SEO for businesses, websites and publishers: Local SEO for 134 business options across 14 niches, business profiles, type-specific LocalBusiness fields and schema, sitewide metadata, sitemaps, newsroom tools, and real 3.0.0/3.2.0 interface screenshots.",
     sections: [
       {
         title: "Local SEO for 134 business types",

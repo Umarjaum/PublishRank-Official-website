@@ -64,6 +64,10 @@ The `public/media/screens/` gallery contains real PublishRank WordPress-admin ca
 - [Schema settings](public/media/screens/publishrank-2.25.0/12-publishrank-schema.webp)
 - [SEO Score](public/media/screens/publishrank-2.25.0/10-publishrank-seo-score.webp)
 - [Newsroom](public/media/screens/publishrank-2.25.0/19-publishrank-newsroom.webp)
+- [3.0.0 Dashboard](public/media/screens/publishrank-3.0.0/admin/publishrank-seo-dashboard.png)
+- [3.0.0 Image Optimizer](public/media/screens/publishrank-3.0.0/admin/publishrank-image-optimizer.png)
+- [3.0.0 Schema Studio](public/media/screens/publishrank-3.0.0/admin/publishrank-schema-studio.png)
+- [3.0.0 Mobile dashboard](public/media/screens/publishrank-3.0.0/admin/phone-publishrank-seo-dashboard.png)
 
 The captures are presented as interface evidence and are not generated product mockups.
 
